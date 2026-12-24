@@ -9,4 +9,9 @@ date-released: 2026-12-24
 version: 1.0.0
 type: article
 url: https://github.com/h-lu/high-dimensional-torus-canards-public
+doi: 10.5281/zenodo.25591203
+identifiers:
+  - type: url
+    value: https://hexagonmath.org/2612.07049v1
+    description: Hexagon 2612.07049v1
 license: CC-BY-4.0

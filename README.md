@@ -4,6 +4,8 @@
 
 [Read the 49-page paper (PDF)](paper.pdf) · [Self-contained LaTeX source](paper.tex) · [Ten vector figures](figures/) · [Reproduction instructions](#reproducibility)
 
+**Publication records:** [Hexagon 2612.07049v1](https://hexagonmath.org/2612.07049v1) · [Zenodo DOI 10.5281/zenodo.25591203](https://doi.org/10.5281/zenodo.25591203).
+
 ## Research question and background
 
 A torus canard travels along fast periodic orbits through a fold, following both attracting and repelling branches. Local geometric singular perturbation theory explains how a passage can occur. But does a specified local passage belong to a genuine compact invariant torus after the trajectory leaves the fold neighborhood?
