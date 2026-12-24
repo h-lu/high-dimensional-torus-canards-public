@@ -1,0 +1,14 @@
+N	coefficient	exact value
+2	D	-24
+3	Q	18
+4	D	-25600
+5	Q	600
+6	D	-59185728
+7	Q	29400
+8	D	-245691850752
+9	Q	1905120
+10	D	-1616860080000000
+11	Q	153679680
+12	D	-15536218951139328000
+Two bases agree at N = 2,...,40, with all even-degree term pairs checked.
+PASS

@@ -1,0 +1,423 @@
+\section{Three tori at a single fold in five dimensions}\label{sec:bridge}
+
+In the two families of Theorem~\ref{thm:bridge} the canards
+reach a fixed exit circle, whereas the two shrinking tori stay
+inside the local tube. We use this difference twice. First we
+change the fate of the canards by perturbing the flow beyond
+the exit. We then work on the fast section to prove that both
+families have an attracting torus and a saddle torus near the
+same fold.
+
+\subsection{The fast feedback and the slow drift}
+
+Besides the phase, we use a second fast angle $u$. On the
+surface carrying the selected passages, $u$ will advance at
+slow speed.
+
+Let $u,\theta\in\T$ and $g\in\R$ be fast variables and
+$(y,z)\in\R^2$ slow variables. Choose smooth periodic functions
+$p,q$ with
+\[
+ p(u)=-u^2/4,\qquad q(u)=u^3/192
+\]
+near zero, and write $Y=y-p(u)$, $Z=z-q(u)$. With $j=3/4$
+the equations near $(u,Y,Z,g)=(0,0,0,0)$ are
+\begin{equation}\label{eq:bridge}
+ \begin{aligned}
+ \dot\theta &=1+(Y-g)\cos(2\pi\theta),\qquad
+ \dot u=\eps+Y+g,\\
+ \dot g&=Y-g+(Y-g)^2\sin(2\pi\theta),\\
+ \dot y&=\eps\bigl[p'(u)+(Z+\mu)/2\bigr],\\
+ \dot z&=\eps\bigl[q'(u)-Z+jY\bigr].
+ \end{aligned}
+\end{equation}
+The phase and the transverse variables are coupled in both
+directions. To extend the vector field globally,
+let $0\le\xi\le1$ be a smooth cutoff in
+$(u,Y,Z,g)$ equal to one on a smaller box, supported near the
+reference point with $|u|<1/8$, $|g|<1/2$, $|Y-g|<1/2$.
+Outside the support use
+\begin{equation}\label{eq:flatreturn}
+  \dot\theta=1,\quad \dot u=\eps,\quad \dot g=-g,\quad
+     \dot y=\eps p'(u),\quad \dot z=\eps q'(u).
+\end{equation}
+We interpolate by adding $\xi$ times the difference between
+\eqref{eq:bridge} and \eqref{eq:flatreturn} to
+\eqref{eq:flatreturn}.
+The resulting global field is complete at each fixed parameter,
+since the added terms are bounded and the exterior field grows
+at most linearly. At $\eps=0$ the exterior equation
+\eqref{eq:flatreturn} has a neutral $u$ direction.
+
+Both families in Theorem~\ref{thm:bridge} will have $\mu=0$.
+We retain $\mu$ for now to locate the crossing. At $\eps=0$
+the local cycles have period one, $y=p(u)$ and $g=0$, with
+$z$ free. For fixed slow variables the transverse fast
+linearization is
+\[
+        A_f=\begin{pmatrix}r&1\\ r&-1\end{pmatrix},
+              \qquad r=-p'(u)=u/2 .
+\]
+Angular variations do not enter the transverse return derivative
+on a cycle, since the transverse field and its phase derivative
+both vanish there. The logarithm $x$ of the multiplier near
+one satisfies
+\begin{equation}\label{eq:ufast}
+   x^2+(1-r)x-2r=0,\qquad
+   u=\frac{2x(1+x)}{2+x}=x+x^2/2+O(x^3).
+\end{equation}
+The other exponent is $-1$ at the fold. There $A_f$ has right
+and left null vectors $(1,0)^T$ and $(1,1)$. The pairing of
+the left vector with the $y$ derivative $(1,1)^T$ of the fast
+field is two. Since $(1,1)A_f=0$, the corresponding pairing
+for the return is the integral of this constant over one turn.
+Moreover $\dd x/\dd u=1$ at zero. This verifies
+\eqref{eq:fasttest}. Without the feedback from $g$ to $\dot u$,
+the small exponent would be $r$, with a different linear term.
+
+In the physical slow coordinates $(\bar y,z)=(2y,z)$ the
+surface is $\bar y=m_f(x)=-u(x)^2/2$. The integrated drifts
+on it are
+\begin{equation}\label{eq:fiveGH}
+       G_c=-u+z-q(u)+\mu,\qquad H_c=q'(u)-z+q(u).
+\end{equation}
+In these physical coordinates the surface need not have the
+quadratic form of Lemma~\ref{lem:chart}. Its regular drift in
+$(x,z)$ is $(G_c/m_f',H_c)$. Since $m_f'(x)=-x+O(x^2)$,
+multiplication by $1-e^x$ gives the same derivative at a folded
+zero as in \eqref{eq:drift}. The folded zero is at $x=0$,
+$z=-\mu$, with $A=-1$, $B=\mu$.
+
+At an ordinary zero both drift components vanish, so
+$u=q'(u)+\mu$ and $z=q'(u)+q(u)$. Hence $x=\mu+O(\mu^2)$.
+The ordinary zero crosses the fold transversely, as in the
+type II crossing of \cite[Definition~2.1]{Lu}. At $\mu=0$
+the strong speed is one, the other zero, and $G_{c,z}=1$.
+Thus Theorem~\ref{thm:strong} applies.
+
+\subsection{The chosen passage and the change to its return}
+
+We take $\mu=0$ from now on. First consider the field
+interpolating \eqref{eq:bridge} and \eqref{eq:flatreturn}.
+On the surface $Y=Z=g=0$, both vector fields used in the
+interpolation satisfy
+\[
+     \dot u=\eps,\quad \dot\theta=1,\quad
+     \dot y=\eps p'(u),\quad \dot z=\eps q'(u),\quad
+     \dot g=0 .
+\]
+The surface is therefore invariant. Its local segment crosses
+the fold in the strong direction, since $x=u+O(u^2)$ on the
+layer and the speed at zero in slow time is one.
+Fix a small $d>0$ in the region where the cutoff is one.
+The cuts $u=-d$ and $u=d$ on the surface give transverse
+circles $C^-$ and $C^+$, respectively. For each $\eps>0$
+the first-hit maps are defined on open neighbourhoods of these
+circles by compactness, transversality and the identity
+$\dot u=\eps$ along the entire circuit. On the entrance circle
+$u=-d$ the first return is the rotation $\theta\mapsto\theta+1/\eps$ modulo one.
+Thus \eqref{eq:match} holds, and the suspension in
+Proposition~\ref{prop:matching} is the full graph
+\begin{equation}\label{eq:carrying}
+   \{(\theta,u,g,y,z):(\theta,u)\in\T^2,\ g=0,\ y=p(u),\ z=q(u)\}.
+\end{equation}
+Its part with $|u|\le d$ is the selected cylinder. Each
+half of a passage in it lasts slow time $d$.
+
+\input{circuitfigure}%
+\bhead{Maximality of the selected passages.}
+Theorem~\ref{thm:strong} gives a transverse intersection for
+a choice of sheets. To prove maximality here we need sheets
+containing the specified segments for every phase. We first
+choose the centre manifold and then the two regular sheets
+within it.
+
+On the extended fast section $\theta=0$ use coordinates
+$(u,Y,Z,g,\mu,\eps)$ with $u$ locally lifted to $\R$.
+On the plane $Y=Z=g=\mu=0$ the restricted map is the linear
+shear $(u,\eps)\mapsto(u+\eps,\eps)$. It agrees there with
+the linearization, so the plane lies in the linear centre
+space. The cutoff in Step~1 of the proof of
+Lemma~\ref{lem:chart} preserves the shear on the whole extended
+plane because the nonlinear part vanishes there. The linear
+hyperbolic coordinate is zero. Hence on every full orbit in
+the plane the vertical deviation is bounded by the supremum
+norm of the centre graph, even for an unbounded base orbit.
+The two-sided deviation estimate in that step shows that the
+centre graph contains the plane.
+
+For $\mu=0$ and fixed small $\eps>0$ the plane intersects the
+section slice in the line $Y=Z=g=0$. On the centre graph we
+choose compact regular patches about subintervals of this line
+in $-d<u<0$ and $0<u<d$. On slightly larger patches the
+critical normal multiplier on the negative side and its inverse
+on the positive side have modulus less than one. We therefore
+iterate inward on both sides. On the unperturbed sheet the
+base map is the identity.
+
+We use $(u,Z)$ as base coordinates and $Y$ as normal coordinate
+on the centre graph. These are valid coordinates since the
+fast kernel has nonzero $u$ component and the slow coordinates
+are independent. At $\eps=0$ the sheet $Y=0$ is invariant.
+For all small $\eps$ the inward map on $Y=Z=0$ is the shift
+$u\mapsto u\pm\eps$. We can thus write the inward map as
+\[
+ \begin{aligned}
+    \Delta(u,Z)&=(\pm\eps,0)+Y A_0+\eps Z B_0,\\
+    Y^+&=a_0(u,Z,Y,\eps)Y+\eps Z b_0(u,Z,\eps).
+ \end{aligned}
+\]
+Indeed, after subtracting the values at $Y=0$, we use the
+identities on the layer sheet and on the line to factor the
+remaining terms. We shrink the patches so that $\sup|a_0|<1$.
+In the coefficients we replace each argument by a smooth
+bounded function that agrees with the identity on the smaller
+patch and takes values in the larger one. We use the same
+replacement of $Z$ in $\eps Z$, fixing zero. Keeping the
+shift and the factors $Y$ unchanged preserves both normal
+contraction at the layer sheet and translation on the entire
+extended line.
+
+On a graph with values and first derivatives $O(\eps)$,
+the base derivative is $I+O(\eps)$ even if the derivative
+with respect to $Y$ is of order one. Composing the normal
+output with the inverse base map gives a graph transform that
+contracts in value by $\sup|a_0|+O(\eps)$. For sufficiently
+large constants the transform preserves the value bound and
+then, using that bound, the first derivative bound.
+We start the iteration at the zero graph. Differentiating the
+transform twice gives a bound on the second derivatives in
+$(u,Z)$ uniform in the iteration index. Thus the iterates are
+relatively compact in $C^1$ on compact patches.
+
+Each iterate contains $Z=Y=0$
+because the base shift on that line is onto. The fixed sheets
+and their exact continuations therefore contain the local
+segment of the line. Flow between hits covers every phase of
+the cylinder. Each passage traverses fixed regular subintervals
+on both sides in positive slow times independent of $\eps$,
+as required in Definition~\ref{def:pass}.
+
+\bhead{The second family.}
+Choose a smooth $\psi\ge0$ supported in $(1/4,1/2)$ with
+$\psi\ge1$ on $[3/8,7/16]$. We add
+$\eps e^{-1/(16\eps)}\psi(u)$ to $\dot g$ for $\eps>0$ and
+extend the term by zero for $\eps\le0$. Every derivative is
+bounded by the exponential times a fixed power of $1/\eps$,
+so the perturbation is smooth and flat at zero. It vanishes
+throughout the local tube.
+
+Following any selected passage backwards, we reach $u=1/2$
+with $g=0$. From there to $u=1/4$ we have $\dot u=\eps$
+and a linear equation for $g$. Variation of constants gives
+\[
+     g(1/4)=-e^{-1/(16\eps)}
+        \int_{1/4}^{1/2} e^{(s-1/4)/\eps}\psi(s)\,\dd s
+        \ \le -\tfrac1{16} e^{1/(16\eps)} .
+\]
+For small $\eps$ we thus have $g(1/4)<-1$. Whenever $g<-1$
+the cutoff vanishes for all $u$ and $\dot g\ge-g$.
+It follows that $g$ stays below $-1$ and tends to $-\infty$
+in backward time. Hence no compact invariant set contains
+the passage.
+
+Figure~\ref{fig:outside} compares the two continuations.
+The phase circles project to points. In panel (a) both the
+selected cylinder and the layer cycles project onto
+$y=-u^2/4$. The signs of $x$ refer to the critical fast
+direction of the layer cycles. The strip indicates only a
+bound on $u$ for both small tori. Panels (b) and (c) use the
+lift $d\le u\le1-d$ of the exterior arc.
+In (c) we start at $C^-$ and follow the
+orbit backwards, so the forcing acts before we reach $u=1/4$.
+\input{returnfigure}%
+
+\subsection{The two tori confined near the fold}
+
+We now look for the two tori that remain in the region where
+the families agree. Their location depends on the product of
+the three multipliers near one. To compute its logarithm we
+must account for the fourth transverse multiplier as well.
+
+A stationary transverse state on the periodic branch satisfies
+\[
+  Y=g=-\eps/2,\qquad Z=q'(u)-j\eps/2,\qquad u=Z+\mu .
+\]
+These equations give a smooth nearby solution by the implicit
+function theorem. Its period is one and its transverse variational
+matrix is constant, since the sine term vanishes to second
+order there. In the variables $(u,g,y,z)$ it is
+\[
+ D=\begin{pmatrix}
+ r&1&1&0\\
+ r&-1&1&0\\
+ -\eps(1+q')/2&0&0&\eps/2\\
+ \eps(q''+q'+jr)&0&\eps j&-\eps
+ \end{pmatrix}.
+\]
+At $\mu=0$, $r=-j\eps/4+O(\eps^2)$. At zero the right and
+left eigenvectors for $-1$ are $(-1,1,0,0)^T$ and $(0,1,-1,0)$,
+with pairing one. Applying the change in $D$ to the right
+vector and pairing with the left gives the first-order
+correction to the simple fast exponent. We obtain
+$-1-r-\eps/2+O(\eps^2)$. Subtracting this exponent from
+$\tr D=r-1-\eps$ gives
+\begin{equation}\label{eq:centresum}
+  S(\eps)=-\tfrac{1+j}{2}\eps+O(\eps^2)
+         =-\tfrac78\eps+O(\eps^2),
+\end{equation}
+where $S$ is the logarithm of the product of the three
+multipliers near one. The term $-r-\eps/2$ in the fast exponent
+therefore affects the central drift at its first nonzero order.
+
+We use $(x,\bar y,z)$ as coordinates for the exact first
+return on the three-dimensional centre slice, extending $x$
+by \eqref{eq:ufast}. Indeed the projection to $(u,y,z)$ has
+full rank on the centre space. The two slow differentials are
+independent there, and the remaining fast eigenvector projects
+to the $u$ direction. The fixed point $(x_*,\bar y_*,z_*)$
+belongs to this slice. Since $\bar y,z$ are physical slow
+coordinates, their increments have a factor $\eps$. At
+$\eps=0$ the coefficients restrict on the cycle surface to
+\eqref{eq:fiveGH}, with expansions
+\begin{equation}\label{eq:fivejets}
+ \begin{aligned}
+ G_c&=-x+z-x^2/2+O(x^3),\\
+ H_c&=-z+x^2/64+O(x^3).
+ \end{aligned}
+\end{equation}
+
+To compare with Lu \cite[Eqs.~(2.3), (2.4) and (2.9)]{Lu},
+use $(\bar y,z)=(2y,z)$, with $m_f''(0)=-1$, and take the
+drifts per turn $(U,V)=(G_c,H_c)$ on the cycle surface.
+Here $x$ uses the critical multiplier alone and $V_x(0)=0$.
+In the expansion $U=-ax+ez+\gamma x^2+\cdots$,
+$V=\beta z+\eta x^2+\cdots$, the limiting cubic combination is
+\[
+  L_{\rm Lu}=\frac{\gamma-2e\eta/\beta}{2a},\qquad
+  L_{\rm Lu}=0\ \Longleftrightarrow\ \gamma=2e\eta/\beta .
+\]
+Lu assumes this cancellation in \cite[Proposition~6.4]{Lu}.
+In our example \eqref{eq:fivejets} gives
+\[
+    (a,e,\beta,\gamma,\eta)=(1,1,-1,-1/2,1/64),\qquad
+    L_{\rm Lu}=-15/64 .
+\]
+The local cubic coefficient alone does not locate the two
+tori. We need the drift around entire ovals at positive
+energies. To compute it we rescale about the fixed point by
+\begin{equation}\label{eq:scale}
+ (x,\bar y,z)=(x_*,\bar y_*,z_*)+(hR,h^2Y_2,h^2Z_2).
+\end{equation}
+The leading field for one step of length $h$ is
+$(Y_2+R^2/2,-R,0)$. Its nonconstant closed planar orbits have
+energies $\ell>0$ given by
+\begin{equation}\label{eq:energy}
+    \ell=-Y_2-\log(1-Y_2-R^2/2).
+\end{equation}
+Set $s=-Y_2-\ell$ on such an oval. Then
+$R^2=2(\ell-V(s))$ with $V(s)=e^s-1-s$. Define
+\begin{equation}\label{eq:integrals}
+\begin{aligned}
+ A_o(\ell)&=\int_{V(s)<\ell}\sqrt{\ell-V(s)}\,\dd s,&
+ E_o(\ell)&=\int_{V(s)<\ell}e^{-s}\sqrt{\ell-V(s)}\,\dd s,\\
+ m&=A_o/A_o',& Q&=1-A_o/E_o,\qquad
+ \Phi=m/32-Q .
+\end{aligned}
+\end{equation}
+Here $m,Q,\Phi$ are functions of $\ell$.
+In Appendix~\ref{sec:ovals} we prove the following relation
+between the limiting ovals and circles of the exact return.
+
+\begin{lemma}\label{lem:ovals}
+For the fast return of \eqref{eq:bridge} at $\mu=0$,
+with data \eqref{eq:centresum} and \eqref{eq:fivejets},
+every simple positive root of
+\begin{equation}\label{eq:level}
+                         \Phi(\ell)=-1/4
+\end{equation}
+gives an invariant circle for all sufficiently small $\eps>0$.
+In \eqref{eq:scale} the circle is $O_{C^1}(h)$ from the oval
+\eqref{eq:energy} at $Z_2=m(\ell)/64$, using a smooth angle
+coordinate on a collar of that oval. It attracts in both transverse directions
+within the centre slice if $\Phi'(\ell)<0$, and is of saddle
+type there if $\Phi'(\ell)>0$.
+
+The function $\Phi$ decreases to a single strict minimum
+and then increases, with nonzero derivative off that minimum.
+It extends to $\Phi(0)=0$ and tends to infinity. For $\ell>0$
+we have $m\le 2\ell$ and $Q\ge\ell/(3+\ell)$.
+\end{lemma}
+
+The level in \eqref{eq:level} depends on the full variational
+matrix. By \eqref{eq:centresum}, $S'(0)-\beta=-7/8+1=1/8$.
+At a zero of the averaged field \eqref{eq:avfield} we have
+$Z_2=m/64$ and
+\[
+             0=1/8+m/64-Q/2=1/8+\Phi/2 .
+\]
+Thus the correction from the fast exponent enters the level
+$-1/4$ even though \eqref{eq:fivejets} uses only layer cycles.
+To finish the proof of Theorem~\ref{thm:bridge}, observe that
+\[
+                \Phi(4)\le 8/32-4/7<-1/4 .
+\]
+By Lemma~\ref{lem:ovals} there are two simple positive roots,
+one below $4$ and one above it. Figure~\ref{fig:ovals} shows
+$\Phi$ as a function of $\sqrt\ell$, evaluated by quadrature
+of \eqref{eq:integrals}. At each root we sample the limiting
+oval at $(R,Y_2)=(\pm\sqrt{2(\ell-V(s))},-s-\ell)$.
+The logarithm in \eqref{eq:energy} has argument $e^s>0$.
+Near the top of the oval in panel~(c), this quantity is so
+small that rounding $R$ and $Y_2$ to six decimal places can
+give $1-Y_2-R^2/2\le0$. Panels (b) and (c) use different
+scales and different values of $Z_2$. The normal types refer
+to the resulting tori for small $\eps>0$.
+\input{ovalfigure}%
+
+\bhead{Normal stability in the full system.}
+The circles are disjoint for small $h$. Each has an additional
+contracting fast direction. Indeed the derivative on the
+one-dimensional quotient by the centre slice converges uniformly
+to $e^{-1}$ on the shrinking circles, since the slice and the
+map are $C^1$ through $\eps=0$. This contraction dominates
+the rates in the centre slice, which tend to one in scaled
+coordinates.
+
+To lift the contracting direction, split the derivative along
+the circle into the tangent space of the slice and a complementary
+line, writing it as
+$\left(\begin{smallmatrix}A&B\\0&C\end{smallmatrix}\right)$.
+In the circle coordinates of Appendix~\ref{sec:exactcircle},
+\eqref{eq:normalized}--\eqref{eq:circlemap}, we have
+$\|A^{-1}\|=1+o(1)$ and $\|C\|\to e^{-1}$. A lift of slope
+$K$ is invariant if $K=A^{-1}((K\circ P)C-B)$. The right side
+contracts continuous slopes for each sufficiently small fixed
+$h$, giving the required contracting direction.
+
+On each circle the angular map is close to the identity in
+oval coordinates, so it has degree one. Suspending the two
+circles gives two tori. To transfer the normal estimates to
+the flow, we take the quotient of the ambient tangent space
+by the tangent plane of the torus. On the section this is the
+section tangent space modulo the circle tangent. Differentiating
+the return time contributes a multiple of the flow direction,
+which vanishes in the quotient. The normal action between
+successive hits is therefore exactly the one computed on the
+section.
+
+The return times are bounded above and away from zero, and
+the flow derivative and its inverse are bounded between hits.
+Thus normal contraction and expansion persist in physical time.
+In the attracting case, uniform contraction of the normal
+derivative and continuity imply that some iterate contracts
+distances to the circle in a sufficiently small section tube.
+
+By \eqref{eq:scale} the two circles are $O(h)$ from the
+reference point on the section. Smooth dependence over each
+fast turn gives the same distance bound from the reference
+cycle, in particular $|u|=O(h)$ as in Figure~\ref{fig:outside}(a).
+Both tori therefore shrink to this cycle and are unaffected
+by the change on $1/4<u<1/2$.
+The torus \eqref{eq:carrying} covers all $u$ and is distinct
+from both. This proves Theorem~\ref{thm:bridge}.\qed

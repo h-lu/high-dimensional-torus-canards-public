@@ -1,0 +1,378 @@
+\section{Closing a cylinder and testing a single phase}\label{sec:return}
+
+Take sections $\Pi^-$ and $\Pi^+$ transverse to the slow motion
+at the ends of a passage cylinder. We first prescribe the entire
+trace of a torus on $\Pi^-$. To test a single entry point we
+then locate all complete orbits in a given return tube.
+
+\subsection{The trace of a closed cylinder}
+
+Let $C^\pm\subset\Pi^\pm$ be the end circles. The local
+transition $L$ maps $C^-$ diffeomorphically onto $C^+$. Here $L$ acts
+between slow cuts, whereas in Section~\ref{sec:passage} it
+denotes the linearization on a fast section. Let $G$ take a
+neighbourhood of $C^+$ back to $\Pi^-$. Throughout this section
+a transition follows the flow to a transverse first hit with
+positive finite $C^1$ hit time on an open neighbourhood of
+the initial data used. Assume $GL$ is the first return to the
+entrance section. We consider tori swept out by these trips
+without extra visits. We fix $\eps>0$, allowing unbounded
+trip times as $\eps\to0$.
+
+\begin{proposition}\label{prop:matching}
+There is an invariant torus containing the selected cylinder
+on this itinerary, with entire entrance trace $C^-$, exactly
+when
+\begin{equation}\label{eq:match}
+            G(C^+)=C^-,\qquad \deg(GL|_{C^-})=1 .
+\end{equation}
+If product coordinates $(\theta,\xi)$ centred on $C^-$
+are defined along $G(C^+)$, the first condition is equivalent
+to
+\[
+            \pi_\xi GL(\theta,0)=0\qquad(\theta\in\T).
+\]
+For disjoint oriented entrance circles $C_1,\ldots,C_m$,
+a connected torus with exactly this trace exists on the
+itinerary if and only if, for some single $m$-cycle $\sigma$,
+\[
+  GL(C_j)=C_{\sigma(j)}\quad(1\le j\le m),\qquad
+  \prod_{j=1}^m\deg(GL|_{C_j}\colon C_j\to C_{\sigma(j)})=+1 .
+\]
+\end{proposition}
+
+\begin{proof}
+On an invariant torus the first return maps the trace into
+itself. It is locally invertible by transversality and injective
+by uniqueness of the first backward visit. The image of each
+circle is open and closed in the circle containing it by local
+invertibility and compactness. Hence the return permutes the
+circles. For one circle the same argument proves the equivalence
+with vanishing of the normal components.
+
+Whenever the return permutes the circles, the first-return
+segments form the suspension with hit time as roof function.
+Flow uniqueness and the first-hit assumption identify only
+consecutive endpoints. The transverse section gives smooth
+flow coordinates at the seams. Each permutation cycle gives
+one connected component, the mapping torus of a circle
+diffeomorphism whose degree is the product along the cycle.
+A reversing diffeomorphism gives a nonorientable surface.
+A preserving one is isotopic to the identity by interpolation
+of an increasing lift with the identity, so its mapping torus
+is a torus. This proves necessity and sufficiency.
+\end{proof}
+
+\subsection{Bounds on the individual transitions}
+
+For a single prescribed point we seek the rest of the trace by
+a graph transform, as in \cite{HPS} and the derivative tests
+of \cite[Theorem~16]{CZ}. To avoid large forward derivatives,
+we prescribe expanding coordinates at the end of each leg and
+contracting coordinates at the beginning.
+
+Consider finitely many sections $\Pi_i$ indexed cyclically, with
+coordinates $(\theta,s,u)\in\R/\Z\times B_s\times B_u$.
+Both balls are closed unit balls of fixed finite-dimensional
+normed spaces, possibly of dimension zero. The normal norm is
+the maximum of the two norms. The widths in physical
+coordinates may depend on $\eps$. On these boxes we impose
+three conditions.
+
+\bhead{(H1) First hits.}
+Each leg ends at the transverse first hit of the next section.
+The hit time is positive, finite and $C^1$ on an open
+neighbourhood of the initial data used. A circuit is the first
+return to its starting section. A complete orbit on the
+itinerary traverses the prescribed legs in succession and
+visits the boxes in both time directions.
+
+\bhead{(H2) Coverage of the tube.}
+With primes denoting terminal coordinates, write the leg
+from $i$ to $i+1$ as
+\begin{equation}\label{eq:cross}
+      \theta'=f_i(\theta,s,u'),\qquad
+      s'=a_i(\theta,s,u'),\qquad
+      u=b_i(\theta,s,u').
+\end{equation}
+For every $(\theta,s,u')\in\T\times B_s\times B_u$
+there must be exactly one such trip in the prescribed tube
+with both endpoints in the boxes. Conversely, \eqref{eq:cross}
+must describe every trip in the tube between these boxes.
+
+\bhead{(H3) Regularity and bounds.}
+The functions in \eqref{eq:cross} are $C^1$ on neighbourhoods
+of the closed mixed boxes. Orient the charts so that the lifts
+of $f_i$ are increasing of degree one in $\theta$.
+Use common bounds
+\begin{equation}\label{eq:blocks}
+\begin{aligned}
+  0<\alpha\le \partial_\theta f_i\le\beta,\qquad
+      &\|D_{s,u'} f_i\|\le C,\\
+ \|(a_i,b_i)(\theta,0,0)\|\le r,\qquad
+      &\|\partial_\theta(a_i,b_i)\|\le E,\qquad
+      \|D_{s,u'}(a_i,b_i)\|\le D .
+\end{aligned}
+\end{equation}
+For a candidate slope $p>0$ with $Cp<\min(1,\alpha)$ put
+\begin{equation}\label{eq:constants}
+\begin{aligned}
+ g&=\frac C{1-Cp},&
+ m&=\frac{\alpha-Cp}{1+Cp},&
+ M&=\frac{\beta+Cp}{1-Cp},\\
+ m_-&=\min(1,m),& M_+&=\max(1,M),&
+ J&=g M_+ .
+\end{aligned}
+\end{equation}
+
+For graphs of slope at most $p$, the slope of the map from
+initial to terminal phase lies between $m$ and $M$. We use
+$g$ to bound the change in terminal phase as the graph varies
+and $J$ to bound the change in angular derivative as the
+slopes vary on a fixed graph.
+
+Given a forward transition $P$, one can check (H2) by solving
+the terminal $u'$ equation for $u$ and verifying coverage and
+injectivity on the whole mixed box. When the block $P_{u',u}$
+is invertible, implicit differentiation gives
+\[
+ D_{u'}b_i=P_{u',u}^{-1},\qquad
+ D_s b_i=-P_{u',u}^{-1}P_{u',s}.
+\]
+The other derivatives follow by the chain rule. Confinement
+between the endpoints requires a separate check of the
+intervening trajectory.
+
+We use $a_i$ to update the stable graph at the terminal phase
+and $b_i$ to update the unstable graph at the initial phase.
+The first task is to relate the two phases.
+
+\begin{construction}
+Let $H=(H_i)_i$ be a family of graphs $H_i=(S_i,U_i)$ over
+$\T$ in the boxes, with Lipschitz constant at most $p$.
+Given $\theta$, solve
+\[
+   \Theta_i(\theta)=f_i\big(\theta,S_i(\theta),
+                              U_{i+1}(\Theta_i(\theta))\big).
+\]
+Put $w_i=(\theta,S_i(\theta),U_{i+1}(\Theta_i(\theta)))$ and set
+$\mathcal T H=(\widetilde S,\widetilde U)$ by
+\begin{equation}\label{eq:transform}
+       \widetilde U_i(\theta)=b_i(w_i),\qquad
+       \widetilde S_{i+1}(\Theta_i(\theta))=a_i(w_i).
+\end{equation}
+\end{construction}
+
+The following bounds ensure that \eqref{eq:transform} is well
+defined for every such family and converges under iteration.
+The norm of a graph family is the supremum over all sections
+and phases.
+
+\begin{theorem}\label{thm:blocks}
+Assume \textup{(H1)--(H3)} for the cyclic sections and mixed
+transitions \eqref{eq:cross}. With the bounds
+\eqref{eq:blocks} and constants \eqref{eq:constants}, suppose
+that for some $p>0$
+\begin{equation}\label{eq:bounds}
+ \begin{gathered}
+ r+D<1,\quad Cp<\min(1,\alpha),\qquad
+                 E+DpM_+\le p m_-,\\
+ q=D(1+pg)+pg<1,\qquad
+               \frac{D(M_++pJ)+pJ}{m_-}<1 .
+ \end{gathered}
+\end{equation}
+There is a unique family of graphs
+$H=(H_i)_i$ over the phase in the boxes that the transitions
+carry onto one another. They are $C^1$ of slope at most $p$.
+Their suspension $\mathcal S$ is an embedded invariant two-torus.
+For every complete flow orbit $\mathcal O$ on the prescribed
+itinerary, the successive visits to each $\Pi_i$ form a
+bi-infinite orbit of the first return map on the trace of
+$\mathcal S$. We have
+\[
+ \mathcal O\cap\Pi_i\subseteq\mathcal S\cap\Pi_i
+       =\operatorname{graph} H_i,\qquad \mathcal O\subseteq\mathcal S .
+\]
+
+With $H^{(0)}=0$, $H^{(j+1)}=\mathcal T H^{(j)}$ and
+$R=\|H^{(1)}\|_\infty$ one has
+\begin{equation}\label{eq:cert}
+        \|H-H^{(j)}\|_\infty\le q^j R/(1-q),\qquad
+        R/(1+q)\le\|H\|_\infty\le R/(1-q).
+\end{equation}
+A passage through $(\theta,0,0)$ on section $i$ lies on
+this torus exactly when $H_i(\theta)=0$. Thus
+$\|H_i^{(j)}(\theta)\|>q^jR/(1-q)$ excludes the entry
+point from every torus following this itinerary.
+The estimate controls the graphs on the sections.
+\end{theorem}
+
+\begin{proof}
+We prove contraction of \eqref{eq:transform}, establish
+regularity and then locate every complete orbit in the itinerary.
+
+\bhead{Step 1. A contraction of graphs.}
+In the uniform norm the graph families in the construction
+form a complete metric space. On the lift, the right side of
+the equation for $\Theta_i(\theta)$ contracts by $Cp$. The
+solution commutes with integer translation. For
+$\Delta\theta>0$ the increments of the lifts satisfy
+\[
+   (\alpha-Cp)\Delta\theta
+      \le\Delta\Theta_i+Cp|\Delta\Theta_i|,\qquad
+   |\Delta\Theta_i|\le(\beta+Cp)\Delta\theta+Cp|\Delta\Theta_i|.
+\]
+Since $Cp<1$, the first inequality implies $\Delta\Theta_i>0$.
+Together the inequalities give $m\le\Delta\Theta_i/\Delta\theta\le M$.
+Thus $\Theta_i$ is a bi-Lipschitz circle homeomorphism, and
+both outputs in \eqref{eq:transform} are defined at every phase.
+Their norms are at most $r+D$. As functions of $\theta$ the
+two normal inputs have joint Lipschitz bound $pM_+$, so the
+output slopes are bounded by $(E+DpM_+)/m_-$.
+
+For two graph families at uniform distance $\Delta$, the difference
+$\eta$ in terminal phases at fixed input satisfies
+$\eta\le C(\Delta+p\eta)$, so $\eta\le g\Delta$. The normal
+outputs at their respective arguments thus differ by at most
+$D(1+pg)\Delta$. Comparing stable outputs at the same terminal
+phase adds at most $pg\Delta$ by the slope bound. Hence the
+transform contracts by $q$.
+
+Since every $\Theta_i$ is onto, the transitions carry the fixed
+graphs onto one another. Geometric summation gives the upper
+bounds in \eqref{eq:cert}. The lower bound follows from
+$R\le\|\mathcal T0-\mathcal T H\|_\infty+\|H\|_\infty$.
+
+\bhead{Step 2. Continuous derivatives.}
+We now hold the graph fixed and solve for its derivatives.
+The differentiated equations define a transform on continuous
+slope fields $(P_i,Q_i)$ of norm at most $p$. At phase $\theta$
+let $P=P_i(\theta)$ and $Q=Q_{i+1}(\Theta_i(\theta))$ denote
+the trial slopes. Evaluating all partial derivatives at $w_i$
+and suppressing the leg index on $a,b,f$, we obtain the trial
+angular derivative $\tau$ and the two output slopes
+\[
+ \begin{aligned}
+ \tau&=(f_\theta+f_sP)/(1-f_{u'}Q),\\
+ \widetilde Q_i(\theta)&=b_\theta+b_sP+b_{u'}Q\tau,\\
+ \widetilde P_{i+1}(\Theta_i(\theta))&=
+                (a_\theta+a_sP+a_{u'}Q\tau)/\tau .
+ \end{aligned}
+\]
+Here $m\le\tau\le M$ and the output norm is at most
+$(E+DpM_+)/m_-\le p$. For input fields differing by at
+most $\Delta$, subtract the equations
+$\tau=f_\theta+f_sP+f_{u'}Q\tau$. By the joint derivative
+norm in \eqref{eq:blocks},
+\[
+ |\Delta\tau|\le C(M_+\Delta+p|\Delta\tau|),
+       \qquad |\Delta\tau|\le J\Delta.
+\]
+The changes in $\widetilde Q_i$ and in the numerator
+$a_\theta+a_sP+a_{u'}Q\tau$ are at most $D(M_++pJ)\Delta$.
+Writing $A_1,A_2$ for the values of this numerator for the
+two fields, we have
+\[
+ \left\|\frac{A_1}{\tau_1}-\frac{A_2}{\tau_2}\right\|
+ \le \frac{\|A_1-A_2\|+p|\tau_1-\tau_2|}{m_-}
+\]
+since $\|A_2/\tau_2\|\le p$. The last inequality in
+\eqref{eq:bounds} gives contraction. Because $\Theta_i$ and its
+inverse preserve null sets, the transform is also a contraction
+on essentially bounded measurable slope fields of norm at most
+$p$. By the chain rule, the almost-everywhere derivatives of
+the Lipschitz graphs form a fixed field there. They must agree
+almost everywhere with the continuous fixed field. Absolute
+continuity now gives $C^1$ regularity.
+
+\bhead{Step 3. All complete orbits.}
+On a complete orbit $\mathcal O$ let $\Delta$ be the supremum of normal
+distances to the graphs at the phases of the visits. For a
+leg starting at $\theta$, the distance $\eta$ of the terminal
+phase from $\Theta_i(\theta)$ satisfies $\eta\le C(\Delta+p\eta)$,
+so $\eta\le g\Delta$. By \eqref{eq:cross} the initial unstable
+error is at most $D(1+pg)\Delta$ and the terminal stable error
+at most $D(1+pg)\Delta+pg\Delta$. Each visit ends one leg and
+begins the next, so $\Delta\le q\Delta$ and $\Delta=0$.
+Thus each visit to $\Pi_i$ lies on the graph of $H_i$.
+Since $Cp<1$, implicit differentiation on the fixed graphs
+gives $C^1$ phase maps $\Theta_i$ with $\Theta_i'\ge m>0$.
+Their composition around the circuit gives the first return
+by (H1). As in Proposition~\ref{prop:matching}, the graphs
+therefore suspend to an embedded torus with the stated traces.
+By flow uniqueness every segment between successive visits
+lies in this suspension. These segments cover $\mathcal O$
+since the hit times on the compact graphs are bounded away from zero.
+\end{proof}
+
+Suppose the transitions depend continuously on a parameter
+$\lambda$ in a closed ball $D_0$ of dimension $\dim B_s+\dim B_u$,
+with the bounds uniform. Suppose also that a prescribed passage
+starts at $(\theta,0,0)$ on section $i$ for each $\lambda$.
+Fix $\theta$ and put $F_j(\lambda)=H^{(j)}_{i,\lambda}(\theta)$.
+A parameter placing the passage on the torus exists if
+\begin{equation}\label{eq:degree}
+ \deg(F_j,\operatorname{int} D_0,0)\ne0,\qquad
+ \inf_{\partial D_0}\|F_j\|>\frac{q^j}{1-q}\sup_{D_0}R .
+\end{equation}
+Uniform contraction gives continuous dependence of the graphs
+on the parameter. By \eqref{eq:cert} the straight homotopy from
+$F_j$ to $H_{i,\lambda}(\theta)$ avoids zero on the boundary.
+The latter map thus has nonzero degree and vanishes at an
+interior parameter. This argument tests one orbit. For a
+prescribed single entrance circle the matching conditions
+are \eqref{eq:match}.
+
+\subsection{A finite certificate for one prescribed phase}
+
+One iterate suffices to exclude all phases at one parameter
+and to prove existence of a parameter for each prescribed
+phase. For scalar $s,u$, $\lambda=(\lambda_1,\lambda_2)$,
+$\|\lambda\|_\infty\le1/8$ and $d=1/128$, consider the return
+\begin{equation}\label{eq:mixedexample}
+\begin{aligned}
+ f&=\theta+(s+u')/16,\\
+ a&=\lambda_1+d\sin(2\pi\theta)+s/8+u'/16,\\
+ b&=\lambda_2+d\cos(2\pi\theta)-s/16+u'/8 .
+\end{aligned}
+\end{equation}
+These data specify a return map. An application to a tube
+still requires control between hits. The map is a diffeomorphism
+on $\T\times\R^2$. Indeed $b=u$ determines $u'$. For the
+inverse, at fixed outputs we solve $a=s'$ for $s$ in terms of
+$\theta$. The resulting angular lift has derivative
+$1-\pi d\cos(2\pi\theta)>0$. On the mixed box both $a$ and
+$b$ lie in the interiors of the unit intervals.
+
+We may take
+\[
+ \alpha=\beta=1,\quad C=1/8,\quad D=3/16,\quad
+ E=1/16,\quad p=1/4,\quad r=17/128 .
+\]
+Substitution gives $m=31/33$, $M=33/31$, $q=7/31$ and verifies
+\eqref{eq:bounds}. The first iterate from zero is
+\[
+ H_\lambda^{(1)}(\theta)=
+      \lambda+d(\sin(2\pi\theta),\cos(2\pi\theta)).
+\]
+At $\lambda=0$, $R=d$ and for every $\theta$
+\[
+ \|H_0^{(1)}(\theta)\|_\infty\ge d/\sqrt2>7d/24=qR/(1-q).
+\]
+Thus no point $(\theta,0,0)$ lies on the invariant graph
+at this parameter.
+
+Now fix $\theta$ and vary $\lambda$ in the square
+$D_0=\{\|\lambda\|_\infty\le1/8\}$. The map
+$F_1\colon\lambda\mapsto H_\lambda^{(1)}(\theta)$ is a
+translation by a vector of norm at most $d$, so its degree
+about zero is one. Moreover,
+\[
+ \inf_{\partial D_0}\|F_1\|_\infty\ge15/128
+    >(7/24)(17/128)\ge \frac q{1-q}\sup_{D_0}R .
+\]
+By \eqref{eq:degree}, for each $\theta$ there is a parameter
+$\lambda$ with $H_\lambda(\theta)=0$. No parameter works
+for the whole circle, since invariance of the zero graph
+would require $b(\theta,0,0)\equiv0$.
+\input{certificatefigure}%

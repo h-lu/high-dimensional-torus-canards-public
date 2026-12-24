@@ -1,0 +1,62 @@
+% BEGIN ILLUSTRATION crossing
+\par
+In Figure~\ref{fig:crossing}(a) each cut at fixed $r$ gives
+one point of the local intersection curve in
+Theorem~\ref{thm:strong}. A passage hits $\Sigma$ once per
+fast turn. In (b) we take $\lambda=-1$, $\eps=1/16$ in
+\eqref{eq:model} and set $x=w=t/16$ in physical time $t$.
+We plot the solution (solid) and the layer profile $y=-x^2/2$
+(dashed) on the same vertical scale, dividing both by $1/16$.
+For $\theta(0)=1/4$ the dots mark $t+1/4\equiv0\bmod 1$. Each open circle
+at $\theta=1$ repeats the hit at $\theta=0$ below it.
+As the initial phase varies, the orbits fill the shaded strip.
+Identifying its upper and lower edges gives the annulus.
+
+\begin{figure}[htbp]
+\centering
+\input{crossingdata}%
+\begin{tikzpicture}[cc plot]
+\node[cc head] at (0,61) {(a) Fixed $r$ (schematic)};
+\node[cc head] at (50,61) {(b) A trajectory and its phase shifts};
+\draw[cc axis] (4,22)--(4,54) node[above,black] {$M$};
+\draw[cc axis] (4,22)--(39,22) node[right,black] {$z/h$};
+\draw[cc negative] (7,52) .. controls (11,46) and (16,41) .. (21,39)
+     .. controls (26,37) and (32,34) .. (36,26);
+\draw[cc positive] (7,26) .. controls (12,29) and (17,34) .. (21,39)
+     .. controls (25,44) and (31,48) .. (36,51);
+\fill (21,39) circle (2.4pt);
+\draw[cc negative] (3,14)--(11,14);
+\node[cc leg] at (13,14) {from $x<0$};
+\draw[cc positive] (3,7)--(11,7);
+\node[cc leg] at (13,7) {from $x>0$};
+% Both axes in (b) have the same physical clock.
+\begin{scope}[shift={(88,42)},x=5.1mm,y=9mm]
+\draw[cc axes] (-6,-1.25)--(-6,1.25);
+\node at (-6.72,1.58) {$y/\eps$};
+\foreach \v in {-1,0,1}
+  \draw[cc axes] (-6,\v)--++(-2pt,0) node[left,black] {$\v$};
+\draw[cc grid] (-6,0)--(6,0);
+\ccVisitGuides
+\draw[cc model,dash pattern=on 3pt off 2pt] \ccLayer;
+\draw[cc selected] \ccFinite;
+\ccVisitDots
+\node[fill=white] at (0,-.59) {layer};
+\end{scope}
+\begin{scope}[shift={(88,7)},x=5.1mm,y=13mm]
+\fill[Passage!10] (-6,0) rectangle (6,1);
+\draw[cc axes] (-6,1)--(-6,0)--(6,0)--(6,1);
+\draw[cc guide] (-6,1)--(6,1);
+\foreach \v in {0,1}
+  \node[left] at (-6,\v) {$\v$};
+\node at (-7.1,.5) {$\theta$};
+\ccCrossingPhase
+\foreach \t in {-6,-4,-2,0,2,4,6}
+  \draw[cc axes] (\t,0)--++(0,-2pt) node[below,black] {$\t$};
+\node[right=1pt] at (6,0) {$t$};
+\end{scope}
+\end{tikzpicture}
+\caption{Transverse traces in (a) and the exact solution
+$y=-w^2/2+\eps$ of \eqref{eq:model} in (b), with dots at fast section hits.}
+\label{fig:crossing}
+\end{figure}
+% END ILLUSTRATION crossing

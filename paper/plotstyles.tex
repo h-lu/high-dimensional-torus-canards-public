@@ -1,0 +1,19 @@
+% Shared styles for the section drawings. The coordinate unit is a millimetre.
+\tikzset{
+ cc axes/.style={black!74,line width=.42pt},
+ cc axis/.style={cc axes,-{Stealth[length=1.55mm,width=1.45mm]}},
+ cc grid/.style={black!24,line width=.4pt},
+ cc guide/.style={black!55,densely dashed,line width=.45pt},
+ cc plot/.style={x=1mm,y=1mm,font=\footnotesize,
+      every node/.style={inner sep=1.8pt},line join=round,line cap=round},
+ cc head/.style={anchor=west,font=\small\bfseries,inner sep=0pt},
+ cc leg/.style={anchor=west,inner sep=0pt},
+ cc selected/.style={Passage,line width=1.08pt},
+ cc loss/.style={Escape,line width=1.08pt},
+ cc negative/.style={OvalA,line width=1pt},
+ cc positive/.style={OvalS,line width=1pt,dash pattern=on 4pt off 1.8pt},
+ cc model/.style={black!82,line width=.85pt},
+ cc arrow/.style={-{Stealth[length=2.05mm,width=1.85mm]}},
+ cc flow/.style={postaction={decorate},decoration={markings,
+     mark=at position #1 with {\arrow{Stealth[length=2.35mm,width=2.05mm]}}}}
+}

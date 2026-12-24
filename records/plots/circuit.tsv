@@ -1,0 +1,10 @@
+event	elapsed_time	u_lift	theta_lift	theta_mod_1
+entry	0	-1/16	1/3	1/3
+fast	2/3	13/304	1	0
+exit	19/24	1/16	9/8	1/8
+fast	5/3	61/304	2	0
+fast	8/3	109/304	3	0
+fast	11/3	157/304	4	0
+fast	14/3	205/304	5	0
+fast	17/3	253/304	6	0
+return	19/3	15/16	20/3	2/3

@@ -1,0 +1,12 @@
+Time-one residuals as polynomials of omega, coefficient of w^N eps^j.
+Unforced exact ratio and first nonzero index (all lower rows zero)
+N= 2  j=1  C_j = (-24)omega^3
+N= 3  j=1  C_j = (18)omega^2
+N= 4  j=3  C_j = (-25600)omega^3
+N= 5  j=2  C_j = (600)omega^2
+N= 6  j=5  C_j = (-59185728)omega^3
+N= 7  j=3  C_j = (29400)omega^2
+N= 8  j=7  C_j = (-245691850752)omega^3
+N= 9  j=4  C_j = (1905120)omega^2
+N=10  j=9  C_j = (-1616860080000000)omega^3
+PASS

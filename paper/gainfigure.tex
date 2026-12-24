@@ -1,0 +1,61 @@
+% BEGIN ILLUSTRATION gain
+For the rate in Figure~\ref{fig:gain}, $L$ falls by $1/2$
+over one turn and rises by $J$ from $s_*=1/3$ to $z_*=2/3$.
+When $\psi(s_*)>0$, this rise enters \eqref{eq:prefactor}
+through the maximum over the circuit in \eqref{eq:rate}.
+
+\begin{figure}[htbp]
+\centering
+\input{gaindata}%
+\begin{tikzpicture}[cc plot]
+\node[cc head] at (0,80) {(a) Instantaneous rate};
+\node[anchor=east] at (121,80) {$\lambda(z)=-1/2-\cos(2\pi z)$};
+\begin{scope}[shift={(13,68)},x=102mm,y=12mm]
+\fill[Escape!18] \ccArc -- cycle;
+\draw[cc axes] (0,.58)--(0,-1.55);
+\draw[cc axis] (0,0)--(1.045,0) node[right,black] {$z$};
+\foreach \v/\lab in {.5/{1/2},0/0,-1/{-1},-1.5/{-3/2}}
+   \draw[cc axes] (0,\v)--++(-2pt,0) node[left,black] {$\lab$};
+\foreach \u in {.33333333,.66666667}
+  \draw[cc guide] (\u,0)--(\u,-1.55);
+\draw[cc model] \ccRate;
+\fill[Escape] (.33333333,0) circle (2.1pt);
+\fill[Escape] (.66666667,0) circle (2.1pt);
+\node[above left] at (.328,0) {$1/3$};
+\node[above right] at (.672,0) {$2/3$};
+\node at (.50,-.66) {positive area $J$};
+\draw[cc axis] (.5,-.46)--(.5,.12);
+\node[above] at (1,0) {$1$};
+\end{scope}
+\node[cc head] at (0,43) {(b) Accumulated rate};
+\node[anchor=east] at (121,43) {$L(z)=-z/2-\sin(2\pi z)/(2\pi)$};
+\begin{scope}[shift={(13,36)},x=102mm,y=60mm]
+\draw[cc axes] (0,0)--(0,-.51);
+\draw[cc axis] (0,0)--(1.045,0) node[right,black] {$z$};
+\foreach \v/\lab in {0/0,-.25/{-1/4},-.5/{-1/2}}
+   \draw[cc axes] (0,\v)--++(-2pt,0) node[left,black] {$\lab$};
+\draw[cc grid] (0,-.5)--(1,-.5);
+\draw[cc guide] (.33333333,0)--(.33333333,\ccMinL);
+\draw[cc guide] (.66666667,0)--(.66666667,\ccMaxL);
+\draw[cc guide] (.33333333,\ccMinL)--(.94,\ccMinL);
+\draw[cc guide] (.66666667,\ccMaxL)--(.94,\ccMaxL);
+\draw[cc model] \ccPrimitive;
+\draw[white,line width=1.6pt] \ccIncrease;
+\draw[cc loss,dash pattern=on 3.6pt off 1.5pt] \ccIncrease;
+\fill[Escape] (.33333333,\ccMinL) circle (2.2pt);
+\fill[Escape] (.66666667,\ccMaxL) circle (2.2pt);
+\node[above] at (.33333333,0) {$s_*$};
+\node[above] at (.66666667,0) {$z_*$};
+\draw[cc axes,{Stealth[length=1.4mm]}-{Stealth[length=1.4mm]}]
+    (.937,\ccMinL)--(.937,\ccMaxL) node[midway,right,black] {$J$};
+\fill (1,-.5) circle (2.2pt);
+\node at (.805,-.444) {$\Lambda=-1/2$};
+\node[above] at (1,0) {$1$};
+\end{scope}
+\end{tikzpicture}
+\caption{The shaded integral in (a) equals the dashed rise in (b).
+The curves sample $\lambda$ and its primitive in the example
+of Theorem~\ref{thm:threshold}.}
+\label{fig:gain}
+\end{figure}
+% END ILLUSTRATION gain

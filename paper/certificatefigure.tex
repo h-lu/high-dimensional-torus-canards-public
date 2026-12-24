@@ -1,0 +1,59 @@
+% BEGIN ILLUSTRATION certificate
+\par
+For the return \eqref{eq:mixedexample}, Figure~\ref{fig:certificate}
+shows $(S^{(1)},U^{(1)})/d$ on two scales. The dashed square
+about the origin represents the error bound \eqref{eq:cert}
+in the maximum norm.
+In (a) the circle misses this square. In (b) the boundary
+$F_1(\partial D_0)/d$ winds once around the square in the
+positive direction, giving the degree in \eqref{eq:degree}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[cc plot]
+\node[cc head] at (0,61) {(a) Fixed $\lambda=0$};
+\node[cc head] at (64,61) {(b) Fixed $\theta=0$};
+\begin{scope}[shift={(26,32)},x=18mm,y=18mm]
+\fill[Escape!16] (-.29166667,-.29166667) rectangle (.29166667,.29166667);
+\draw[Escape,line width=.7pt,densely dashed]
+     (-.29166667,-.29166667) rectangle (.29166667,.29166667);
+\draw[cc axis] (-1.30,0)--(1.37,0);
+\draw[cc axis] (0,-1.25)--(0,1.26);
+% Split the two semicircles at 45-degree intervals.
+\draw[cc selected,cc flow=.145] (0,1)
+     arc (90:45:1) arc (45:0:1) arc (0:-45:1) arc (-45:-90:1);
+\draw[cc selected,cc flow=.145] (0,-1)
+     arc (-90:-135:1) arc (-135:-180:1) arc (-180:-225:1) arc (-225:-270:1);
+\fill (0,0) circle (1.6pt) node[below right] {$0$};
+\fill[Passage] (0,1) circle (2pt);
+\fill[Passage] (1,0) circle (2pt);
+\node[right] at (.04,1.135) {$\theta=0$};
+\node[right] at (1.02,-.16) {$\theta=1/4$};
+\node[left] at (0,-1.14) {$-1$};
+\node[above left] at (-1.025,0) {$-1$};
+\end{scope}
+\begin{scope}[shift={(90,31)},x=1.125mm,y=1.125mm]
+\fill[Escape!16] (-4.95833333,-4.95833333) rectangle (4.95833333,4.95833333);
+\draw[Escape,line width=.7pt,densely dashed]
+    (-4.95833333,-4.95833333) rectangle (4.95833333,4.95833333);
+\draw[cc axis] (-21,0)--(21,0);
+\draw[cc axis] (0,-19)--(0,21);
+\draw[cc selected] (-16,-15) rectangle (16,17);
+\draw[cc selected,cc arrow] (-12,-15)--(-6,-15);
+\draw[cc selected,cc arrow] (16,5)--(16,11);
+\draw[cc selected,cc arrow] (12,17)--(6,17);
+\draw[cc selected,cc arrow] (-16,-4)--(-16,-10);
+\fill (0,0) circle (1.6pt) node[below right] {$0$};
+\node[right] at (0,19) {$17$};
+\node[left] at (0,-17) {$-15$};
+\node[above left] at (-16.15,0) {$-16$};
+\node[above right] at (16.15,0) {$16$};
+\end{scope}
+\node at (26,4) {Error radius $7/24$};
+\node at (90,4) {Error radius $119/24$};
+\end{tikzpicture}
+\caption{First iterate $(S^{(1)},U^{(1)})/d$ for $d=1/128$,
+with (a) varying phase and (b) varying parameter on $\partial D_0$.}
+\label{fig:certificate}
+\end{figure}
+% END ILLUSTRATION certificate

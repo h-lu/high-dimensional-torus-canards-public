@@ -1,0 +1,70 @@
+% BEGIN ILLUSTRATION control
+\par
+How small can the second control be? Figure~\ref{fig:control}
+uses the phase-independent example from Step~4 of the proof
+of Theorem~\ref{thm:compensate}. Take $b=1$, $d=1/8$,
+$f_0=\rho\psi_0$ with $\rho>0$ and $\mathcal A=-U+V$ on the
+support interval. The three profiles are translates of the
+same nonnegative nonzero smooth bump on $[-1/16,1/16]$.
+For each weight in \eqref{eq:weightedclosure}, translation
+gives a common integral that cancels. We solve the resulting
+two linear equations with 256-bit ball arithmetic at
+$1/\eps=4^j$, $j=0,\ldots,5$. Even at $\eps=1/1024$, where
+$-\lambda_2/\rho\approx5.15\times10^{-112}$, omitting the
+second control would leave a nonzero endpoint displacement.
+
+\begin{figure}[htbp]
+\centering
+\input{controldata}%
+\begin{tikzpicture}[cc plot]
+\node[cc head] at (0,72) {(a) Order of the supports};
+\begin{scope}[shift={(6,61)},x=108mm]
+\node at (.0625,4.9) {local};
+\node at (.9375,4.9) {local};
+\fill[black!11] (0,-2) rectangle (.125,2);
+\fill[black!11] (.875,-2) rectangle (1,2);
+\draw[cc axis] (0,0) --(1.035,0) node[right,black] {$z$};
+\draw[cc axes] (0,-1)--(0,1) (1,-1)--(1,1);
+\foreach \u/\name in {0/0,.25/{1/4},.5/{1/2},.75/{3/4},1/1}
+    \node[below] at (\u,-2) {$\name$};
+\draw[Passage,fill=Passage!15] (.1875,-2) rectangle (.3125,2);
+\draw[black!70,fill=black!8] (.4375,-2) rectangle (.5625,2);
+\draw[Escape,fill=Escape!13,densely dashed] (.6875,-2) rectangle (.8125,2);
+\foreach \u/\idx/\lab in {.25/1/{\lambda_1},.5/0/\rho,.75/2/{\lambda_2}}{
+  \node at (\u,0) {$J_{\idx}$};
+  \node at (\u,4.9) {$\lab\psi_{\idx}$};
+}
+\end{scope}
+\node[cc head] at (0,49) {(b) First control};
+\node[cc head] at (63,49) {(c) Second control};
+\node at (30,43) {$-\lambda_1/\rho$};
+\node at (96,43) {$-\lambda_2/\rho$};
+\begin{scope}[shift={(10,11)},x=8mm,y=28mm]
+\foreach \val/\lab in {0/0,.25/{1/4},.5/{1/2},.75/{3/4},1/1}{
+  \draw[cc grid] (-.38,\val)--(5.34,\val);
+  \node[left] at (-.38,\val) {$\lab$};
+}
+\draw[cc axes] (-.38,1)--(-.38,0)--(5.34,0);
+\foreach \n [count=\i from 0] in {1,4,16,64,256,1024}
+   \draw[cc axes] (\i,0)--++(0,-2pt) node[below,black] {$\n$};
+\ccFirstControl
+\end{scope}
+\begin{scope}[shift={(76,39)},x=8mm,y=.233333333mm]
+\foreach \val in {0,-40,-80,-120}{
+  \draw[cc grid] (-.38,\val)--(5.34,\val);
+  \node[left] at (-.38,\val) {$10^{\val}$};
+}
+\draw[cc axes] (-.38,0)--(-.38,-120)--(5.34,-120);
+\foreach \n [count=\i from 0] in {1,4,16,64,256,1024}
+   \draw[cc axes] (\i,-120)--++(0,-2pt) node[below,black] {$\n$};
+\ccSecondControl
+\node[left] at (4.65,-107) {$\approx 5.15\times10^{-112}$};
+\end{scope}
+\node at (30,1.6) {$1/\eps$};
+\node at (96,1.6) {$1/\eps$};
+\end{tikzpicture}
+\caption{Ordered supports in (a) and scaled control strengths
+on linear (b) and logarithmic (c) vertical axes.}
+\label{fig:control}
+\end{figure}
+% END ILLUSTRATION control

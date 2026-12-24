@@ -1,0 +1,20 @@
+Quadratic model: eps=1/16, theta(0)=1/4, t=-6..6, 12 exact phase hits.
+Carrier: mu=0, d=1/16, eps=3/19. Entry 1/3, exit 1/8, return 2/3, 6 fast hits.
+Control: six strength pairs by determinants, inside the original Arb intervals.
+Gain: 192 chords. Lambda=-1/2, positive gain J=[0.1089977810442294 +/- 4.20e-17].
+Resonance: two leading polynomial zero sets. H2 and H3 have 2 and 3 marked zeros.
+Selection: S={+,-}, R=1, n=0..4. Separate coefficient, 160 chords, values 0,2,0.
+2fe6edb9cabeea70e31652a970fc4fbc4ad14452f569f6238446ae9fb604e0e9 paper/circuitdata.tex
+f322b0242f5457b2e9338bede4e6940bbe1ae1c79a6fb366b9919f8dc270f5fa paper/controldata.tex
+b5f44efe01e5f23123f1fcd5b72ad3e89667d565cfdd834ff2bd98b7efe059cf paper/crossingdata.tex
+1a9d2b958bf44a32f982b1b062ae45ae43f9c7edc097e215b5dceae0c85964d1 paper/gaindata.tex
+279b71ce8a0d174d0929d936833ae3647bfb2a5b0a13b70920a214e324445915 paper/resonancedata.tex
+f77b138aa8c346961e5efba1441df84a14a2bd50db2e49530c42572adb707fdd paper/selectiondata.tex
+2a3b611d8691986c7694d4fb3778a71e14024a2acdedec37c9dedc880f09a6c2 records/plots/circuit.tsv
+99528d9610185eebf6b6d5f77ea9ac73a22b51ff4469ae51c9bb007a463483fd records/plots/control.tsv
+0f163071f1bb99067482ca6ece9255a67cf0edfcd98201581cba6502c12b0b1f records/plots/crossing.tsv
+d6b129ec80f852115fe9a13e7aa6672002c7963dadbd7c8c48ec84066a622adc records/plots/gain.tsv
+af05684c39b0738e642b11249878cdbff9f46a39dd02e3c55d4715cc2f0aac5e records/plots/resonance.tsv
+57c8ec08cc3733ab549aa4d82d198e6c33cfc2e87b6f526d4d5d2c4d297b2f6a records/plots/selection.tsv
+Identical files at 256 and 384 bits. Data and TikZ compared in full.
+PASS

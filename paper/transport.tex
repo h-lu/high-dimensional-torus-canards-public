@@ -1,0 +1,373 @@
+\section{Expansion on the return and loss of confinement}\label{sec:circuits}
+
+The torus in Section~\ref{sec:forced} can stay close to the
+cylinder while missing every passage. We add a fast direction
+that contracts near the folded saddle but can expand elsewhere.
+For nonzero net exponent we reduce confinement to a bound
+on the height over the whole circuit. We compute its logarithmic
+growth rate for a class of forcings and its leading factor in
+an example. At zero net exponent even the existence of a
+nonempty compact invariant set can depend on the rotation number.
+
+\subsection{Reduction of all compact invariant sets}
+
+We keep the displacements $U,V$ of \eqref{eq:reference},
+with $\chi(z)=z$ on $|z|\le d<1/4$ and $b>0$ as in
+\eqref{eq:forced}. We add a fast scalar $g\in\R$ and consider
+on $\T^2\times\R^3$ the system
+\begin{equation}\label{eq:gate}
+\begin{aligned}
+ \dot z&=\eps,\qquad \dot\theta=1+\omega(z)U^2,\\
+ \dot U&=\chi(z)U+U^2/2+(1+\omega(z)g^2)V,\\
+ \dot V&=\eps b(1+\omega(z)g^2)U,\\
+ \dot g&=\lambda(z)g+F_\eps(\theta,z)+\omega(z) U .
+\end{aligned}
+\end{equation}
+All data are smooth and periodic. We assume $\omega\ge0$,
+with $\omega$ nonzero on some return arc. On $|z|\le d$,
+$\omega,F_\eps$ vanish and $\lambda(z)<0$. On the return $g$ receives
+feedback from $U$ and affects both displacement equations.
+At the fold it supplies an additional stable multiplier
+$\exp(\lambda(0))$. The local passage $U=V=g=0$ belongs to
+the sheets in $g=0$. We need completeness only on compact
+invariant sets and on the three-dimensional invariant
+submanifold $U=V=0$ with coordinates $(\theta,z,g)$.
+
+At an extremum of $V$ on a nonempty compact invariant set,
+$U=0$ and
+\[
+                \ddot V=\eps b(1+\omega(z)g^2)^2 V .
+\]
+The maximum of $V$ is therefore nonpositive and the minimum
+nonnegative. Hence $V=0$ throughout the set and $\dot V=0$
+implies $U=0$. On $U=V=0$ the angular speed is one.
+With
+\[
+          L(z)=\int_0^z\lambda(s)\,\dd s,\qquad
+          \Lambda=L(1),\qquad \Omega=1/\eps\pmod1 ,
+\]
+the exact return at $z=0$ is
+\begin{equation}\label{eq:affine}
+ (\theta,g)\longmapsto
+  (\theta+\Omega,\ e^{\Lambda/\eps}g+I_\eps(\theta)),\qquad
+ I_\eps(\theta)=\frac1\eps\int_0^1 e^{(\Lambda-L(s))/\eps}
+                  F_\eps(\theta+s/\eps,s)\,\dd s .
+\end{equation}
+Here $L$ is defined on the real lift of $z$. By
+Proposition~\ref{prop:matching} a torus with trace exactly
+$\{(\theta,0):\theta\in\T\}$ in \eqref{eq:affine} exists if
+and only if $I_\eps\equiv0$. On $U=V=0$, a solution with
+$g=0$ at the cut has $g=0$ throughout the local crossing by
+uniqueness. For a multiplier different from one, boundedness
+in both time directions determines the height at each phase.
+
+\begin{proposition}\label{prop:nonneutral}
+If $\Lambda\ne0$, every compact invariant set of \eqref{eq:gate}
+lies on a single smooth invariant graph $g=G(\theta,z)$ in
+$U=V=0$. Thus a torus with $|g|<r$ exists if and only if
+$\|G\|_\infty<r$. The torus given by the graph contains
+the passage through $(\theta,z,U,V,g)=(\theta_0,0,0,0,0)$
+exactly when $G(\theta_0,0)=0$.
+For $\Lambda<0$ the graph is given by
+\begin{equation}\label{eq:series}
+  G(\theta,0)=\sum_{j=1}^\infty
+       e^{(j-1)\Lambda/\eps}I_\eps(\theta-j\Omega).
+\end{equation}
+For $\Lambda>0$ it is
+$-\sum_{j\ge0}e^{-(j+1)\Lambda/\eps}I_\eps(\theta+j\Omega)$.
+\end{proposition}
+
+\begin{proof}
+For fixed $\eps$ the series and all their phase derivatives
+converge geometrically. The resulting graphs on the cut satisfy
+\eqref{eq:affine} and extend by the flow. A nonzero difference
+from the graph grows without bound under forward iteration
+for $\Lambda>0$ and backward iteration for $\Lambda<0$.
+An embedded invariant torus in the graph equals the graph
+by dimension and compactness.
+\end{proof}
+
+\subsection{The confinement threshold and its leading factor}
+
+To isolate the amplification during an excursion take
+\[
+   F_\eps=b_\eps\psi(z)f(\theta),\qquad
+   \psi\ge0,\quad\psi\not\equiv0,\qquad f>0 ,
+\]
+where $\psi$ vanishes on $|z|\le d$ and both profiles are smooth
+and periodic. Write $\bar f=\int_0^1 f(\theta)\,\dd\theta$.
+To test confinement we need the maximum
+$\|G\|_\infty=\max_{(\theta,z)\in\T^2}|G(\theta,z)|$, which
+depends on amplification over parts of the circuit.
+
+\begin{theorem}\label{thm:threshold}
+Let $\Lambda\ne0$. With $\psi,\lambda$ extended periodically
+to the lift, put
+\begin{equation}\label{eq:rate}
+   J=\max_{\substack{s\in\operatorname{supp}\psi,\ 0\le s\le1\\
+                        s\le z\le s+1}}
+          \bigl[L(z)-L(s)\bigr]-\max(0,\Lambda) .
+\end{equation}
+Along any sequence $\eps\downarrow0$ with $b_\eps\ne0$ we have
+\[
+          \lim_{\eps\downarrow0}\eps\log(\|G\|_\infty/|b_\eps|)=J .
+\]
+If $\lambda(z)=-1/2-\cos(2\pi z)$ and $\psi(1/3)>0$, then
+\begin{equation}\label{eq:prefactor}
+ \begin{aligned}
+ J&=\sqrt3/(2\pi)-1/6>0,\\
+ \frac{\|G\|_\infty}{|b_\eps|}
+    &\sim \bar f\,\psi(1/3)\sqrt{\frac{2}{\sqrt3\,\eps}}\,
+                                                 e^{J/\eps}.
+ \end{aligned}
+\end{equation}
+Thus for $b_\eps=B_0\sqrt\eps\,e^{-J/\eps}$ and a fixed
+tube radius $r$, a torus in the tube exists if
+$|B_0|\bar f\psi(1/3)\sqrt{2/\sqrt3}<r$ and is excluded for
+the strict reverse inequality, for all small $\eps>0$.
+In the existence case with $B_0\ne0$ it misses every selected
+exact local passage.
+\end{theorem}
+
+\input{gainfigure}%
+\begin{proof}
+We compute the rate, evaluate the leading factor in
+\eqref{eq:prefactor} and test the condition $\|G\|_\infty<r$
+of Proposition~\ref{prop:nonneutral}.
+
+\bhead{Step 1. Growth over one circuit.}
+For $\Lambda<0$, integration from $z-1$ to $z$ gives
+\[
+ G(\theta,z)=e^{\Lambda/\eps}G(\theta-\Omega,z)+
+ \frac{b_\eps}{\eps}\int_{z-1}^z e^{(L(z)-L(s))/\eps}
+       \psi(s) f(\theta+(s-z)/\eps)\,\dd s .
+\]
+For $\Lambda>0$ we solve backwards over $[z,z+1]$. Writing
+the future integration variable as $s+1$ and using
+$L(s+1)=L(s)+\Lambda$, we obtain
+\[
+ \begin{aligned}
+ G(\theta,z)&=e^{-\Lambda/\eps}G(\theta+\Omega,z)\\
+ &\quad-\frac{b_\eps}{\eps}\int_{z-1}^z
+ e^{(L(z)-L(s)-\Lambda)/\eps}
+       \psi(s) f(\theta+(s-z)/\eps+\Omega)\,\dd s .
+ \end{aligned}
+\]
+For $b_\eps\ne0$ all terms in either iteration have the same
+sign since $\psi\ge0$ and $f>0$. We sum the geometric weights
+at fixed $z$ and then maximize to obtain
+\[
+ \begin{gathered}
+  (\min f)K_\eps\le\frac{\|G\|_\infty}{|b_\eps|}
+                        \le(\max f)K_\eps,\\
+  K_\eps=\frac{\displaystyle\max_{0\le z\le1}
+       \int_{z-1}^{z} e^{(L(z)-L(s)-\max(0,\Lambda))/\eps}
+                        \psi(s)\,\dd s}
+                  {\eps(1-e^{-|\Lambda|/\eps})}.
+ \end{gathered}
+\]
+Simultaneous integer shifts of $s,z$ preserve $L(z)-L(s)$.
+Thus \eqref{eq:rate} bounds the exponential by $e^{J/\eps}$ on the support.
+For any rate just below $J$, continuity and the definition of
+support give a fixed $z$ and an interval of $s$ on which the
+rate exceeds this value and $\psi$ has a positive lower bound.
+We may approximate endpoints by interior points. Taking
+$\eps\log$ gives the asserted limit with $J$ as in \eqref{eq:rate}.
+
+\bhead{Step 2. The leading factor.}
+For the specified $\lambda$ we have $\Lambda=-1/2$. The only
+positive arc in a turn is $(1/3,2/3)$, with integral $J$ in
+\eqref{eq:prefactor}. The maximizing pair is unique modulo
+translation, with $s_*=1/3$, $z_*=2/3$ and $L''(s_*)=\pi\sqrt3$.
+Outside a small neighbourhood of this pair the rate drops by
+a fixed amount.
+
+For $z$ near $z_*$ we localize by a cutoff equal to one near
+$s_*$ and factor out $e^{(L(z)-L(s_*))/\eps}$. Replacing $f$
+by $\bar f$ in the remaining integral incurs an error $O(\eps)$
+uniformly in $\theta,z$ before multiplication by $1/\eps$.
+Indeed, we integrate by parts with a bounded periodic primitive
+of $f-\bar f$. The smooth amplitude times
+$e^{-(L(s)-L(s_*))/\eps}$ has uniformly bounded variation by
+monotonicity of the exponential on either side of $s_*$.
+For the mean term, $s=s_*+\sqrt\eps\,t$, Taylor's formula and
+Gaussian domination give
+$\sqrt\eps\,\bar f\psi(s_*)\sqrt{2\pi/L''(s_*)}(1+o(1))$.
+The remaining factor is largest at $z_*$. Later circuits
+contribute exponentially less.
+
+\bhead{Step 3. Confinement and the selected passages.}
+For $B_0\ne0$, substituting $b_\eps=B_0\sqrt\eps\,e^{-J/\eps}$
+in \eqref{eq:prefactor} gives
+$\|G\|_\infty\to |B_0|\bar f\psi(1/3)\sqrt{2/\sqrt3}$.
+Comparing this limit with $r$ gives the two strict alternatives
+by Proposition~\ref{prop:nonneutral}. The product $\psi f$ is
+nonnegative everywhere and positive for every phase on an
+arc about $1/3$. The kernel in \eqref{eq:affine} is positive,
+as are all weights in \eqref{eq:series} since $\Lambda=-1/2$.
+Hence for every $\theta$
+\[
+  \sgn G(\theta,0)=\sgn I_\eps(\theta)
+           =\sgn b_\eps=\sgn B_0 .
+\]
+By Proposition~\ref{prop:nonneutral} the torus misses every
+selected passage. For $B_0=0$ the graph is identically zero.
+\end{proof}
+
+If $|B_0|\bar f\psi(1/3)\sqrt{2/\sqrt3}=r$, the leading term
+in \eqref{eq:prefactor} does not decide the strict inequality
+$\|G\|_\infty<r$ of Proposition~\ref{prop:nonneutral}. Since
+the specified $b_\eps$ is flat, the two strict alternatives can
+occur for vector fields with identical jets in $\eps$ at zero.
+
+\subsection{Neutral transport and an arithmetic obstruction}
+
+Suppose $\Lambda=0$. In \eqref{eq:affine} write $I=I_\eps$.
+The equation for a graph at the cut is the classical additive
+cohomological equation
+\begin{equation}\label{eq:cohom}
+                 G(\theta+\Omega)-G(\theta)=I(\theta).
+\end{equation}
+For an irrational rotation the Gottschalk--Hedlund theorem
+\cite[p.~9]{CNP} gives a continuous solution if the partial
+sums of $I$ along one forward orbit are bounded. The Fourier
+divisors for smooth solutions appear in the proof of
+\cite[Proposition~2.3]{AK}. We also need to know whether every
+embedded torus is a graph. For rational rotations a compact
+invariant set, a torus and a graph have three distinct existence
+criteria.
+
+\begin{proposition}\label{prop:neutral}
+Suppose $\Lambda=0$ in \eqref{eq:gate}.
+If $\Omega=p/q$ in lowest terms, put
+$S_q(\theta)=\sum_{j=0}^{q-1} I(\theta+j\Omega)$.
+The following conditions are necessary and sufficient in the
+respective cases.
+\[
+\begin{array}{ll}
+ \text{Nonempty compact invariant set} & S_q^{-1}(0)\ne\varnothing,\\
+ \text{Embedded invariant two-torus} & \operatorname{int} S_q^{-1}(0)\ne\varnothing,\\
+ \text{Invariant graph over the whole base} & S_q\equiv0 .
+\end{array}
+\]
+
+If $\Omega$ is irrational, a nonempty compact invariant set exists
+exactly when \eqref{eq:cohom} has a continuous solution.
+An embedded $C^1$ invariant torus exists exactly when it has a
+$C^1$ solution, and each such torus is a graph. For $j=0,1$
+the corresponding $C^j$ test is zero mean of $I$ and convergence
+in $C^j$ of the Fej\'er sums with coefficients
+\begin{equation}\label{eq:fourier}
+ \widehat G_n=\frac{\widehat I_n}{e^{2\pi\ii n\Omega}-1}
+          \quad(n\ne0),\qquad \widehat G_0=0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The two cases differ in how a compact invariant set projects
+onto the phase circle.
+
+\bhead{Case 1. Rational rotation.}
+The $q$th return adds $S_q$ to the height. Every point of a
+compact invariant set on $z=0$ must satisfy $S_q(\theta)=0$.
+Conversely, each zero gives a periodic orbit through any
+height at that phase.
+
+Since $\dot z=\eps>0$, a torus meets $z=0$ in a nonempty
+compact one-manifold. No circle there lies in a vertical line,
+so its projection contains an interval. Conversely, in an open
+interval of zeros we choose a smooth oval whose projection
+misses its first $q-1$ translates. The $q$th return fixes this
+oval pointwise, so its iterates suspend to a torus by
+Proposition~\ref{prop:matching}. A graph requires $S_q\equiv0$,
+which suffices since then $G=q^{-1}\sum_{j=0}^{q-1}j I(\theta+j\Omega)$
+solves the equation.
+
+\bhead{Case 2. Irrational rotation.}
+By density a nonempty compact invariant set on the section
+projects onto the whole circle. The fibre maximum is upper semicontinuous
+and the minimum lower semicontinuous. Both obey \eqref{eq:cohom}.
+Their difference is invariant and upper semicontinuous, so its
+closed maximum set contains a dense orbit. The difference is
+constant and both functions are continuous. Conversely, a
+continuous solution suspends to a compact invariant set.
+Subtracting it from the height conjugates the return to a
+rotation times the identity. In these coordinates each orbit closure on the section is
+a horizontal circle. In the original coordinates it is a translate
+of the solution graph.
+
+For an embedded $C^1$ torus the section is a compact
+one-manifold. Each graph circle in it is a component by
+openness and compactness. Each component is invariant, so
+connectedness of the torus allows only one. A vertical tangent
+would remain vertical along a dense orbit and hence everywhere,
+contradicting full projection. Thus the graph is $C^1$. The
+converse follows by suspension.
+
+Taking Fourier coefficients in \eqref{eq:cohom} gives zero
+mean of $I$ and, after normalization, \eqref{eq:fourier}.
+Fej\'er means of continuous functions converge uniformly since
+their nonnegative kernels have mass one and their mass outside
+any neighbourhood of zero tends to zero. Differentiation
+commutes with the means for $C^1$ functions. Conversely, if
+the prescribed means converge, their limit solves the equation
+by convergence of the corresponding means of $I$.
+\end{proof}
+
+\bhead{Two sequences in one smooth family.}
+With a single forcing profile we exclude every nonempty compact
+invariant set along one sequence of parameters. Along another,
+each passage lies on some torus, yet no torus contains the
+whole cylinder.
+Take $\lambda(z)=-\cos(2\pi z)$, so
+$L(z)=-\sin(2\pi z)/(2\pi)$. Choose $\psi$ supported in
+$(d,1-d)$ with integral one and $D_0>1/(2\pi)$. Set
+\begin{equation}\label{eq:flat}
+   F_\eps(\theta,z)=\eps\,\psi(z)
+        e^{(L(z)-D_0)/\eps}\,R(\theta-z/\eps).
+\end{equation}
+We use the lift on the support and set $F_\eps=0$ for
+$\eps\le0$. For every smooth periodic $R$ this extension is
+smooth and flat, since $L(z)-D_0$ is uniformly negative and
+each finite derivative introduces at most a power of $1/\eps$.
+Substitution in \eqref{eq:affine} gives $I=e^{-D_0/\eps}R$.
+
+Set
+\[
+    \omega_L=\sum_{n=1}^\infty 10^{-n!},\qquad
+    q_n=10^{n!},\qquad
+    R(\theta)=\sum_{n=3}^\infty q_n^{-n/2}
+                              \cos(2\pi q_n\theta).
+\]
+The series for $R$ has mean zero and all its derivative series
+converge absolutely. The nonperiodic decimal expansion of
+$\omega_L$ gives an irrational number with
+$\dist(q_n\omega_L,\Z)\le 2 q_n^{-n}$. At each
+$\eps_j=1/(j+\omega_L)$ the numerator in \eqref{eq:fourier}
+at $q_n$ has modulus $e^{-D_0/\eps_j}q_n^{-n/2}/2$, whereas
+the denominator has modulus at most $4\pi q_n^{-n}$.
+The coefficients are therefore unbounded as $n\to\infty$.
+There is no continuous solution and hence no nonempty compact
+invariant set. For large $j$ the local maximal passage persists.
+
+For $\tilde\eps_j=1/(j+\sqrt2-1)$ we have
+$\dist(n(\sqrt2-1),\Z)\ge c/|n|$ for $n\ne0$. Indeed, if $m$
+is the nearest integer to $n\sqrt2$, multiplying the difference
+by the conjugate sum gives the nonzero integer $2n^2-m^2$.
+By rapid decay of the coefficients of $R$, \eqref{eq:fourier}
+now gives a smooth solution of size $O(e^{-D_0/\tilde\eps_j})$
+at the cut. Along the whole trip variation of constants bounds
+its size by $C\exp[-(D_0-\max L)/\tilde\eps_j]$.
+
+For each $\theta_0$ we may replace the solution $G$ at the cut
+by $G-G(\theta_0)$. The change in height at $z$ is
+$-e^{L(z)/\tilde\eps_j}G(\theta_0)$, which satisfies the same
+bound. This torus contains the passage through
+$(\theta_0,0,0,0,0)$ in coordinates $(\theta,z,U,V,g)$.
+Since $\Omega=\sqrt2-1$ at $\tilde\eps_j$, the irrational case
+of Proposition~\ref{prop:neutral} implies that every invariant
+torus is a graph. To contain the entire cylinder it would need $G\equiv0$
+on the cut, impossible by \eqref{eq:cohom} since $R\not\equiv0$.
+For $R=0$ the whole cylinder closes. Thus the full local
+dynamics and all global parameter jets together leave closure
+undetermined.

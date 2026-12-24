@@ -1,0 +1,452 @@
+\section{The two shrinking tori in Theorem~\ref{thm:bridge}}\label{sec:ovals}
+
+For Lemma~\ref{lem:ovals} we need the normal drift of the
+small circles at order $h^2$ per turn. We first separate this
+drift from the motion along the limiting oval and average it
+at fixed positive energy. We then prove simplicity of the two
+energy roots and restore the angle in the exact map. The last
+step uses only compact subintervals of $0<\ell<\infty$.
+
+\subsection{The displacement at the ordinary periodic orbit}
+
+We set $\mu=0$ and use $(\bar y,z)=(2y,z)$. The cycle
+surface is $\bar y=m_f(x)=-u(x)^2/2$ with $u(x)$ given by
+\eqref{eq:ufast}. On the centre slice write
+\[
+      \Delta x=F,\qquad \Delta\bar y=\eps G,\qquad
+      \Delta z=\eps H .
+\]
+We choose the initial regularity in Lemma~\ref{lem:chart} high
+enough for all derivatives used below. A subscript $0$ means
+evaluation at $\eps=0$ before restriction to the fixed surface.
+Since the layer return fixes the slow coordinates, we have
+\begin{equation}\label{eq:flux}
+   F_0(x,m_f(x),z)=0,\qquad
+   (F_0)_x(x,m_f(x),z)=e^x-1 .
+\end{equation}
+The second identity follows from the triangular derivative
+of the layer return. Differentiating the first along the
+surface gives $(F_0)_x+(F_0)_{\bar y}m_f'=0$. Since
+$m_f'(x)=-x+O(x^2)$, division by $x$ and passage to the limit
+give $(F_0)_{\bar y}=1$ at the origin. Differentiating the
+second identity in $z$ gives $(F_0)_{xz}=0$ there. For
+derivatives at the origin we write
+\[
+ \begin{aligned}
+ \alpha&=(F_0)_{x\bar y},& d&=(G_0)_{\bar y},& j_0&=(H_0)_{\bar y},\\
+ \chi_3&=(F_0)_{xxx}/6,& g_2&=(G_0)_{xx}/2,& j_2&=(H_0)_{xx}/2 .
+ \end{aligned}
+\]
+Comparing terms of degree two in $x$ in \eqref{eq:flux}
+and \eqref{eq:fivejets} gives
+\begin{equation}\label{eq:cancel}
+ 3\chi_3-\alpha/2=1/2,\qquad
+ g_2-d/2=-1/2,\qquad j_2-j_0/2=1/64 .
+\end{equation}
+
+The fixed point has size $O(h^2)$ in the unscaled coordinates.
+There $(F_x)_*=O(h^2)$ and the derivative of the map is
+\[
+ \begin{pmatrix}
+ 1+(F_x)_*&1+O(h^2)&O(h^2)\\
+ -h^2&1+h^2d&h^2\\
+ 0&h^2j_0&1-h^2
+ \end{pmatrix}
+\]
+up to $O(h^4)$ in the last two rows. In the determinant the
+entries at $(1,2)$ and $(2,1)$ contribute
+$-(1+O(h^2))(-h^2+O(h^4))(1-h^2+O(h^4))=h^2+O(h^4)$.
+This cancels the order-$h^2$ term from the last diagonal entry,
+leaving $1+(F_x)_*+h^2d+O(h^4)$. Taking the logarithm and
+using \eqref{eq:centresum}, we obtain
+\begin{equation}\label{eq:Fx}
+              (F_x)_*=h^2(-7/8-d)+O(h^4).
+\end{equation}
+For the rest of this appendix let $Y=Y_2$ and $Z=Z_2$ be the
+scaled deviations in \eqref{eq:scale}. The first-order field is
+$W=(Y+R^2/2,-R,0)$. We separate the time-$h$ flow of $W$
+from the Taylor expansion of the scaled map by writing
+\begin{equation}\label{eq:scaled}
+ P_h=\Id+hW+h^2\big(\tfrac12 DW\,W+N\big)+O_{C^r}(h^3),
+\end{equation}
+for the finite $r$ needed below. With $D_1=d+1/2$ it gives
+\begin{equation}\label{eq:normalterms}
+ \begin{aligned}
+  N_R&=(1/8-D_1)R+(\alpha-1/2)RY+(\chi_3-1/4)R^3,\\
+  N_Y&=D_1Y+Z+(g_2+1/4)R^2,\\
+  N_Z&=j_0Y-Z+j_2R^2 .
+ \end{aligned}
+\end{equation}
+Indeed, before subtracting the time-$h$ flow term, the
+coefficients of $h^2$ in the scaled increments $F/h,G,H$ are
+\[
+ (-7/8-d)R+\alpha RY+\chi_3 R^3,\qquad
+ dY+Z+g_2 R^2,\qquad j_0Y-Z+j_2 R^2 .
+\]
+Here we used \eqref{eq:Fx} and the vanishing of all three
+increments at the fixed point. In particular
+$-7/8-d+1/2=1/8-D_1$ is the linear coefficient in $N_R$.
+The $D_1$ terms cancel in the average \eqref{eq:means},
+leaving $1/8$ in \eqref{eq:avfield}.
+
+For near-identity families, Pereira \cite[Section~2.3,
+Theorem~B]{Pereira} derives a Neimark--Sacker bifurcation
+when the leading displacement field undergoes a transverse
+Hopf bifurcation with nonzero first Lyapunov coefficient and
+all other eigenvalues off the imaginary axis. In our case
+$DW(0)$ has eigenvalues $\pm\ii,0$, so we must compute the
+joint drift of the planar energy and the third coordinate at
+order $h^2$.
+
+\subsection{The averaged drift at positive energy}
+
+The first integral of $W$ in \cite[Section~5.2]{Lu} is
+\[
+ I=\tfrac14\big[e^Y(R^2+2Y-2)+2\big],\qquad
+ \dd I=\tfrac12 e^Y\big(R\,\dd R+(Y+R^2/2)\,\dd Y\big).
+\]
+In particular $\dd I(W)=0$. Writing $\ell=-\log(1-2I)$
+gives \eqref{eq:energy}. Set $s=-Y-\ell$. Then
+\begin{equation}\label{eq:oval}
+  \dot s=R,\qquad R^2=2(\ell-V(s)),\qquad
+                 V(s)=e^s-1-s .
+\end{equation}
+The potential is convex, has minimum zero and tends to infinity
+at both ends. Each $\ell>0$ therefore gives a regular periodic
+orbit. In this appendix $\av{\cdot}$ denotes the time average
+on that orbit.
+
+Since the time-$h$ flow of $W$ fixes $I,Z$, their displacements
+at order $h^2$ in \eqref{eq:scaled} are $\dd I(N),N_Z$.
+For \eqref{eq:normalterms} the identities in
+\cite[Lemma~5.1]{Lu} specialize to
+\begin{equation}\label{eq:means}
+ \begin{aligned}
+ \av{\dd I(N)}&=\tfrac12(1/8+Z)\av{e^Y R^2}
+                         -\tfrac1{12}\av{e^Y R^4},\\
+ \av{N_Z}&=-Z+\tfrac1{64}\av{R^2}.
+ \end{aligned}
+\end{equation}
+The cited lemma treats small ovals. To see why the identities
+hold on every orbit of \eqref{eq:oval}, we give the cancellations
+using only periodicity. With $D=e^Y$ we have $\dot D=-RD$.
+Averaging the derivatives of $R,DR,DR^3,DRY$ gives
+\[
+ \begin{aligned}
+ \av{Y}&=-\av{R^2}/2,& \av{DY}&=\av{DR^2}/2,\\
+ \av{DR^2Y}&=-\av{DR^4}/6,&
+ \av{DY^2}&=\av{DR^2}+\av{DR^2Y}/2 .
+ \end{aligned}
+\]
+By \eqref{eq:cancel} the coefficient of $\av{DR^4}$ in
+$2\av{\dd I(N)}$ is
+$\chi_3-1/4-(\alpha-1/2)/6-D_1/6+(g_2+1/4)/3=-1/6$.
+The coefficient of $\av{DR^2}$ is $1/8+Z$, giving
+\eqref{eq:means} throughout the annulus.
+
+Integrating $\dd t=\dd s/R$ on both arcs of \eqref{eq:oval}
+gives the period $2\sqrt2 A_o'$. With $P_o=E_o/A_o'$ and
+\eqref{eq:integrals} we obtain
+\begin{equation}\label{eq:ratios}
+ \av{R^2}=m,\qquad
+ \av{DR^2}=e^{-\ell}P_o,\qquad
+ \frac{\av{DR^4}}{\av{DR^2}}=3Q .
+\end{equation}
+For the ratio of moments we integrate the derivative of
+$e^{-s}(\ell-V)^{3/2}$ between the turning points, obtaining
+$\int e^{-s}(\ell-V)^{3/2}\,\dd s=3(E_o-A_o)/2$.
+Since $\dd\ell/\dd I=2e^\ell$, the averaged field in
+$(\ell,Z)$ is
+\begin{equation}\label{eq:avfield}
+ \mathcal V(\ell,Z)=
+  \begin{pmatrix}
+    P_o(1/8+Z-Q/2)\\ -Z+m/64
+  \end{pmatrix}.
+\end{equation}
+Its zeros have $Z=m/64$ and satisfy \eqref{eq:level}.
+Integrating the derivative of $e^{-s}\sqrt{\ell-V}$ similarly
+gives $E_o'=A_o'+E_o$. Therefore
+\begin{equation}\label{eq:conv}
+ E_o=A_o+\int_0^\ell e^{\ell-t}A_o(t)\,\dd t,\qquad
+ Q'=(1-Q)(1-Q/m),\qquad P_o Q'=m-Q .
+\end{equation}
+At each zero the trace and determinant of $D\mathcal V$ are
+\begin{equation}\label{eq:ovdet}
+           -1-(m-Q)/2,\qquad -P_o\Phi'/2 ,
+\end{equation}
+respectively. We next prove $m>Q$ and determine the sign
+changes of $\Phi'$.
+
+\subsection{The unique minimum of the level function}
+
+The derivative of $\Phi$ changes sign when the slope
+$\dd Q/\dd m$ crosses $1/32$. We use an area inequality and
+bounds on the derivatives of the period to show that this
+slope decreases from $1/2$ to zero. Simplicity follows at
+every level between the minimum of $\Phi$ and $\Phi(0)$.
+
+\bhead{Step 1. Area and monotonicity.}
+The coordinate $\sgn(s)\sqrt{V(s)}$ is smooth at zero with
+positive derivative. Changing to this coordinate and scaling
+by $\sqrt\ell$ shows that $A_o,E_o$ are smooth at positive
+energies. At zero we have $A_o=c\ell+O(\ell^2)$ smoothly,
+with $c>0$, since the odd terms in the Taylor expansion of
+the Jacobian integrate to zero. Hence $m=\ell+O(\ell^2)$
+and, by \eqref{eq:conv}, $Q=\ell/2+O(\ell^2)$. Comparing
+the integrands of $A_o$ and $A_o'$ gives $m\le2\ell$.
+
+We prove concavity of $\sqrt{A_o}$ by comparing the areas
+$2A_o$ of the sets $K_\ell=\{(s,p):p^2+V(s)\le\ell\}$.
+By convexity, a convex combination of points from two such
+sets belongs to the set at the interpolated energy.
+For two positive energies with areas $S_1,S_2$, let $u_i(t)$
+cut off the fraction $t$ of $S_i$ to its left, $0<t<1$.
+The vertical width $b_i$ at $u_i(t)$ satisfies $u_i'=S_i/b_i$.
+At $(1-\alpha)u_1+\alpha u_2$ the intermediate width is at
+least $(1-\alpha)b_1+\alpha b_2$. Multiplying by
+$(1-\alpha)u_1'+\alpha u_2'$ and applying Cauchy--Schwarz
+gives a lower bound $((1-\alpha)\sqrt{S_1}+\alpha\sqrt{S_2})^2$.
+Integration in $t$ proves concavity.
+
+Consequently $2A_oA_o''\le(A_o')^2$ and
+$m'=1-A_oA_o''/(A_o')^2\ge1/2$. In particular $m\to\infty$.
+By \eqref{eq:conv}, $E_o/A_o-1$ is the integral of
+$e^v A_o(\ell-v)/A_o(\ell)$ over $0<v<\ell$. Its integrand
+has positive $\ell$ derivative since $A_o'/A_o=1/m$ decreases
+strictly. Thus $0<Q<1$, $Q'>0$ and $Q<m$.
+
+Concavity of $\sqrt{A_o}$ also gives
+$A_o(t)/A_o(\ell)\ge(t/\ell)^2$ for $0\le t\le\ell$.
+Using $e^{\ell-t}\ge1$ in \eqref{eq:conv} we obtain
+$E_o/A_o\ge1+\ell/3$, hence $Q\ge\ell/(3+\ell)$.
+
+\bhead{Step 2. Derivatives of the period.}
+We need a lower bound on $(\log m')'$ to compare it with
+$(\log Q')'$ in Step~3. We prove $m''/m'\ge-1/12$ by
+estimating derivatives of the period. Let $T=A_o'$ and
+denote the Laplace transform in $\ell$ by a hat. For $p>0$,
+Tonelli's theorem and the substitution $w=e^s$ give
+\begin{align}
+ p\widehat T(p)=p^2\widehat{A_o}(p)
+   &=\Gamma(3/2)p^{1/2}\int_{\R} e^{-p V(s)}\,\dd s \nonumber\\
+   &=\Gamma(3/2)e^p p^{1/2-p}\Gamma(p).
+ \label{eq:laplace}
+\end{align}
+The transforms are finite. For example $T$ is a constant
+multiple of $\int_{V<\ell}(\ell-V)^{-1/2}\,\dd s$.
+Outside $[-1,1]$, $|V'|$ is bounded below, so integration in
+$V$ gives $T=O(1+\sqrt\ell)$ at large energy.
+
+For $s>0$ put
+\[
+ \phi(s)=\frac1s\left(\frac1{e^s-1}-\frac1s+\frac12\right)
+        =2\sum_{j=1}^\infty\frac1{s^2+4\pi^2 j^2}.
+\]
+The series follows by evaluating the Fourier series of
+$\cosh(s(t-1/2))$ on $0\le t\le1$ at $t=0$.
+Two integrations by parts give coefficients
+$2s\sinh(s/2)/(s^2+4\pi^2 j^2)$, which are absolutely summable.
+Thus $\phi>0$, $\phi'\le0$ and $\phi(0)=1/12$ by Taylor
+expansion. Binet's formula \cite[Eq.~5.9.10\_2]{DLMF} reads
+\[
+ \log\Gamma(p)=(p-1/2)\log p-p+\tfrac12\log(2\pi)
+                      +\widehat\phi(p),\qquad p>0 .
+\]
+In \eqref{eq:laplace} this gives
+$p\widehat T(p)=T(0)\exp(\widehat\phi(p))$, with the constant
+obtained by taking $p\to\infty$. Consequently
+\begin{equation}\label{eq:kernel}
+ T(\ell)=T(0)\left(1+\int_0^\ell K(t)\,\dd t\right),\qquad
+            K=\sum_{j\ge1}\frac{\phi^{*j}}{j!},
+\end{equation}
+where $*$ denotes convolution on the positive half-line.
+Positivity and the exponential series give equality of the
+transforms. For uniqueness we restrict to positive integers
+$p$ and substitute $u=e^{-\ell}$. The resulting integrable
+difference has zero integral against every polynomial, hence
+against every function in $C[0,1]$ by density.
+
+The bound $\phi(0)^j t^{j-1}/(j-1)!$ on the convolution
+powers gives local convergence. It also gives convergence
+after differentiation, since for $j\ge2$ we have
+$(\phi^{*j})'=\phi(0)\phi^{*(j-1)}+\phi'*\phi^{*(j-1)}$.
+
+Now $0<K\le\phi(0)(1+\int_0^\ell K)$ by bounding the first
+factor in each convolution. The derivative formula gives
+$K'\le\phi(0)K/2$ since $\phi'\le0$ and
+$1/j!\le1/(2(j-1)!)$ for $j\ge2$. Hence
+\[
+  0<u:=T'/T\le 1/12,\qquad T''/T\le u/24,\qquad
+  1/2\le m'=1-mu\le1 .
+\]
+Differentiation gives
+\begin{equation}\label{eq:msecond}
+ m''=-(2m'-1)u-m T''/T
+      \ge -(2m'-1)/12-(1-m')/24\ge -m'/12 .
+\end{equation}
+
+\bhead{Step 3. Comparison of the two derivatives.}
+Let $Q_*(m)=m/(2+m/4)$. At $Q=Q_*$, multiplying the right
+side for $Q'$ in \eqref{eq:conv} by $(2+m/4)^2$ gives
+$2-m/4-3m^2/16$. This is strictly less than $2m'$,
+the corresponding numerator for $\dd Q_*/\dd\ell$, since
+$2m'\ge2-m/6$. On $Q_*\le Q<\min(1,m)$ the right side for
+$Q'$ decreases with $Q$. Hence at positive energy the difference
+$Q-Q_*$ has strictly negative derivative wherever it is
+nonnegative. Since it vanishes at zero, $Q<Q_*$ for $\ell>0$.
+It follows from \eqref{eq:conv} that
+\[
+ \begin{aligned}
+ \frac{Q''}{Q'}&=-1+\frac{2Q}{m}-\frac1m+
+                   \frac{Qm'}{m(m-Q)}\\
+ &\le -\left(1-\frac{2Q}{m}\right)
+           \left(1+\frac1{m-Q}\right)
+ \le -\frac{m+1}{m+8}\le-\frac18 .
+ \end{aligned}
+\]
+The first inequality uses $m'\le1$ and the second uses
+$1-2Q/m\ge m/(m+8)$ and $m-Q\le m$. Combining the result with
+\eqref{eq:msecond} gives $(\log(Q'/m'))'\le-1/24$.
+Thus $Q'/m'$ decreases from $1/2$ to zero, and
+$\Phi'=m'(1/32-Q'/m')$ changes sign exactly once. Since
+$m\to\infty$ and $Q<1$, this proves the scalar assertions of
+Lemma~\ref{lem:ovals}.
+
+\subsection{An invariant circle of the exact return}\label{sec:exactcircle}
+
+Let $\ell_*$ be either simple positive root of \eqref{eq:level}.
+The zero $X_0=(\ell_*,m(\ell_*)/64)$ of \eqref{eq:avfield}
+specifies the energy and height of the oval \eqref{eq:energy}.
+We work on a collar of this oval. Since $m>Q$ and $P_o>0$,
+\eqref{eq:ovdet} shows that the eigenvalues of
+$D\mathcal V$ have negative real parts if $\Phi'<0$ and
+opposite signs if $\Phi'>0$. For periodically forced systems,
+Novaes and Pereira \cite[Theorem~B]{NPA} prove persistence
+with one extra angle for an attracting normally hyperbolic torus
+of the averaged system under regularity and trivial normal bundle
+hypotheses. For our return map the angular motion is of order
+$h$ and the normal drift of order $h^2$. We average the map,
+rescale the normal variables and construct the circle directly,
+including in the saddle case.
+
+We take $R=0$, $0<Y<1$ as angular origin and use time divided
+by period as angle $\varphi\in\T$. Since
+$\partial_Y\ell=Y/(1-Y)>0$ there, the origin depends smoothly
+on $\ell$. The flow is transverse to $R=0$ at the origin, and
+the derivatives with respect to time and energy are independent
+throughout the collar. Thus the coordinates $(\varphi,X)$,
+$X=(\ell,Z)$, and their inverse have bounded derivatives on
+smaller collars. The leading field is $(\omega(X),0)$, with
+$\omega$ the positive reciprocal period.
+
+\bhead{Step 1. Averaging the map.}
+For $i=2,\ldots,5$ write $F=(F_\varphi,F_X)$ for the
+oscillatory part of the current coefficient of $h^i$, obtained
+by subtracting its angular mean. The change from new to old
+variables $\Id+h^{i-1}K$ removes $F$ if
+\[
+ \omega\partial_\varphi K_X=F_X,\qquad
+ \omega\partial_\varphi K_\varphi=F_\varphi+D_X\omega\,K_X.
+\]
+Indeed the coefficient changes by
+$D(\omega,0)K-DK(\omega,0)$ and lower orders are unchanged.
+We first solve for $K_X$ and then for $K_\varphi$, taking
+periodic primitives of mean zero. Both right sides have mean
+zero. At order two the normal component before averaging is
+the differential of $(\ell,Z)$ applied to $N$ in
+\eqref{eq:scaled}, since the flow of $W$ fixes both variables.
+On a smaller collar the conjugated map therefore takes the form
+\begin{equation}\label{eq:normalized}
+ \begin{aligned}
+ \varphi^+&=\varphi+h\omega(X)+h^2A_h(X)+h^6R_1(\varphi,X,h),\\
+ X^+&=X+h^2[\mathcal V(X)+hB_h(X)]+h^6R_2(\varphi,X,h).
+ \end{aligned}
+\end{equation}
+The four changes together differ from the identity by
+$O_{C^3}(h)$. All coefficients and remainders are bounded
+in $C^3$, by Taylor's formula with extra initial derivatives
+for the four compositions and inversions. No divisors
+depending on a rotation number occur.
+
+\bhead{Step 2. The normal scale.}
+Set $J_0=D\mathcal V(X_0)$. The implicit function theorem
+gives $X_h=X_0+O(h)$ with $\mathcal V(X_h)+hB_h(X_h)=0$.
+Choose a fixed matrix $B_0$ of basis vectors so that
+\[
+ D=B_0^{-1}(\Id+h^2 J_0)B_0=\diag(D_s,D_u),\qquad
+        \|D_s\|,\|D_u^{-1}\|\le1-c h^2
+\]
+for some $c>0$. We take real eigenvectors for simple real
+eigenvalues, a rescaled Jordan chain for a double eigenvalue
+and the real and imaginary parts of an eigenvector for a complex
+pair. In the last case the squared block norm is
+$1+2h^2\Re\lambda+h^4|\lambda|^2$ for an eigenvalue $\lambda$
+of $J_0$. We take the maximum of the Euclidean block norms,
+allowing an absent block. Substituting $X=X_h+h^2 B_0 w$ in
+\eqref{eq:normalized} gives, on $\|w\|\le1$,
+\begin{equation}\label{eq:circlemap}
+ (\varphi,w)\longmapsto
+       (\varphi+\omega_h+f,\ Dw+g),\qquad
+          \|(f,g)\|_{C^2}=O(h^3).
+\end{equation}
+Here $\omega_h=h\omega(X_h)+h^2A_h(X_h)$. The angular
+variation is $O(h^3)$, the linear normal error is
+$h^2 O(h)$, and the normal quadratic and remainder terms are
+$O(h^4)$ after division by $h^2$.
+
+\bhead{Step 3. Restoring the angle.}
+Since \eqref{eq:circlemap} is a fast first return, we can
+construct its invariant circle by the graph argument in
+Steps~1 and~2 of the proof of Theorem~\ref{thm:blocks}.
+We check mixed coverage and the derivative bounds in (H2)
+and (H3) on the section. Write $w=(s,u)$ and $g=(g_s,g_u)$
+in stable and unstable components. For given
+$\varphi,s,u'$ the equation
+\[
+                u=D_u^{-1}(u'-g_u(\varphi,s,u))
+\]
+is a contraction of the unit ball into its interior for small
+$h$. The stable output also has norm at most $1-ch^2+O(h^3)$.
+In \eqref{eq:blocks} we can therefore take
+\[
+ \begin{aligned}
+   \alpha&=1-O(h^3), & \beta&=1+O(h^3),\\
+   C,E,r&=O(h^3), & D_{\rm bound}&=1-ch^2+O(h^3).
+ \end{aligned}
+\]
+Here $D_{\rm bound}$ denotes the joint derivative bound $D$
+in \eqref{eq:blocks}. Indeed, by implicit differentiation
+the derivatives of the mixed normal outputs in $(s,u')$
+differ from $\diag(D_s,D_u^{-1})$ by $O(h^3)$. With $p=1$,
+both $m_-$ and $M_+$ in \eqref{eq:constants} are $1+O(h^3)$.
+The two contraction factors in \eqref{eq:bounds} are at most
+$1-ch^2+O(h^3)$, and the slope and range inequalities hold
+with the same leading margin. We obtain a $C^1$ invariant
+circle. Undoing the changes of coordinates gives the
+$O_{C^1}(h)$ estimate in Lemma~\ref{lem:ovals}.
+
+In coordinates relative to the graph the normal derivative is
+$D+O(h^3)$ on the quotient by the tangent, and the tangential
+derivative is $1+O(h^3)$. If both normal blocks are present,
+write this quotient derivative as $(D_{ij})_{i,j=s,u}$.
+Graphs of slopes $L$ from the unstable to the stable block
+transform by
+\[
+         L\longmapsto (D_{ss}L+D_{su})(D_{us}L+D_{uu})^{-1}.
+\]
+For $\|L\|\le1$ the inverse factor has norm at most
+$1-ch^2+O(h^3)$. Since the output slopes have norm at most one,
+subtracting the two graph equations gives a contraction factor
+$(1-ch^2)^2+O(h^3)$. The transform over the angular
+diffeomorphism therefore has an invariant family of slopes.
+Its size is $O(h)$ since the image of zero is $O(h^3)$ and
+the contraction margin is of order $h^2$. The inverse map
+gives the stable family, complementary to the unstable family.
+
+In block coordinates the forward derivative on the stable
+bundle and the backward derivative on the unstable bundle
+have norms at most $1-ch^2+O(h^3)$. With only the stable
+block the forward bound follows directly. These estimates
+dominate the tangential rate $1+O(h^3)$ in either time
+direction. This proves both alternatives in
+Lemma~\ref{lem:ovals}.\qed

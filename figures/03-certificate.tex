@@ -1,0 +1,148 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% Give the extensible Latin Modern delimiters and operators their
+% mathematical characters in the PDF text layer.
+\ifdefined\pdfglyphtounicode
+  \begingroup
+  \def\mapsizes#1#2{%
+    \pdfglyphtounicode{#1big}{#2}%
+    \pdfglyphtounicode{#1Big}{#2}%
+    \pdfglyphtounicode{#1bigg}{#2}%
+    \pdfglyphtounicode{#1Bigg}{#2}}
+  \mapsizes{parenleft}{0028}
+  \mapsizes{parenright}{0029}
+  \mapsizes{bracketleft}{005B}
+  \mapsizes{bracketright}{005D}
+  \mapsizes{braceleft}{007B}
+  \mapsizes{braceright}{007D}
+  \mapsizes{angbracketleft}{27E8}
+  \mapsizes{angbracketright}{27E9}
+  \mapsizes{radical}{221A}
+  \pdfglyphtounicode{parenlefttp}{239B}
+  \pdfglyphtounicode{parenleftex}{239C}
+  \pdfglyphtounicode{parenleftbt}{239D}
+  \pdfglyphtounicode{parenrighttp}{239E}
+  \pdfglyphtounicode{parenrightex}{239F}
+  \pdfglyphtounicode{parenrightbt}{23A0}
+  \pdfglyphtounicode{integraltext}{222B}
+  \pdfglyphtounicode{integraldisplay}{222B}
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{hatwide}{0302}
+  \pdfglyphtounicode{hatwider}{0302}
+  \pdfglyphtounicode{tildewide}{0303}
+  \pdfglyphtounicode{tfm:msbm10/R}{211D}
+  \pdfglyphtounicode{tfm:msbm10/T}{1D54B}
+  \pdfglyphtounicode{tfm:msbm10/Z}{2124}
+  \endgroup
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[svgnames]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\definecolor{Passage}{HTML}{006E72}
+\definecolor{Escape}{HTML}{B54613}
+\definecolor{OvalA}{HTML}{1765A0}
+\definecolor{OvalS}{HTML}{913A78}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{construction}{Construction}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\im}{\mathrm{im}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\bhead}[1]{\par\noindent\textbf{#1}\enspace}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+% Shared styles for the section drawings. The coordinate unit is a millimetre.
+\tikzset{
+ cc axes/.style={black!74,line width=.42pt},
+ cc axis/.style={cc axes,-{Stealth[length=1.55mm,width=1.45mm]}},
+ cc grid/.style={black!24,line width=.4pt},
+ cc guide/.style={black!55,densely dashed,line width=.45pt},
+ cc plot/.style={x=1mm,y=1mm,font=\footnotesize,
+      every node/.style={inner sep=1.8pt},line join=round,line cap=round},
+ cc head/.style={anchor=west,font=\small\bfseries,inner sep=0pt},
+ cc leg/.style={anchor=west,inner sep=0pt},
+ cc selected/.style={Passage,line width=1.08pt},
+ cc loss/.style={Escape,line width=1.08pt},
+ cc negative/.style={OvalA,line width=1pt},
+ cc positive/.style={OvalS,line width=1pt,dash pattern=on 4pt off 1.8pt},
+ cc model/.style={black!82,line width=.85pt},
+ cc arrow/.style={-{Stealth[length=2.05mm,width=1.85mm]}},
+ cc flow/.style={postaction={decorate},decoration={markings,
+     mark=at position #1 with {\arrow{Stealth[length=2.35mm,width=2.05mm]}}}}
+}
+
+\newsavebox{\artbox}
+\begin{document}
+\setbox\artbox=\hbox{%
+\begin{tikzpicture}[cc plot]
+\node[cc head] at (0,61) {(a) Fixed $\lambda=0$};
+\node[cc head] at (64,61) {(b) Fixed $\theta=0$};
+\begin{scope}[shift={(26,32)},x=18mm,y=18mm]
+\fill[Escape!16] (-.29166667,-.29166667) rectangle (.29166667,.29166667);
+\draw[Escape,line width=.7pt,densely dashed]
+     (-.29166667,-.29166667) rectangle (.29166667,.29166667);
+\draw[cc axis] (-1.30,0)--(1.37,0);
+\draw[cc axis] (0,-1.25)--(0,1.26);
+% Split the two semicircles at 45-degree intervals.
+\draw[cc selected,cc flow=.145] (0,1)
+     arc (90:45:1) arc (45:0:1) arc (0:-45:1) arc (-45:-90:1);
+\draw[cc selected,cc flow=.145] (0,-1)
+     arc (-90:-135:1) arc (-135:-180:1) arc (-180:-225:1) arc (-225:-270:1);
+\fill (0,0) circle (1.6pt) node[below right] {$0$};
+\fill[Passage] (0,1) circle (2pt);
+\fill[Passage] (1,0) circle (2pt);
+\node[right] at (.04,1.135) {$\theta=0$};
+\node[right] at (1.02,-.16) {$\theta=1/4$};
+\node[left] at (0,-1.14) {$-1$};
+\node[above left] at (-1.025,0) {$-1$};
+\end{scope}
+\begin{scope}[shift={(90,31)},x=1.125mm,y=1.125mm]
+\fill[Escape!16] (-4.95833333,-4.95833333) rectangle (4.95833333,4.95833333);
+\draw[Escape,line width=.7pt,densely dashed]
+    (-4.95833333,-4.95833333) rectangle (4.95833333,4.95833333);
+\draw[cc axis] (-21,0)--(21,0);
+\draw[cc axis] (0,-19)--(0,21);
+\draw[cc selected] (-16,-15) rectangle (16,17);
+\draw[cc selected,cc arrow] (-12,-15)--(-6,-15);
+\draw[cc selected,cc arrow] (16,5)--(16,11);
+\draw[cc selected,cc arrow] (12,17)--(6,17);
+\draw[cc selected,cc arrow] (-16,-4)--(-16,-10);
+\fill (0,0) circle (1.6pt) node[below right] {$0$};
+\node[right] at (0,19) {$17$};
+\node[left] at (0,-17) {$-15$};
+\node[above left] at (-16.15,0) {$-16$};
+\node[above right] at (16.15,0) {$16$};
+\end{scope}
+\node at (26,4) {Error radius $7/24$};
+\node at (90,4) {Error radius $119/24$};
+\end{tikzpicture}%
+}
+\typeout{ARTWIDTH: \the\wd\artbox\space LIMIT: \the\textwidth}
+\pdfpagewidth=\dimexpr\wd\artbox+4mm\relax
+\pdfpageheight=\dimexpr\ht\artbox+\dp\artbox+4mm\relax
+\pdfhorigin=2mm
+\pdfvorigin=2mm
+\shipout\box\artbox
+\end{document}

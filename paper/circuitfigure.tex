@@ -1,0 +1,69 @@
+% BEGIN ILLUSTRATION circuit
+Figure~\ref{fig:circuit} follows one orbit on \eqref{eq:carrying}.
+We take $d=1/16$ with the cutoff equal to one along the local
+segment, and $\eps=3/19$ to separate the fast section hits.
+Starting at $u=-d$ with phase $1/3$, we have
+$\theta=1/3+(u+d)/\eps$ on the lift. The two ends of the trip
+lie on the same circle $C^-$ at different phases.
+Panel~(c) compares the ranges of $u$ for the three tori of
+Theorem~\ref{thm:bridge} in the small-$\eps$ regime.
+
+\begin{figure}[htb]
+\centering
+\input{circuitdata}%
+\begin{tikzpicture}[cc plot]
+\def\pinA{\fill[Passage] (0,0) circle (2.6pt);}
+\def\pinB{\fill (0,0) ++(-2.2pt,-2.2pt) rectangle ++(4.4pt,4.4pt);}
+\def\pinC{\draw[Passage,line width=1pt,fill=white] (0,0) ++(0,3.4pt)
+           --++(3.4pt,-3.4pt)--++(-3.4pt,-3.4pt)--++(-3.4pt,3.4pt)--cycle;}
+\node[cc head] at (0,96) {(a) Slow cuts};
+\node[anchor=east] at (120,96) {$d=1/16,\quad\eps=3/19$};
+\foreach \a/\sign/\value in {12/-/{1/3},60/+/{1/8},108/-/{2/3}}{
+ \begin{scope}[shift={(\a,83)}]
+  \draw[cc axes] (0,0) circle (8mm);
+  \draw[cc axes] (7.2,0)--(8.8,0) node[right,black] {$0$};
+  \draw[cc arrow,black!75] (150:8mm) arc[start angle=150,end angle=205,radius=8mm];
+  \node at (0,0) {$C^{\sign}$};
+  \node at (0,-11.8) {$\theta=\value$};
+ \end{scope}
+}
+\begin{scope}[shift={(12,83)},shift={(120:8mm)}]\pinA\end{scope}
+\begin{scope}[shift={(60,83)},shift={(45:8mm)}]\pinB\end{scope}
+\begin{scope}[shift={(108,83)},shift={(240:8mm)}]\pinC\end{scope}
+\draw[cc selected,cc arrow] (28,83)--(48,83) node[midway,above,black] {local $L$};
+\draw[cc selected,cc arrow] (76,83)--(96,83) node[midway,above,black] {exterior $G$};
+\node[cc head] at (0,64) {(b) Lifted phase $\theta$};
+\node[anchor=east] at (120,64) {Open circles at integer phase};
+\begin{scope}[shift={(15,27)},x=108mm,y=4.5mm]
+\fill[Passage!11] (-.0625,0) rectangle (.0625,7);
+\foreach \v in {0,1,2,3,4,5,6,7}{
+  \draw[cc grid] (-.0625,\v)--(.9375,\v);
+  \node[left=1pt] at (-.0625,\v) {$\v$};
+}
+\foreach \a/\value in {-.0625/{-d},.0625/{d},.9375/{1-d}}{
+  \draw[cc axes] (\a,0)--(\a,7);
+  \node[below=2pt] at (\a,0) {$\value$};
+}
+\draw[cc axes] (-.0625,0)--(.9375,0) node[above right,black] {$u$};
+\draw[cc guide] (0,0)--(0,7);
+\node[below=2pt] at (0,0) {$0$};
+\draw[cc selected,cc flow=.657] \ccCircuitPath;
+\ccCircuitDots
+\ccCircuitPins
+\node[fill=white] at (.30,5.5) {$\theta=1/3+(u+d)/\eps$};
+\end{scope}
+\node[cc head] at (0,17) {(c) Extent in $u$ for small $\eps>0$ in the first family};
+\draw[cc selected] (8.25,9.8)--(8.25,11)--(116.25,11)--(116.25,9.8);
+\node[anchor=east] at (116.25,7.5) {third torus, all $u$};
+\draw[cc selected,line width=2pt] (8.25,5)--(21.75,5);
+\node[right] at (24,5) {passage cylinder};
+\draw[cc model] (12.5,.2)--(12.5,-2.2) (17.5,.2)--(17.5,-2.2);
+\draw[cc guide] (12.5,-1)--(17.5,-1);
+\node[right] at (24,-1) {both shrinking tori, bound $|u|=O(h)$};
+\end{tikzpicture}
+\caption{One circuit on \eqref{eq:carrying} at $\mu=0$.
+Matching symbols in (a,b) mark the same visit.
+The strip in (b) lifts the cylinder. The dashed bound in (c) is schematic.}
+\label{fig:circuit}
+\end{figure}
+% END ILLUSTRATION circuit

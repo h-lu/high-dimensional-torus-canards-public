@@ -1,0 +1,168 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% Give the extensible Latin Modern delimiters and operators their
+% mathematical characters in the PDF text layer.
+\ifdefined\pdfglyphtounicode
+  \begingroup
+  \def\mapsizes#1#2{%
+    \pdfglyphtounicode{#1big}{#2}%
+    \pdfglyphtounicode{#1Big}{#2}%
+    \pdfglyphtounicode{#1bigg}{#2}%
+    \pdfglyphtounicode{#1Bigg}{#2}}
+  \mapsizes{parenleft}{0028}
+  \mapsizes{parenright}{0029}
+  \mapsizes{bracketleft}{005B}
+  \mapsizes{bracketright}{005D}
+  \mapsizes{braceleft}{007B}
+  \mapsizes{braceright}{007D}
+  \mapsizes{angbracketleft}{27E8}
+  \mapsizes{angbracketright}{27E9}
+  \mapsizes{radical}{221A}
+  \pdfglyphtounicode{parenlefttp}{239B}
+  \pdfglyphtounicode{parenleftex}{239C}
+  \pdfglyphtounicode{parenleftbt}{239D}
+  \pdfglyphtounicode{parenrighttp}{239E}
+  \pdfglyphtounicode{parenrightex}{239F}
+  \pdfglyphtounicode{parenrightbt}{23A0}
+  \pdfglyphtounicode{integraltext}{222B}
+  \pdfglyphtounicode{integraldisplay}{222B}
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{hatwide}{0302}
+  \pdfglyphtounicode{hatwider}{0302}
+  \pdfglyphtounicode{tildewide}{0303}
+  \pdfglyphtounicode{tfm:msbm10/R}{211D}
+  \pdfglyphtounicode{tfm:msbm10/T}{1D54B}
+  \pdfglyphtounicode{tfm:msbm10/Z}{2124}
+  \endgroup
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[svgnames]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\definecolor{Passage}{HTML}{006E72}
+\definecolor{Escape}{HTML}{B54613}
+\definecolor{OvalA}{HTML}{1765A0}
+\definecolor{OvalS}{HTML}{913A78}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{construction}{Construction}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\im}{\mathrm{im}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\bhead}[1]{\par\noindent\textbf{#1}\enspace}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+% Shared styles for the section drawings. The coordinate unit is a millimetre.
+\tikzset{
+ cc axes/.style={black!74,line width=.42pt},
+ cc axis/.style={cc axes,-{Stealth[length=1.55mm,width=1.45mm]}},
+ cc grid/.style={black!24,line width=.4pt},
+ cc guide/.style={black!55,densely dashed,line width=.45pt},
+ cc plot/.style={x=1mm,y=1mm,font=\footnotesize,
+      every node/.style={inner sep=1.8pt},line join=round,line cap=round},
+ cc head/.style={anchor=west,font=\small\bfseries,inner sep=0pt},
+ cc leg/.style={anchor=west,inner sep=0pt},
+ cc selected/.style={Passage,line width=1.08pt},
+ cc loss/.style={Escape,line width=1.08pt},
+ cc negative/.style={OvalA,line width=1pt},
+ cc positive/.style={OvalS,line width=1pt,dash pattern=on 4pt off 1.8pt},
+ cc model/.style={black!82,line width=.85pt},
+ cc arrow/.style={-{Stealth[length=2.05mm,width=1.85mm]}},
+ cc flow/.style={postaction={decorate},decoration={markings,
+     mark=at position #1 with {\arrow{Stealth[length=2.35mm,width=2.05mm]}}}}
+}
+
+\newsavebox{\artbox}
+\begin{document}
+\setbox\artbox=\hbox{%
+\begin{tikzpicture}[cc plot]
+\node[cc head] at (0,50) {(a) Centre slice of $\Sigma$};
+\node[cc head] at (64,50) {(b) Phase at $z=0$};
+% Affine projection of y=-x^2/2. Normalized coordinates a,b in [-1,1].
+% (X,Y) = (30+23a+4b,32-21a^2+9b) mm; a=x/delta, b=z/eta.
+\begin{scope}[shift={(30,32)}]
+\def\leftarc{(-23,-21) .. controls (-15.333333,-7) and (-7.666667,0) .. (0,0)}
+\def\rightarc{(0,0) .. controls (7.666667,0) and (15.333333,-7) .. (23,-21)}
+\fill[OvalA!10] (-27,-30) .. controls (-19.333333,-16) and (-11.666667,-9) ..
+   (-4,-9) -- (4,9) .. controls (-3.666667,9) and (-11.333333,2) ..
+   (-19,-12) -- cycle;
+\fill[OvalS!10] (-4,-9) .. controls (3.666667,-9) and (11.333333,-16) ..
+   (19,-30) -- (27,-12) .. controls (19.333333,2) and (11.666667,9) ..
+   (4,9) -- cycle;
+\foreach \b in {-1,-.5,.5,1}{
+  \begin{scope}[shift={({4*\b},{9*\b})}]
+     \draw[OvalA!58,line width=.45pt] \leftarc;
+     \draw[OvalS!60,line width=.45pt] \rightarc;
+  \end{scope}
+}
+\foreach \a in {-1,-.8,-.6,-.4,-.2,.2,.4,.6,.8,1}
+  \draw[black!30,line width=.4pt] ({23*\a-4},{-21*\a*\a-9}) -- ++(8,18);
+\draw[cc negative] \leftarc;
+\draw[cc positive] \rightarc;
+\draw[cc model] (-4,-9)--(4,9) node[above] {fold $x=0$};
+\draw[black,cc arrow,line width=.7pt] (0,0)--(11,0) node[right=1pt,fill=white,inner sep=1pt] {$\cL$};
+\fill[OvalA] (-16.56,-10.8864) circle (2.6pt);
+\fill (-.78,-.78) rectangle (.78,.78);
+\draw[OvalS,line width=1pt,fill=white] (16.56,-10.8864)
+     ++(0,3pt)--++(3pt,-3pt)--++(-3pt,-3pt)--++(-3pt,3pt)--cycle;
+\node at (-20,6) {$\nu<1$};
+\node at (21,6) {$\nu>1$};
+\node at (-3,-15) {$y=-x^2/2$};
+\draw[cc axis] (-3,-28)--(5,-28) node[right,black] {$x$};
+\draw[cc axis] (-3,-28)--(-3,-20) node[left,black] {$y$};
+\draw[cc axis] (-3,-28)--(.55,-20) node[right,black] {$z$};
+\end{scope}
+% Unwrap the phase of the three cycles at the pins of panel (a).
+\fill[OvalA!7] (69,10) rectangle (94,37);
+\fill[OvalS!7] (94,10) rectangle (119,37);
+\draw[cc guide] (69,37)--(119,37);
+\draw[cc axes] (69,10)--(119,10);
+\node[left] at (69,37) {$1$};
+\node[left] at (69,10) {$0$};
+\node at (66,23.5) {$\theta$};
+\draw[cc negative,cc flow=.56] (76,10)--(76,37);
+\draw[cc model,cc flow=.56] (94,10)--(94,37);
+\draw[cc positive,cc flow=.56] (112,10)--(112,37);
+\foreach \y in {10,37}{
+ \fill[OvalA] (76,\y) circle (2.6pt);
+ \fill (93.22,{\y-.78}) rectangle (94.78,{\y+.78});
+ \draw[OvalS,fill=white,line width=1pt] (112,\y) ++(0,3pt)
+                 --++(3pt,-3pt)--++(-3pt,-3pt)--++(-3pt,3pt)--cycle;
+}
+\node at (76,5) {$x<0$};
+\node at (94,5) {$x=0$};
+\node at (112,5) {$x>0$};
+\node at (76,.5) {contracts};
+\node at (94,.5) {$\nu=1$};
+\node at (112,.5) {expands};
+\node at (94,43) {$\theta=1\equiv0$ on $\Sigma$};
+\end{tikzpicture}%
+}
+\typeout{ARTWIDTH: \the\wd\artbox\space LIMIT: \the\textwidth}
+\pdfpagewidth=\dimexpr\wd\artbox+4mm\relax
+\pdfpageheight=\dimexpr\ht\artbox+\dp\artbox+4mm\relax
+\pdfhorigin=2mm
+\pdfvorigin=2mm
+\shipout\box\artbox
+\end{document}

@@ -1,0 +1,519 @@
+\section{Proof of the strong passage theorem}\label{sec:strong}
+
+To prove Theorem~\ref{thm:strong} we must follow the intersection
+of the two sheets from the scale $\sqrt\eps$ out to fixed regular
+patches. We construct the sheets for the exact return by iterating
+inward. A finite-order interpolating field then allows us to
+compare their tangents on the central scale. For the outward
+iteration we approximate the common orbit to sufficiently high
+order that the error remains small over many turns.
+
+\subsection{An inward graph on each side}
+
+We return to $(x,z,M)$ in \eqref{eq:height} and to the
+folded zero at $x=z=0$. By \eqref{eq:roots} and \eqref{eq:drift},
+\[
+ a=-A=-G_{c,x}(0,0),\quad e=G_{c,z}(0,0),\quad
+ v=H_c(0,0).
+\]
+We take $k>l$ with $k>0$, so $k+l=a$ and $kl=ev$.
+For bounded heights the increments extend smoothly through
+$\eps=0$ and take the form
+\begin{equation}\label{eq:increments}
+ \begin{aligned}
+  \Delta x&=\eps p,\qquad \Delta z=\eps g,\qquad \Delta M=q,\\
+  p&=b(x)(M-c)+f+\eps b_1(M-c)^2,\\
+  g&=H+\eps b_3(M-c)^2,\\
+  q&=G+xp+\eps\big(b_2(M-c)^2+p^2/2\big).
+ \end{aligned}
+\end{equation}
+These expressions follow by substituting $y=-x^2/2+\eps(M-c)$
+in \eqref{eq:adapted}. We assign weight one to $x,z$, two to
+$\eps$ and zero to $M$. Write $O_j$ for a term whose Taylor
+expansion vanishes below weight $j$. Then
+\begin{equation}\label{eq:weighted}
+    p=M+O_1,\qquad g=v+O_1,\qquad
+    q=(M-a)x+ez+O_2 .
+\end{equation}
+We allow additional parameters in a small compact patch on
+which $e\ne0$, $k>0$ and $k-l>0$ hold with uniform margins.
+We choose the centre graph with enough regularity for the
+finitely many differentiations below.
+
+Write $x=\sigma d$, $\sigma=\pm1$, $d>0$, and set $u=z/x$,
+$\xi=\eps/d^2$. In this subsection $+$ denotes one inward
+step, the forward return for $\sigma=-1$ and its inverse for
+$\sigma=1$. For $u$ near $u_0=v/k$ let $m^0(u)=a-eu$, so
+$m^0(u_0)=k$. In a box where $M$ is positive and close to
+$m^0$ and $\xi\ge0$ is small, we have
+\begin{equation}\label{eq:inwardmap}
+ \begin{aligned}
+ d^+&=d(1-d\xi(M+O(d))),\qquad \xi^+=\xi(d/d^+)^2,\\
+ u^+&=u+d\xi(uM-v+O(d)),\\
+ M^+&=M-d(M-m^0(u))+O(d^2).
+ \end{aligned}
+\end{equation}
+For the inverse step we evaluate the original increments at
+the preimage. This changes $x,z$ by $O(d^2)$ and $M$ by
+$O(d)$, preserving the indicated orders. Each $O(d^j)$ is
+$d^j$ times a function with bounded derivatives in the displayed
+variables on the box. The normal factor is
+$1-d+O(d^2)$, while $u$ changes by only $O(d\xi)$ per step.
+
+To control the derivatives of the exact sheets near the fold,
+we compare them with invariant graphs of a vector field. The
+comparison requires compatible extensions at the patch boundaries.
+
+\begin{lemma}\label{lem:graphs}
+There are $d_0,\xi_0>0$ and locally invariant graphs
+$M=m_\sigma(\log d,\xi,u)$ of \eqref{eq:inwardmap} on
+$0<d<d_0$, $0\le\xi<\xi_0$ and a fixed neighbourhood of
+$u_0$. They have bounded derivatives through order two and
+\begin{equation}\label{eq:sharp}
+        |m_\sigma-m^0|+|\partial_u(m_\sigma-m^0)|\le C(d+\xi).
+\end{equation}
+For fixed regular $d$ these are slow sheets. There is a field
+$V$ in $(x,z,M)$, polynomial in $x,z,\eps$, with $\dot\eps=0$,
+whose time-one map agrees with \eqref{eq:increments} through
+relative weight eight. Here the relative weight of a component
+is its weight minus the weight of the variable it increments.
+In the inward charts this field admits invariant graphs
+$\bar m_\sigma(d,\xi,u)$ smooth through $d=\xi=0$ to order
+at least three, with
+\begin{equation}\label{eq:comparison}
+       \|m_\sigma-\bar m_\sigma\|_{C^2}\le C d^2
+\end{equation}
+on fixed-size local boxes in $(\log d,\xi,u)$. The estimate
+holds also with external parameters in the base.
+\end{lemma}
+
+\begin{proof}
+We construct the field, specify a common extension for the
+flow and the map, and estimate the difference of their graphs.
+
+\bhead{Step 1. Finite interpolation.}
+Each displacement in \eqref{eq:increments} has relative weight
+at least one. We construct $V$ successively at relative weights
+$j=1,\ldots,8$, starting from zero. At weight $j$ we add the
+difference between the prescribed displacement and that of the
+current time-one map. In the flow expansion the relative weights
+of differential operators add under composition. Thus the new
+term enters linearly at its own weight and leaves all lower
+orders unchanged. The $x,z$ components retain a factor $\eps$.
+This is a weighted form of the finite interpolation for unipotent
+maps in \cite[Theorem~3.5]{JK}, applied after the height
+substitution \eqref{eq:height}.
+
+Substituting $x=\sigma d,\ z=\sigma du,\ \eps=d^2\xi$ gives
+errors $O(d^{10})$ in $x,z$ and $O(d^9)$ in $M$. With enough
+initial regularity, Taylor's formula gives the same estimates
+for any prescribed finite number of derivatives in
+$(\log d,\xi,u,M)$. Passing to these coordinates thus gives
+a time-one error $O(d^9)$, also for the inverse by implicit
+differentiation. Both $\log d$ increments vanish at $\xi=0$,
+so their difference has an additional factor $\xi$.
+
+\bhead{Step 2. The graph for the field.}
+Orient $V$ inward on each side and divide it by $d$.
+Using $D_0=d/d_0$, $E_0=\xi/\xi_0$ and
+$\vartheta=M-m^0(u)$ gives
+\begin{equation}\label{eq:divided}
+ \begin{aligned}
+ \dot d&=-d\xi(M+O(d)), & \dot\xi&=-2\xi\dot d/d,\\
+ \dot u&=\xi(uM-v+O(d)), & \dot\vartheta&=-\vartheta+O(d+\xi).
+ \end{aligned}
+\end{equation}
+In the scaled base $(D_0,E_0,u)$ the vector field and the
+normal equation differ from $(0,-\vartheta)$ by at most
+$C_j(d_0+\xi_0)$ in $C^j$ on fixed boxes. For instance
+$\dot E_0=2\xi_0 E_0^2(M+O(d))$.
+
+We extend the coefficients smoothly by bounded replacements
+of their arguments outside larger boxes, preserving the faces
+$d=0,\xi=0$. On $0\le d\le d_0$, $0\le\xi\le\xi_0$ we retain
+the factors in \eqref{eq:divided} throughout the extended
+$u$ domain, including the relation between $\dot\xi$ and
+$\dot d$. We extend $m^0$ smoothly with a positive lower
+bound, keeping the coefficient of $-d\xi$ bounded above and
+below by positive constants for small $|\vartheta|$. Extending
+the remainders in the $\vartheta$ coordinate preserves the
+small bounds.
+
+By the integral equation and its derivatives, the time-one
+map of the divided field is $(\Id,e^{-1}\vartheta)$ up to
+$O_{C^j}(d_0+\xi_0)$. Applying the stable part of
+\eqref{eq:ctr} with base linear map $\Id$ gives a graph
+$\vartheta=\vartheta(D_0,E_0,u)$ of $C^j$ norm $O(d_0+\xi_0)$
+in these scaled base variables. Uniqueness and commutation with small time
+maps give flow invariance. At $d=\xi=0$ the graph has
+$\vartheta=0$. Returning to $M$ gives $\bar m_\sigma$.
+For $d>0$ the change of time and orientation preserves the graph.
+
+\bhead{Step 3. The exact graph.}
+For the map use the base $y_0=(\lambda,E_0,u)$ with
+$\lambda=\log d$, adjoining external parameters as fixed
+coordinates. By \eqref{eq:inwardmap} the equations are
+\begin{equation}\label{eq:logmap}
+ y_0^+=y_0+\delta B_0,\qquad
+ \vartheta^+=(1-\delta)\vartheta+\delta R_0,\qquad
+ \delta=e^\lambda .
+\end{equation}
+For a fixed derivative order $j\ge6$, the $C^j$ norms of
+$B_0,R_0$ are bounded by $\gamma=C_j(d_0+\xi_0)$.
+In fact the change in $E_0$ divided by $d$ is
+$O(\xi_0 E_0^2)$, and the change in $m^0$ divided by $d$
+is $O(\xi_0)$.
+
+For comparison at fixed $\xi>0$ we first undo the division
+by $d$ in the extended field \eqref{eq:divided} and take its
+time-one map. In $(\log d,u,M)$ we add the difference between
+the exact map and this time-one map, multiplied by a smooth
+cutoff supported in the larger original $u$ box and equal to
+one in the desired box. We define $\xi^+$ by the exact ratio
+in \eqref{eq:inwardmap}. By Step~1 the correction is $O(d^9)$
+throughout the small $d,\xi$ range and has a factor $\xi$ in
+the $\log d$ component. Thus the $\lambda$ increment remains
+nonpositive and $d-d^+$ lies between positive multiples of
+$d^2\xi$. We first work on slightly larger $d,\xi$ intervals
+so the flow stays in the comparison domain for one step.
+
+To iterate \eqref{eq:logmap} we extend $\delta$ as a
+nondecreasing function, constant for large $\lambda$, with
+$\delta\le2d_0$ and $|\delta^{(i)}|\le C_i\delta$. For larger
+$d$ and $E_0$ we use smooth bounded replacements of the other
+arguments, preserving the small $C^j$ bounds, the nonpositive
+$\lambda$ increment and the face $E_0=0$. We work throughout
+on a fixed small $\vartheta$ interval.
+
+For a graph $\vartheta=f(y_0)$ of slope at most one, contraction
+gives an inverse for the base map $B_f$. Its inverse derivative
+at $B_f(y_0)$ is bounded by $1+C\gamma\delta(y_0)$. To invert
+on the whole half-space $E_0\ge0$, we can extend the perturbation
+to $E_0<0$ by its boundary values and use preservation of the face.
+
+Define $\mathcal T f$ by composing the normal output with
+$B_f^{-1}$. Iteration from zero preserves
+$\|D^i f\|_\infty\le C_i'\gamma$ for $0\le i\le j$.
+The value estimate follows directly from
+\eqref{eq:logmap}. Differentiating
+$(\mathcal T f)\circ B_f$ implicitly, we obtain for $i\ge1$
+\[
+ |D^i(\mathcal T f)(B_f(y_0))|
+ \le(1-\delta+C_i\gamma\delta)|D^i f(y_0)|+C_i''\gamma\delta .
+\]
+Apart from $(1-\delta)D^if$, every term involving a highest
+derivative contains a derivative of $\delta B_0$ or $\delta R_0$.
+Derivatives of $1-\delta$ are $O(\delta)$ and multiply lower
+derivatives of $f$. We choose the constants successively and
+then take $\gamma$ small.
+
+At a common source the base images of two graphs differ by
+at most $\delta\gamma|f-\widetilde f|$. Since $\lambda$ never
+increases, each predecessor of a point in $\lambda\ge L$
+still lies there. Using the slope bound of one output to compare
+at the same image point, we obtain contraction in supremum norm
+on this half-space by at most $1-(1-2\gamma)\delta(L)$.
+Convergence on each such half-space and compactness with one
+extra derivative give $m_\sigma$ after adding back $m^0$.
+For $d$ in a fixed regular interval,
+$y=-x^2/2+\eps(m_\sigma-c)$ gives the slow sheet estimate.
+
+\bhead{Step 4. Comparison of the two graphs.}
+The defect of $\bar m_\sigma$ for one step of the extended
+map in the small $d,\xi$ range is $O(d^9)$. This holds on
+the entire extended base in $u$, by Step~3. Comparing at
+a common source and using the bounded slope of the flow
+graph, we obtain for $D_0^*=|m_\sigma-\bar m_\sigma|$
+along the exact base map
+\[
+        D_0^*(y_0^+)\le(1-c_1 d)D_0^*(y_0)+C d^9
+\]
+with $c_1>0$. After decreasing $\xi_0$ we have
+$(d^+/d)^8\ge1-c_1d/2$, so a sufficiently large multiple of
+$d^8$ is a supersolution. We choose the multiple to dominate
+the difference on a fixed outer band. For $\xi>0$ each
+predecessor increases $d$ by an amount comparable to the
+constant $\eps=d^2\xi$ and decreases $\xi$. Iterating backwards
+therefore reaches the band. For $\xi=0$ the base is fixed, and
+the inequality directly gives $D_0^*=O(d^8)$. Thus the bound
+holds throughout.
+
+On a fixed-size neighbourhood in $(\log d,E_0,u)$ the values
+of $d$ differ by at most a bounded factor. We obtain
+\eqref{eq:comparison} from the value bound and the fourth
+derivative bound by finite differences on a mesh of size $d^2$.
+For example, a stencil exact on cubics bounds the second
+derivative by $O(d^8/d^4+d^4)$, using a one-sided stencil
+at a face. The same argument applies to the parameters.
+Since $\bar m_\sigma=m^0$ at $d=\xi=0$, smoothness of this
+graph gives \eqref{eq:sharp}.
+\end{proof}
+
+The extended graph fixes a choice of sheet near the patch
+boundary. We must still show that the iterates of the common
+orbit stay in the original domain between the regular patches.
+
+\subsection{The two tangents on the central scale}\label{sec:tangents}
+
+We first transport each sheet inward through an integer number
+of turns, then compare the tangents of the limiting traces at
+fixed $r$. Write $r=x/h$, $Z=z/h$. On bounded sets in
+$(r,Z,M)$ the exact return is $\Id+hW+O_{C^2}(h^2)$ with
+\begin{equation}\label{eq:inner}
+           r'=M,\qquad Z'=v,\qquad M'=(M-a)r+eZ .
+\end{equation}
+The field $V$ of Lemma~\ref{lem:graphs}, in these coordinates
+and divided by $h$, has a smooth extension to $h=0$ with limit
+$W$. Its time-$h$ map differs from the exact return by
+$O_{C^2}(h^9)$, including for inverse steps on smaller sets.
+A straight solution of \eqref{eq:inner} is
+\begin{equation}\label{eq:line}
+                   (r,Z,M)=(kt,vt,k).
+\end{equation}
+For large $|r|$ this line lies on the limiting graph
+$M=\bar m_\sigma(0,1/r^2,Z/r)$ with $\sigma=\sgn r$.
+Indeed, at $d=0$ the values
+$u=u_0$, $M=k$ in \eqref{eq:divided} give a solution along
+which $\xi$ tends to zero in backward time. Since normal
+deviations from the flow graph contract by a fixed factor per
+unit of divided time, this bounded backward solution lies on
+the graph.
+
+\bhead{Step 1. Transport to the centre.}
+Choose $T>0$ large enough that the points $t=\pm T$ on
+\eqref{eq:line} lie in the charts with $\xi=1/r^2<\xi_0/2$.
+On the respective sheets take fixed small bands about
+$r=\pm kT$ with $Z$ close to $(v/k)r$. There $d=h|r|$ and
+$u=Z/r$, so by \eqref{eq:comparison} each exact graph is
+$O_{C^2}(h^2)$ from its flow graph.
+
+We transport the bands inward by $\lfloor T/h\rfloor$ steps.
+The images remain $O_{C^2}(h^2)$ from the corresponding
+images under the scaled flow at time $\pm h\lfloor T/h\rfloor$.
+Indeed each step has derivative $I+O(h)$ and second and third
+derivatives $O(h)$. If $\mathcal E_j$ is the supremum of the
+position error after $j$ steps and $\eta$ bounds the one-step
+defect, then
+\begin{equation}\label{eq:steptransport}
+ \mathcal E_{j+1}\le (1+Ch)\mathcal E_j+\eta,\qquad
+ \mathcal E_j\le e^{Cjh}(\mathcal E_0+j\eta).
+\end{equation}
+Here $\eta=O(h^9)$.
+Differentiating in increasing order adds at most $Ch$ times
+the lower-order errors, and all derivatives through order two
+of the partial transports stay bounded over these times.
+
+The limiting flow is invertible and the source bands have
+fixed margins. In local coordinates on the limiting surfaces,
+the images therefore cover fixed smaller neighbourhoods of
+$(r,Z,M)=(0,0,k)$. By flow invariance in the source band,
+changing the duration from $h\lfloor T/h\rfloor$ to $T$
+leaves the local image surface unchanged. Likewise, consecutive
+integer transports of an exact sheet agree on smaller overlaps
+by map invariance in the band.
+
+Thus the central surfaces are locally invariant and each is
+$O_{C^2}(h)$ from its limit. We compare at fixed $h$ throughout,
+so no derivative of the integer part is needed. Enlarging $T$
+and using overlapping patches covers any fixed bounded interval
+of $r$.
+
+\bhead{Step 2. Transversality in each cut.}
+Along \eqref{eq:line}, $r'=k>0$, so each limiting surface is
+transverse to the cuts $r=\mathrm{const}$. Its tangent in such
+a cut extends to a variation of at most polynomial growth at
+the corresponding end. Indeed on that end $Z$ satisfies
+\[
+       \frac{\dd Z}{\dd r}=
+          \frac{v}{\bar m_\sigma(0,1/r^2,Z/r)} .
+\]
+The derivative of its right side in $Z$ is $O(1/|r|)$, so
+the variational equation has polynomial growth by integration.
+The height variation has the same bound since
+$\partial_Z M=(\partial_u\bar m_\sigma)(0,1/r^2,Z/r)/r$.
+
+A common tangent would therefore give a nonzero pair
+$(\chi_1,\psi_1)$ of variations of $(Z,M)$ at fixed $r$,
+polynomially bounded at both ends. Linearizing \eqref{eq:inner}
+with $r$ as independent variable yields
+\[
+ \chi_1'=-v\psi_1/k^2,\qquad
+ k\psi_1'=r\psi_1+e\chi_1,\qquad
+ k\psi_1''-r\psi_1'+(l/k-1)\psi_1=0 .
+\]
+We multiply the scalar second-order equation by
+$\psi_1 e^{-r^2/(2k)}$ and integrate by parts to obtain
+\begin{equation}\label{eq:gaussian}
+ \int_\R\left[k(\psi_1')^2+(1-l/k)\psi_1^2\right]
+                    e^{-r^2/(2k)}\,\dd r=0 .
+\end{equation}
+The boundary terms vanish by polynomial growth. Since $k>0$
+and $k>l$, we have $\psi_1=0$. Then
+$e\chi_1=k\psi_1'-r\psi_1=0$, so $\chi_1=0$ because $e\ne0$.
+This contradicts the existence of a nonzero common variation.
+The limiting traces therefore intersect transversely, with
+angle bounded below on compact patches. For small $h$ the
+implicit function theorem gives a single nearby intersection
+in each cut, depending $C^2$ on $r$ and at distance $O(h)$
+from the line in scaled coordinates. This proves the first
+two estimates in \eqref{eq:centre}.
+
+\subsection{Continuation to the two regular patches}\label{sec:continuation}
+
+The central estimate alone leaves room for growth over many
+outward turns. We approximate the intersection by a polynomial
+graph $z=\chi(x,\eps)$, $M=\psi(x,\eps)$, estimate its error
+on the sheets and at the centre, and then propagate that
+estimate outward.
+
+\bhead{Step 1. The polynomial equations.}
+Evaluate $p,g,q$ from \eqref{eq:increments} on the graph and set
+\[
+ D_1=g-\frac{\chi(x+\eps p,\eps)-\chi(x,\eps)}{\eps},
+ \qquad D_2=q-\psi(x+\eps p,\eps)+\psi(x,\eps).
+\]
+The quotient extends by integration. For any fixed large
+integer $N$ we can arrange
+\begin{equation}\label{eq:trial}
+     \chi=u_0 x+O_2,\quad\psi=k+O_1,\quad
+                   D_1=O_N,\quad D_2=O_{N+1}.
+\end{equation}
+Starting with $(u_0x,k)$, we have cancellation at the lowest
+weights since $u_0 k=v$ and $k-a+eu_0=0$. At each stage
+$j=2,\ldots,N$ we add homogeneous terms $U_j,V_{j-1}$ of
+weights $j,j-1$ to $\chi,\psi$. Write $[D_i]_m$ for the
+weight-$m$ part of the defect before this correction.
+To cancel the terms of weights $j-1,j$ we solve
+\begin{equation}\label{eq:pair}
+ \begin{aligned}
+    -u_0V_{j-1}-k\partial_x U_j&=-[D_1]_{j-1},\\
+    eU_j+x V_{j-1}-\eps k\partial_x V_{j-1}&=-[D_2]_j .
+ \end{aligned}
+\end{equation}
+Indeed $g_M=O(\eps)$, $p_M=1+O_1$, $q_M=x+O_2$ and
+$q_z=e+O_1$. Changing the argument $x+\eps p$ in the old
+$\psi$ contributes only at the next weight. We differentiate
+the second equation in $x$ and use the first to eliminate
+$\partial_x U_j$. Since $eu_0=l$, we obtain
+\[
+   (x\partial_x+1-l/k-\eps k\partial_{xx})V_{j-1}
+        =-\partial_x[D_2]_j-(e/k)[D_1]_{j-1}.
+\]
+On the monomials $x^i\eps^{(j-1-i)/2}$ the operator on the left
+has a triangular matrix with positive diagonal $i+1-l/k$.
+We can therefore solve for $V_{j-1}$. Dividing by $e$ in
+the undifferentiated second equation of \eqref{eq:pair} then
+determines $U_j$, including its constant term in $x$.
+This proves \eqref{eq:trial}.
+
+\bhead{Step 2. Height on the exact sheets.}
+Write $u_P=\chi/x$ and $M_P=\psi$ in the two outer charts.
+After substituting $x=\sigma d$, $\eps=d^2\xi$, differentiation
+with respect to $\log d$ at fixed $\eps$ acts on the resulting
+functions by
+\begin{equation}\label{eq:fixedoperator}
+ \mathcal L_\eps=d\partial_d-2\xi\partial_\xi,\quad
+ (u_P,M_P)=(u_0,k)+O(d),\quad
+ \mathcal L_\eps(u_P,M_P)=O(d).
+\end{equation}
+Indeed each nonconstant monomial in this pair has the form
+$C d^i\xi^j$ with $i\ge1$ by \eqref{eq:trial}. The operator
+multiplies it by $i-2j$, also when $u_0=0$. Measured at the
+new $d$, the one-step inward defects in $u_P$ and $M_P$
+are bounded respectively by
+\[
+                   C d\xi\,d^N,\qquad C d^{N+1}.
+\]
+For the forward step we divide $\eps D_1$ in \eqref{eq:trial}
+by the new $x$. For the inverse step we first invert
+$x\mapsto x+\eps p$ on the polynomial graph, then apply the
+inverse return to the forward defect. In unscaled $(x,z,M)$
+the base derivative in $M$ is $O(\eps)$ and the height
+derivative in the base is bounded. Thus division by
+$|x|\asymp d$ gives the same orders.
+
+At the trial base put
+$E(d)=|m_\sigma(\log d,\xi,u_P)-M_P|$ with $\eps$ fixed.
+Let $d^+$ be the inward image of $d$ on that exact graph
+over $u_P$. The normal contraction in \eqref{eq:inwardmap}
+and the sheet slope bound imply
+\begin{equation}\label{eq:trialbound}
+                  E(d^+)\le(1-c_2d)E(d)+C d^{N+1}.
+\end{equation}
+The changes in the logarithmic base and in $u$ due to $E(d)$
+are $O(d\xi)E(d)$. By \eqref{eq:fixedoperator}, evaluating the
+trial pair at the changed $\log d$ contributes at most
+$O(d^2\xi)E(d)$. In the height estimate the change in $u$ and
+its defect enter with a factor at most
+$\|\partial_u m_\sigma\|_\infty$. This is bounded by
+\eqref{eq:sharp}, so decreasing $\xi_0$ allows us to absorb
+the terms proportional to $d\xi E(d)$.
+
+At fixed $\eps$ we have $\partial_{\log d}\xi=-2\xi$, so the
+map $\log d\mapsto\log d^+$ has derivative $1+O(d\xi)$.
+Its predecessors reach a fixed band in increments comparable
+to $\eps$ in $d$, with all trial bases inside the original
+boxes. We decrease $\xi_0$ so that $(d^+/d)^N\ge1-c_2 d/2$.
+A large multiple of $d^N$ bounds $E$ on the fixed band and
+is a supersolution of \eqref{eq:trialbound}. Hence
+$E(d)\le C_N d^N$ on the smaller charts.
+
+\bhead{Step 3. The central error.}
+On the bands about $r=\pm kT$ in Appendix~\ref{sec:tangents}
+we have $d=h|r|$, so Step~2 gives a height error $O(h^N)$.
+On bounded central sets \eqref{eq:trial} gives one-step
+defects $O(h^{N+1})$ in $(Z,M)$. Starting at a trial point
+with given $r$, we iterate the projected $x$ update of the
+polynomial graph out to each band. We take the point on the
+corresponding exact sheet at that trial base and transport it
+back by the same integer number of turns. Since $p=k+O(h)$,
+there are $O(1/h)$ turns. By \eqref{eq:steptransport} with
+initial error $O(h^N)$ and $\eta=O(h^{N+1})$, the two points
+thus obtained are within $O(h^N)$ of the trial point in
+$(r,Z,M)$.
+
+Transversality to the cuts in Appendix~\ref{sec:tangents}
+allows us to use $r$ and one trace coordinate on each sheet,
+with uniformly bounded changes of chart. Moving the points to
+the prescribed $r$ thus costs $O(h^N)$. By the uniform lower
+angle bound following \eqref{eq:gaussian}, the intersection
+in that cut satisfies
+\begin{equation}\label{eq:centralerror}
+             |z-\chi|/h+|M-\psi|\le C_N h^N .
+\end{equation}
+This comparison also holds throughout the fixed overlap bands.
+At $x=0$ the polynomial $\psi(0,\eps)=k+O(\eps)$,
+giving the last estimate of \eqref{eq:centre}.
+
+\bhead{Step 4. Outward iteration.}
+We follow the true curve on the corresponding exact graph,
+backward for $x<0$ and forward for $x>0$. Here $+$ denotes
+the outward step. At the actual $d$ let $D_*=|u-u_P|$.
+By Step~2 and the slope bound, $|M-M_P|\le C D_*+C_N d^N$.
+The ratio and logarithmic increments have derivatives
+$O(d\xi)$ in $u,M$. Comparing the images at the new $d$ as
+in \eqref{eq:trialbound} gives
+\begin{equation}\label{eq:outward}
+ D_*^+\le(1+C d\xi)D_*+C_N d\xi\,d^N,\qquad
+                     d^+\ge d(1+c_3d\xi).
+\end{equation}
+The constants $C,c_3>0$ can be fixed before choosing $N$.
+Indeed \eqref{eq:sharp} gives
+$|\partial_u m_\sigma+e|\le1$ on smaller boxes, and the
+outward speed near $k$ is bounded below by $k/2$.
+For each fixed $N$, \eqref{eq:fixedoperator} gives
+$|\mathcal L_\eps u_P|\le1$ after shrinking $d_0$.
+The required size of the box may depend on the higher
+polynomial coefficients.
+
+We now choose $Nc_3>C+1$. By the binomial bound on
+$(d^+/d)^N$, the estimate $D_*\le K_N d^N$ is preserved for
+sufficiently large $K_N$, starting from \eqref{eq:centralerror}.
+A further fixed decrease of the terminal distance keeps the
+points inside the original chart. Since $d^+-d$ lies between
+positive multiples of $\eps$, the iterates reach fixed regular
+patches and spend positive slow times there. These bounds are
+uniform over a fundamental interval of the central curve.
+Together with the suspension following Theorem~\ref{thm:strong}
+in Section~\ref{sec:cylinder}, this proves
+Theorem~\ref{thm:strong}.\qed

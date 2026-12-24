@@ -1,0 +1,98 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=28mm,right=28mm,top=25mm,bottom=25mm]{geometry}
+\setlength{\emergencystretch}{3em}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% Give the extensible Latin Modern delimiters and operators their
+% mathematical characters in the PDF text layer.
+\ifdefined\pdfglyphtounicode
+  \begingroup
+  \def\mapsizes#1#2{%
+    \pdfglyphtounicode{#1big}{#2}%
+    \pdfglyphtounicode{#1Big}{#2}%
+    \pdfglyphtounicode{#1bigg}{#2}%
+    \pdfglyphtounicode{#1Bigg}{#2}}
+  \mapsizes{parenleft}{0028}
+  \mapsizes{parenright}{0029}
+  \mapsizes{bracketleft}{005B}
+  \mapsizes{bracketright}{005D}
+  \mapsizes{braceleft}{007B}
+  \mapsizes{braceright}{007D}
+  \mapsizes{angbracketleft}{27E8}
+  \mapsizes{angbracketright}{27E9}
+  \mapsizes{radical}{221A}
+  \pdfglyphtounicode{parenlefttp}{239B}
+  \pdfglyphtounicode{parenleftex}{239C}
+  \pdfglyphtounicode{parenleftbt}{239D}
+  \pdfglyphtounicode{parenrighttp}{239E}
+  \pdfglyphtounicode{parenrightex}{239F}
+  \pdfglyphtounicode{parenrightbt}{23A0}
+  \pdfglyphtounicode{integraltext}{222B}
+  \pdfglyphtounicode{integraldisplay}{222B}
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{hatwide}{0302}
+  \pdfglyphtounicode{hatwider}{0302}
+  \pdfglyphtounicode{tildewide}{0303}
+  \pdfglyphtounicode{tfm:msbm10/R}{211D}
+  \pdfglyphtounicode{tfm:msbm10/T}{1D54B}
+  \pdfglyphtounicode{tfm:msbm10/Z}{2124}
+  \endgroup
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[svgnames]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\definecolor{Passage}{HTML}{006E72}
+\definecolor{Escape}{HTML}{B54613}
+\definecolor{OvalA}{HTML}{1765A0}
+\definecolor{OvalS}{HTML}{913A78}
+\usepackage[colorlinks,linkcolor=MidnightBlue,citecolor=DarkGreen,urlcolor=MidnightBlue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{construction}{Construction}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\im}{\mathrm{im}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\bhead}[1]{\par\noindent\textbf{#1}\enspace}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\title{When does a torus canard lie on an invariant torus?}
+\author{Haibo Lu \\ Shanghai Institute of Technology}
+\date{December 24, 2026}
+\hypersetup{pdfauthor={Haibo Lu},pdftitle={When does a torus canard lie on an invariant torus?},
+ pdfsubject={Fast-slow systems, folds of periodic orbits and global return maps}}
+\begin{document}
+\maketitle
+\input{introduction}%
+\input{passage}%
+\input{return}%
+\input{five}%
+\input{forced}%
+\input{transport}%
+\input{selection}%
+\appendix
+\input{strong}%
+\input{ovals}%
+\input{declarations}%
+\input{references}%
+\end{document}

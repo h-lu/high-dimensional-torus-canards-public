@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the manuscript."
+title: "When does a torus canard lie on an invariant torus?"
+authors:
+  - family-names: Lu
+    given-names: Haibo
+    affiliation: Shanghai Institute of Technology
+date-released: 2026-12-24
+version: 1.0.0
+type: article
+url: https://github.com/h-lu/high-dimensional-torus-canards-public
+license: CC-BY-4.0

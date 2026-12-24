@@ -1,0 +1,75 @@
+% Schematic only. Each marked C projects an entire phase circle.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize, x=1cm,y=1cm,
+   axis/.style={black!65,thin,-{Stealth[length=1.7mm]}},
+   guide/.style={black!55,thin,densely dashed},
+   flow/.style={Passage,line width=1.2pt},
+   timeheads/.style={postaction={decorate},decoration={markings,
+      mark=at position .23 with {\arrow{Stealth[length=2.6mm,width=2.3mm]}},
+      mark=at position .76 with {\arrow{Stealth[length=2.6mm,width=2.3mm]}}}},
+   title/.style={anchor=west,inner sep=0pt,font=\small\bfseries}]
+% In (a), y=0 at the vertex. The strip only indicates a bound on u.
+\node[title] at (0,.99) {(a) Both families};
+\node[anchor=east] at (11.9,.99) {Selected passage, forward time};
+\fill[Passage!15] (5.35,.24) rectangle (6.65,-1.89);
+\draw[axis] (.42,-1.86)--(.42,.38) node[left,black] {$y$};
+\draw[axis] (.26,0)--(11.65,0) node[right,black] {$u$};
+\foreach \x/\s in {1/{-d},11/d}{
+  \draw[guide] (\x,0)--(\x,-1.56);
+  \draw (\x,-.065)--(\x,.065) node[above] {$\s$};
+  \fill[Passage] (\x,-1.56) circle (2pt);
+}
+\draw[flow,timeheads] (1,-1.56) .. controls (4.333333,.52) and
+         (7.666667,.52) .. (11,-1.56);
+\fill[Passage] (6,0) circle (2.15pt) node[above=2pt,black] {fold at $u=0$};
+\node[below] at (1,-1.56) {$C^-$};
+\node[below] at (11,-1.56) {$C^+$};
+\node[align=center] at (2.86,-1.49) {Contracting\\$x<0$};
+\node[align=center] at (9.14,-1.49) {Expanding\\$x>0$};
+\node[align=center] at (6,-1.13) {Both shrinking tori\\$|u|=O(h)$};
+% Same exterior lift in (b) and (c). The ordinate in (c) is schematic.
+\begin{scope}[shift={(0,-3.54)}]
+\node[title] at (0,1.01) {(b) First family};
+\node[anchor=east] at (11.9,1.01) {Exterior arc, forward time};
+\draw[axis] (.42,-.46)--(.42,.43) node[left,black] {$g$};
+\draw[axis] (.27,0)--(11.65,0) node[right,black] {$u$};
+\node[left] at (.36,0) {$0$};
+\draw[flow,timeheads] (1,0)--(11,0);
+\fill[Passage] (1,0) circle (2pt) node[above=1pt,black] {$C^+$};
+\fill[Passage] (11,0) circle (2pt) node[above=1pt,black] {$C^-$};
+\node[below] at (1,0) {$d$};
+\node[below] at (11,0) {$1-d$};
+\node at (6,-.38) {$G(C^+)=C^-$};
+\end{scope}
+\begin{scope}[shift={(0,-5.65)}]
+\node[title] at (0,1.01) {(c) Second family};
+\node[anchor=east] at (11.9,1.01) {Exterior arc, backward time};
+\fill[Escape!12] (3.22,.02) rectangle (6,-2.08);
+\draw[guide] (3.22,0)--(3.22,-1.66);
+\draw[guide] (6,0)--(6,-2.08);
+\draw[axis] (.42,-2.14)--(.42,.43) node[left,black] {$g$};
+\draw[axis] (.27,0)--(11.65,0) node[right,black] {$u$};
+\draw[guide] (.42,-.97)--(3.65,-.97);
+\node[left] at (.36,0) {$0$};
+\node[left] at (.42,-.97) {$-1$};
+\foreach \x/\s in {1/d,3.22/{1/4},6/{1/2},11/{1-d}}{
+  \draw (\x,-.065)--(\x,.065) node[above] {$\s$};
+}
+\draw[flow,-{Stealth[length=2.6mm,width=2.3mm]}] (11,0)--(7.85,0);
+\draw[flow] (7.86,0)--(6,0);
+\fill[Passage] (11,0) circle (2pt) node[below=1pt,black] {$C^-$};
+\draw[Escape,line width=1.2pt,-{Stealth[length=2.6mm,width=2.3mm]}]
+  (6,0)--(5.68,0).. controls (4.45,0) and (3.76,-.27) .. (3.22,-1.66)
+        .. controls (3.13,-1.9) and (3.06,-2.18) .. (3.00,-2.48);
+\fill[Escape] (3.22,-1.66) circle (2.1pt);
+\node[anchor=west] at (3.47,-1.66) {$g(1/4)<-1$};
+\node[align=center] at (5.10,-.93) {forcing\\window};
+\node[align=center] at (8.96,-1.48) {$\dot g\ge -g$ once $g<-1$\\
+                $g\to-\infty$ as $t\to-\infty$};
+\end{scope}
+\end{tikzpicture}
+\caption{Schematic projections at $\mu=0$ for small $\eps>0$,
+with forward return in (b) and backward escape in (c).}
+\label{fig:outside}
+\end{figure}

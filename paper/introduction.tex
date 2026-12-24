@@ -1,0 +1,260 @@
+\begin{abstract}
+A torus canard follows fast periodic orbits through a fold where
+one transverse direction changes from contraction to expansion.
+When does a given canard lie on an invariant two-torus?
+We construct a system with three fast and two slow variables
+in which two tori shrink to the fold and a third contains a
+cylinder of maximal canards. A perturbation supported away from
+the fold preserves the shrinking tori and the local cylinder,
+yet no compact invariant set contains any of its passages.
+The perturbation is flat at zero in the time-scale parameter.
+For two slow variables and arbitrary finite fast dimension,
+we prove a local crossing theorem and give sufficient conditions
+for an invariant return graph, with error bounds for testing
+membership of a prescribed entry point. Near integer resonance
+we construct returns that close any chosen subset of two or
+three coexisting canard cylinders.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A torus canard follows fast periodic orbits through a fold
+and spends a positive slow time near the sheet where the
+critical transverse direction expands \cite{KTK,Vo}.
+Where does the trajectory go next?
+In a model of calcium oscillations, Vo, Kramer and Kaper
+\cite{VKK} identified a global return through a delayed Hopf
+bifurcation. The number of oscillations in a burst can depend
+on which sector between canards the trajectory re-enters
+\cite[Sections~6.2 and~9.3]{Vo}.
+
+In the forced van der Pol equation,
+Burke et al.~\cite[Section~4 and Appendix~A.1]{Burke} locate
+maximal torus canards and study the birth of an attracting torus.
+We ask whether a given passage lies on an invariant two-torus.
+The slow manifolds continued from opposite sides of the fold
+can intersect in a cylinder of trajectories, one per fast phase.
+A torus may contain all or only some of these trajectories.
+It may also come exponentially close while missing every one.
+The existence of several nearby tori leaves these alternatives open.
+
+Our first example concerns a fold where the integrated slow
+drift vanishes. Let $\eps>0$ denote the ratio of time scales.
+A maximal passage is an orbit common to both continued slow
+manifolds that reaches fixed regular patches on opposite sides
+and follows each for a slow time bounded away from zero as
+$\eps\to0$. Here a simple fold is a quadratic saddle-node of
+fast periodic orbits unfolded transversely by a slow variable.
+One transverse multiplier crosses one and the other has modulus
+less than one. We consider embedded $C^1$ invariant two-tori
+without restriction on the rotation number. Attraction and
+saddle type refer to the normal directions at fixed $\eps$.
+
+\begin{theorem}\label{thm:bridge}
+There are two smooth families of autonomous systems with three fast
+and two slow variables, defined on the same manifold, with the
+following properties. They agree near a simple fold of periodic
+orbits where the slow drift integrated over the cycle vanishes.
+They have identical derivatives of every order in $\eps$
+at zero throughout the manifold. For every sufficiently small
+$\eps>0$ they have in common
+\begin{itemize}
+\item a local cylinder of maximal torus canards crossing the fold,
+\item an attracting two-torus and a saddle two-torus, both shrinking
+to the folded periodic orbit as $\eps\to0$.
+\end{itemize}
+In the first family a third invariant two-torus contains the
+cylinder. In the second family no compact invariant set contains
+even one passage of that cylinder.
+\end{theorem}
+
+The shrinking tori arise from distinct closed orbits of a
+limiting planar system. The canards travel a fixed distance
+from the fold. Beyond their exit section we introduce a
+perturbation whose exponential amplification in backward time
+rules out any compact invariant set through these canards.
+The fast phase and both transverse fast variables are coupled
+in every neighbourhood of the folded cycle. Feedback between
+the transverse variables changes the derivative of the critical
+multiplier at the fold.
+
+\subsection{A test for a prescribed return}
+
+To locate a canard we record one point per fast turn. To study
+its return we cut across the slow motion, keeping the fast phase
+as a coordinate. Let $C^-$ and $C^+$ be the entrance and exit
+circles of the cylinder, $L$ the local transition and $G$ a
+return from exit to entrance. For a first return $GL$ without
+extra visits, the cylinder closes on a torus with entrance
+trace exactly $C^-$ if and only if
+\[
+             G(C^+)=C^-,\qquad \deg(GL|_{C^-})=1 .
+\]
+This mapping torus criterion prescribes the entire trace.
+For a single entry point we must allow the trace to vary.
+
+On each leg we prescribe the initial contracting and final
+expanding coordinates. Each choice in the box must determine
+a unique trip in the tube, and these trips must exhaust the
+itinerary. We require transverse first hits and a first return
+after one circuit. Under bounds on the displacement at zero
+and the first derivatives, we obtain one invariant graph on
+each section (Theorem~\ref{thm:blocks}). For a complete orbit
+following the itinerary, the successive visits to each section
+form a two-sided orbit of the return map on that graph. The
+full flow orbit lies on the torus swept out between visits.
+
+For the graph transform started at zero, the error on the
+sections after $j$ iterations is at most $q^jR/(1-q)$
+by \eqref{eq:cert}. Here $q<1$ is the contraction factor and
+$R$ is the supremum norm of the first iterate.
+This bound can exclude an entry point
+from every torus on the itinerary or, with the degree test
+\eqref{eq:degree}, certify membership for some parameter.
+
+For the forced returns in Theorem~\ref{thm:forced} the invariant
+two-torus is unique. If the forcing has supremum norm at most
+$c\eps$ for sufficiently small $c>0$, the torus is exponentially
+close to the cylinder on an interior arc. With two controls
+supported on separate arcs flanking the forcing, we can close
+the cylinder for each fixed $0<\eps\le1$. Their strengths may
+depend on the starting phase (Theorem~\ref{thm:compensate}).
+
+In a second class an extra fast direction contracts at the fold
+and can expand on the return. Write $z$ for progress around
+the circuit. For nonzero net exponent we take a forcing proportional
+to the product of a nonnegative, nontrivial slow profile and a
+positive phase profile. Theorem~\ref{thm:threshold} gives the
+logarithmic growth rate of the maximum displacement per unit
+forcing amplitude. For expansion rate $-1/2-\cos(2\pi z)$ and
+a slow profile positive at $z=1/3$, the leading factor in
+\eqref{eq:prefactor} gives a threshold for confinement to a
+fixed tube, with equality left open.
+
+At zero net exponent we construct one smooth family with two
+sequences of parameters tending to zero. Write $(U,V,g)$ for
+displacements from the passage at $z=0$.
+Along one sequence, for every $\theta_0$ some torus contains
+$(\theta_0,0,0,0,0)$ in coordinates $(\theta,z,U,V,g)$. The
+torus may depend on $\theta_0$, and no single torus contains
+the cylinder. Along the other sequence there is no nonempty
+compact invariant set.
+
+\subsection{The local problems behind the return}
+
+How can we locate the passage in higher fast dimension?
+Vo \cite[Definition~3.4 and Sections~8, 9.3]{Vo} defined maximal
+torus canards by intersection at a toral folded node, derived
+averaged equations for two fast variables and asked how to
+detect and reduce the fold in higher dimension. Roberts, Rubin
+and Wechselberger \cite[Sections~4 and~5]{RRW} used averaging
+and a local model for a coupled neuron system with six fast
+and two slow variables. The coordinate-independent averaging
+theorem of Rink, Vo and Wechselberger requires normal
+hyperbolicity \cite[Remark~6.2]{RVW}.
+
+At a simple fold we retain one critical direction alongside
+the two tangent directions to the family of cycles. Using the
+logarithm of the critical multiplier as a coordinate, we prove
+transverse passage in the strong direction under an explicit
+derivative condition (Theorem~\ref{thm:strong}). Both components
+of the slow drift may vanish. We assume a finite, nonzero fast period.
+
+For folds of equilibria, see \cite{SW,W,KW} for the geometry
+of strong and weak canards. In arbitrary fast dimension
+Wechselberger \cite[Theorems~2.2, 4.1 and~4.2]{W12} reduces the
+equilibrium problem to a centre manifold with one critical fast
+direction and proves persistence of saddle and strong node
+canards in the resulting normal form. For maps, Jelbart and Kuehn
+\cite[Theorem~3.5 and Section~5]{JK} obtain finite-order flow
+representations at unipotent singularities. Jelbart, Kuehn and
+Kuntz \cite[Theorem~3.2]{JKK} estimate the transition past a fold
+of cycles in a three-time-scale problem. Here we compare the
+continued sheets of the exact return on a common scale, then
+follow their intersection out to fixed regular patches. The
+comparison with a flow must account for the integer number
+of fast turns.
+
+A second question concerns shrinking tori. At a simple type II
+crossing a zero of the integrated slow drift passes through
+the fold. In the oscillatory case in four dimensions,
+Lu \cite[Theorem~2.2]{Lu} proves a torus bifurcation for nonzero
+limiting cubic coefficient. The local count concerns tori in a
+small tube with their entire section in a sufficiently small
+rescaled box. At parameter distances less than $c\eps$ from
+the bifurcation, for fixed small $c>0$, there is exactly one
+such torus on one side and none at the bifurcation or on the
+other side. If the two cubic contributions cancel, two tori
+can coexist in a narrower window under additional sign and
+nondegeneracy conditions
+\cite[Proposition~6.4]{Lu}.
+
+In our five-dimensional example the same cubic combination is
+nonzero. Along the ordinary branch of periodic orbits we compute
+the logarithm of the product of the three multipliers near one.
+Lu \cite[Lemma~5.1]{Lu} derives moment identities for small
+ovals. In Appendix~\ref{sec:ovals} we prove the corresponding
+identities \eqref{eq:means} at every fixed positive energy by
+integrating over a period. Two limiting ovals separated by a
+fixed energy interval give the two shrinking tori of
+Theorem~\ref{thm:bridge}. The return of the canard depends on
+the vector field outside the neighbourhood containing both tori.
+For comparison, in the analytic three-dimensional problem at a
+fold of equilibria, Kristiansen \cite[Theorem~1.3]{Dud} continues
+periodic orbits from Hopf bifurcation to canard cycles of fixed
+size.
+
+Several passages near a folded node can share a return.
+In the reversible quadratic model, let the ratio of the strong
+to the weak eigenvalue pass through an integer $N\ge2$.
+The bifurcation is transcritical for odd $N$ and a pitchfork
+for even $N$ \cite[Theorem~1.4]{K}. For odd $N$ and a ratio
+fixed just above $N$, the new branch connects both regular
+slow manifolds for sufficiently small $\eps$. Just below $N$,
+the singular connection on the blow-up sphere is nonunique.
+It joins the incoming and outgoing directions of the fast
+fibre through the folded point \cite[Proposition~4.2 and Remark~4.3]{K}.
+For even $N$ and a ratio fixed just below $N$, each new
+intersection misses one regular slow manifold for sufficiently
+small $\eps$ \cite[Proposition~4.4 and Remark~4.5]{K}.
+
+We let the ratio approach $N$ as $\eps\to0$. Its difference
+from $N$ is $\nu\eps^{(N-1)/2}$ for odd $N$ with fixed
+$\nu\ne0$, and $\nu\eps^{N-1}$ for even $N$ with fixed $\nu<0$.
+After suppressing the fast phase on a central section, we find
+two intersections of the chosen sheets near the weak solution
+for odd $N$ and three for even $N$. Both counts include the
+weak solution. Each point gives a cylinder of maximal passages
+when we restore the fast phase. The points coalesce on the
+central section as $\eps\to0$. When we continue the passages
+to a sufficiently close fixed exit, their heights lie in
+pairwise disjoint fixed intervals, one for each cylinder.
+
+We use the separation at the exit to construct, for each
+subset of cylinders, a family of vector fields smooth up to
+$\eps=0$ (see \eqref{eq:selectsys}). The first return map
+\eqref{eq:shelfmap} is smooth for $\eps>0$ and has no continuous
+extension to zero, since the angular displacement
+$1/\eps\bmod 1$ has no limit on the circle. For all sufficiently
+small $\eps>0$, each selected cylinder lies on an invariant
+two-torus and no passage of any unselected cylinder belongs
+to a compact invariant set (Theorem~\ref{thm:select}).
+
+\bhead{Organization.}
+The end circles constructed in Section~\ref{sec:passage}
+enter the return criteria in Section~\ref{sec:return}.
+We prove Theorem~\ref{thm:bridge} in Section~\ref{sec:bridge}.
+Sections~\ref{sec:forced} and~\ref{sec:circuits} distinguish
+missing a passage from leaving a tube. Section~\ref{sec:select}
+constructs returns that separate resonant passages.
+Appendix~\ref{sec:strong} proves the local crossing estimates
+and Appendix~\ref{sec:ovals} derives the criterion for the
+shrinking tori.
+
+\bhead{Conventions and notation.}
+We use $\T=\R/\Z$, $\Delta X=X^+-X$, $h=\sqrt\eps$ and
+physical slow time $\eps t$ for physical time $t$. Smooth data
+are $C^\infty$ up to $\eps=0$ unless $\eps$ is fixed. Local
+estimates are uniform on smaller compact patches. For positive
+$f,g$, $f\asymp g$ means $0<c\le f/g\le C$. Invariance of a
+compact set means invariance under the flow in both time directions.

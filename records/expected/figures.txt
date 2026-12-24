@@ -1,0 +1,14 @@
+Figure 2. Analytic formulas sampled at 160 bits. Six decimal coordinates.
+Defects below compare a double mesh with linear interpolation in plot units.
+Phi vs sqrt(ell): 200 chords, [0, 6.25], max midpoint error 0.000114
+Low: ell ~ 0.5997582770, Z_2 ~ 0.00914523, sqrt(ell) ~ 0.774441
+  min gap before rounding ~ 0.26259, 320 chords, midpoint errors (R, Y_2) = (6.15e-05, 5.46e-05)
+  TSV: 320 positive gaps, max energy residual from (R,Y_2) ~ 8.16e-38, residual using exp(s) column < 1e-35
+  TikZ only: 0 negative, 0 zero at indices [], min(2*10^12 D) = 525176000000
+High: ell ~ 32.9935966152, Z_2 ~ 0.37500000, sqrt(ell) ~ 5.744005
+  min gap before rounding ~ 1.7249e-15, 640 chords, midpoint errors (R, Y_2) = (0.000766, 0.000227)
+  TSV: 640 positive gaps, max energy residual from (R,Y_2) ~ 1.63e-23, residual using exp(s) column < 1e-35
+  TikZ only: 180 negative, 3 zero at indices [0, 41, 599], min(2*10^12 D) = -5838361
+ovaldata.tex SHA-256 135b8425ed911a8413c119189c71ce2f8e4035676834a50b9f04b8a4f2a6174d
+oval-samples.tsv SHA-256 2ab7a297cf6821f5532cf42eb2df9af35eb0c7468139a80278b9fd6a315f34ca
+PASS

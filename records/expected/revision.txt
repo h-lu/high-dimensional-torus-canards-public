@@ -1,0 +1,7 @@
+Fixed-epsilon derivative on monomials through d-degree 10 and zero.
+Gaussian integration by parts including l=0.
+Mixed slopes at initial and terminal phases and both first-iterate margins.
+Two moment equations with normalized positive denominator and ordered ratios.
+Future-to-past shift, contraction signs {-1,0,1}, gain, neutral translation.
+Spectral pairing -5/16, central sum -7/8, offset 1/8, level -1/4, cubic -15/64.
+PASS

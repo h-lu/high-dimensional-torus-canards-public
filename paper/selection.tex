@@ -1,0 +1,402 @@
+\section{Closing selected passages near a resonant folded node}
+\label{sec:select}
+
+So far we have fixed one cylinder of strong passages at a time.
+Can a single return distinguish several cylinders approaching
+the same weak direction? In the model below the intersections
+of the sheets coalesce on a central section as $\eps\to0$.
+Their continuations remain separated at a fixed exit. We use
+the exit heights to prescribe which cylinders close.
+
+\subsection{Intersections near the weak solution}
+
+In \eqref{eq:model} take $\lambda=N+\delta$ near a fixed integer
+$N\ge2$, with the same graph \eqref{eq:modelgraph} at both
+ends. At $\delta=0$ the ratio of strong to weak speed is $N$.
+The reversible bifurcation at this ratio is known
+\cite[Theorem~1.4]{K}. To estimate separation at the exit we
+compute its coefficients for these sheets in a fixed coordinate
+on the central section.
+
+Set $p=N-1$. We take one of the following smooth detunings, with
+$\nu$ fixed independently of $\eps$,
+\begin{equation}\label{eq:selectedratios}
+ \delta=
+ \begin{cases}
+       \nu\eps^{p/2},\quad \nu\ne0 & N\ \text{odd},\\
+       \nu\eps^p,\quad \nu<0 & N\ \text{even}.
+ \end{cases}
+\end{equation}
+For the calculation we first treat $\delta$ as a free small
+parameter. With $t=w/h$ as independent variable and $u=x/h-t$,
+$b=M-1$ in the notation of Section~\ref{sec:quadratic}, we obtain
+\begin{equation}\label{eq:weber}
+ u'=b,\qquad b'=tb-Nu+ub-\delta u,\qquad
+ \mathcal H_N u:=u''-tu'+Nu=uu'-\delta u .
+\end{equation}
+In the coordinates of \cite[Eq.~(1.1)]{K} the same equations
+have $(X,Y,Z)=(y/(2\eps),w/h,x/(2h))$, with
+$X'=\lambda Y/2-(1+\lambda)Z$, $Y'=1$ and $Z'=X+Z^2$.
+Thus the parameter denoted by $\mu$ there is $\lambda$ here.
+
+The exact weak solution of \eqref{eq:weber} is $(u,b)=(0,0)$.
+For large fixed $K$ the data on the two sheets at $t=\pm K$
+satisfy
+\begin{equation}\label{eq:endgraph}
+ b=m_+(1+u/t,t^{-2},N+\delta)-1 .
+\end{equation}
+Transporting these data to $t=0$ gives two curves through the
+origin, independent of $h$. We study the curves near the origin,
+choosing the graph in \eqref{eq:endgraph} with at least six
+continuous derivatives.
+
+Let $H_j$ be the monic Hermite polynomials given by
+$\exp(tz-z^2/2)=\sum_{j\ge0}H_j(t)z^j/j!$. Write $\av{f}$ for
+the integral against standard normal probability on $\R$.
+Differentiation and Gaussian integration of products of generating
+functions give
+\[
+ H'_j=jH_{j-1},\quad
+ \mathcal H_N H_j=(N-j)H_j,\quad
+ \av{H_iH_j}=i!\,\mathbf1_{i=j}.
+\]
+The derivative identity holds for $j\ge1$. Put
+$H=H_N$, $c=(H(0),H'(0))$ and $n=(-H'(0),H(0))$.
+For $V_\pm=(u_\pm(0),b_\pm(0))$ transported from $\pm K$,
+we use the component along $c$ as parameter and define the gap by
+\begin{equation}\label{eq:gapF}
+ c\cdot V_\pm=|c|^2s,\qquad
+ \cF(s,\delta)=\frac{n\cdot(V_--V_+)}{\sqrt{2\pi}\,N!}.
+\end{equation}
+The following calculation justifies the parametrization and
+counts the zeros of $\cF$ near $s=0$.
+
+\begin{lemma}\label{lem:resroots}
+The projections in \eqref{eq:gapF} are regular on a fixed
+neighbourhood of zero for small $\delta$. In that neighbourhood
+$s=0$ is the only intersection at $\delta=0$. For
+\eqref{eq:selectedratios} and all sufficiently small $\eps>0$,
+the intersections consist of $s_0=0$ and the following additional
+values.
+\[
+ \begin{array}{ll}
+ N\ \mathrm{odd}:&
+     s_1\sim \delta/Q_N,\qquad Q_N=\av{H^2H'}/N!>0,\\
+ N\ \mathrm{even}:&
+     s_\pm\sim\pm\sqrt{\delta/D_N},\qquad
+        D_N=\av{H(HW)'}/N!<0 .
+ \end{array}
+\]
+For even $N$, $W$ is the odd polynomial satisfying
+$\mathcal H_N W=HH'$. In particular $s_i/h^p$ tends to a finite
+nonzero limit for each $i\ne0$.
+\end{lemma}
+
+\begin{proof}
+We identify the common tangent at resonance, compute the first
+nonzero coefficients of the gap using \eqref{eq:weber} and
+then count the nearby zeros.
+
+\bhead{Step 1. The two half-lines.}
+On each end $|t|\ge K$ we differentiate solutions on
+\eqref{eq:endgraph} at the weak solution over finite intervals.
+The required derivatives in the initial coordinate and $\delta$
+grow at most polynomially. Indeed the linear coefficient of
+$u'=m_+(1+u/t,t^{-2},N+\delta)-1$ at $u=0$ is $O(1/|t|)$.
+Thus the propagator from $|t|=r$ to $|t|=R\ge r$ is bounded
+by $(R/r)^C$. Higher derivatives have forcing terms formed from
+products of lower derivatives with bounded coefficients. Variation
+of constants gives the bounds inductively, also for $b$ by
+\eqref{eq:endgraph}. On arbitrarily long intervals we need
+derivatives only at the weak solution.
+
+At $\delta=0$ either tangent therefore solves
+$\mathcal H_N U=0$ with $U,U'$ polynomially bounded at the
+corresponding end. For $\mathcal H_N U=f$ we have
+\begin{equation}\label{eq:adjoint}
+ (e^{-t^2/2}(H U'-H'U))'=e^{-t^2/2}H f .
+\end{equation}
+For $f=0$ the weighted Wronskian is constant and tends to zero
+at that end, so $U$ is a multiple of $H$. Invertibility of the
+flow gives a nonzero tangent and uniqueness for the equation
+gives $c\ne0$. Thus the projections are regular at the origin
+and nearby. At $(s,\delta)=(0,0)$ the normalized derivatives
+in $s$ are $(H,H')$ on both halves. For given $f$ the same
+argument applied to differences proves uniqueness, if a solution
+exists, with prescribed projection at zero and polynomial growth
+at the chosen end.
+
+\bhead{Step 2. The first nonzero terms.}
+The weak solution gives $\cF(0,\delta)=0$. For any Taylor
+coefficient at $(0,0)$ with common forcing $f$, we integrate
+\eqref{eq:adjoint} from each end to zero. Subtraction in the
+order $V_--V_+$ gives $\av{Hf}/N!$ for the gap coefficient.
+Hence the coefficient of $s\delta$ is $-\av{H^2}/N!=-1$ and
+that of $s^2$ is $\av{H^2H'}/N!$. The generating function gives
+\begin{equation}\label{eq:product}
+ H_i H_j=\sum_{r=0}^{\min(i,j)}
+       r!\binom{i}{r}\binom{j}{r}H_{i+j-2r}.
+\end{equation}
+In $HH'$ the coefficient of $H_N$ is positive for odd $N$
+and zero for even $N$. In the even case $\mathcal H_N$ is
+invertible on odd polynomials, so we obtain $W$. Since $c$
+is horizontal and $W(0)=0$, the projection of $(W(0),W'(0))$
+along $c$ vanishes. By Step~1, $W$ is the coefficient of
+$s^2$ in $u$ on both halves. The cubic forcing is then
+$(HW)'$, giving the stated $D_N$.
+
+To find its sign, integrate by parts to get
+$\av{H(HW)'}=\av{H_{N+1}H W}$. In degree $m=2N-1-2j$,
+$0\le j\le N-1$, the coefficients of $HH'$ and $H_{N+1}H$
+in the Hermite basis are, by \eqref{eq:product},
+\[
+        a_j=\frac{(N!)^2}{j!(N-j)!(N-1-j)!},\qquad
+        b_j=\frac{N+1}{j+1}a_j .
+\]
+Thus $N!D_N=\sum_j a_j b_j m!/(N-m)$ for the ordered
+difference $V_--V_+$ in \eqref{eq:gapF}. Following
+\cite[Eqs.~(3.15)--(3.16)]{K}, we pair each $j<(N-1)/2$
+with $N-1-j$. The denominators have opposite signs and
+equal absolute values. After cancellation of factorials,
+the ratio of the absolute value of the negative summand
+to the positive summand is
+\[
+              \frac{\binom{2(N-j)}{N-j}}{\binom{2(j+1)}{j+1}}>1 ,
+\]
+since $N-j>j+1$. Hence $D_N<0$. For example $D_2=-24$
+and $Q_3=18$.
+
+\bhead{Step 3. Zeros near the weak solution.}
+By division $J(s,\delta)=\cF(s,\delta)/s$ extends to a $C^5$
+function with $J(0,\delta)=-\delta+O(\delta^2)$. For odd $N$,
+$J_s(0,0)=Q_N>0$, so the implicit function theorem gives one
+nearby root of $J$, nonzero for small nonzero $\delta$.
+
+For even $N$, reflection $(t,u,b)\mapsto(-t,-u,b)$ interchanges
+the graphs and replaces $s$ by $-s$. Thus $\cF$ is odd in $s$ and $J$
+is even. Since $J_{ss}(0,0)=2D_N<0$, $J$ is strictly concave
+on a fixed small interval with negative endpoint values. Its
+maximum is at zero, giving two nonzero roots for small $\delta<0$
+and none for $\delta\ge0$. Taylor's formula gives the stated
+asymptotics.
+\end{proof}
+
+The additional solutions oscillate about the weak solution.
+Indeed $u_i/s_i\to H_N$ in $C^1[-K,K]$ by Step~1 and smooth
+dependence on the central data. Orthogonality to all polynomials
+of degree $<N$ implies that $H_N$ has $N$ simple real roots.
+Otherwise the product of $H_N$ with the polynomial having
+simple roots exactly at its sign changes would have constant
+sign and nonzero integral, contradicting orthogonality. For
+$K$ beyond all the roots, each additional solution therefore
+crosses $u=0$ exactly $N$ times on this interval.
+
+\input{resonancefigure}%
+\subsection{Separation at a fixed exit}
+
+To prove maximality we must continue the solutions
+$x_i(w),y_i(w)$ from Lemma~\ref{lem:resroots} to fixed regular
+patches on both sides. We show that growth away from the centre
+compensates for the initial separation of order $h^p$.
+
+\begin{lemma}\label{lem:exitvalues}
+For every sufficiently small fixed $a_0>0$ and all sufficiently
+small $\eps>0$ depending on $a_0$, the solutions exist on
+$[-a_0,a_0]$ and give cylinders of maximal passages for all
+fast phases. The numbers $y_i(a_0)$ lie in pairwise disjoint
+fixed closed intervals, one for each index. For $i\ne0$,
+\[
+  \sgn(y_i(a_0)-y_0(a_0))=-\sgn s_i,\qquad
+  |y_i(a_0)-y_0(a_0)|\asymp a_0^{p+2}.
+\]
+The comparison constants can depend on $N,\nu$.
+\end{lemma}
+
+\begin{proof}
+We estimate growth on both ends and compare the exit heights.
+
+\bhead{Step 1. Growth on the sheets.}
+For each additional solution let $W_1=x_i(w)/w-1$. At
+$w=\pm Kh$ comparison with the weak solution $x_0(w)=w$
+at the same $\delta$ gives
+\[
+ W_1(\pm Kh)=\left(H_N(\pm K)/(\pm K)+o(1)\right)s_i .
+\]
+Both coefficients are nonzero and the positive-end coefficient
+is positive. Now $M=m_+(1+W_1,\eps/w^2,N+\delta)$ and
+$\dd x_i/\dd w=M$. By \eqref{eq:modelgraph},
+\begin{equation}\label{eq:selectgrowth}
+ \frac{\dd W_1}{\dd\log |w|}=M-1-W_1
+       =\left(p+\delta+O(|W_1|+\eps/w^2)\right)W_1 .
+\end{equation}
+We fix $K$ large and a threshold for $|W_1|$ small enough
+that the coefficient is at least $p/2$. Up to this threshold,
+$\int |W_1|\dd\log|w|\le2|W_1(w)|/p$ on the outward interval
+ending at $w$. Also $\int_{Kh}^{a_0}\eps r^{-2}\dd\log r\le1/(2K^2)$.
+Integrating the logarithmic growth rate now gives
+\[
+ |W_1(w)|\asymp h^p(|w|/(Kh))^{p+\delta}\asymp |w|^p
+\]
+since $\delta\log h\to0$. The upper bound on $\eps$ may depend
+on $a_0$, but the comparison constants are uniform for $a_0$
+in a small fixed range. Choosing $a_0$ small prevents $|W_1|$
+from reaching the threshold. Thus each end extends on its
+regular sheet across, for example, $a_0/4\le |w|\le a_0/2$
+in slow time $a_0/4$. The same holds for the weak solution.
+Independence of the normal variables from phase gives the
+cylinders.
+
+\bhead{Step 2. Exit heights.}
+At $w=a_0$ we have
+\[
+ y_i-y_0=-a_0^2 W_1(1+W_1/2)+\eps\,O(|W_1|),\qquad
+ y_0=-a_0^2/2+\eps .
+\]
+By \eqref{eq:selectgrowth}, $W_1$ retains the sign of $s_i$
+on the positive end. At most one solution has each nonzero
+sign there. For fixed $a_0$, the common shift $\eps$ eventually
+falls below any prescribed fraction of $a_0^{p+2}$. The height
+estimate and the fixed disjoint intervals follow.
+\end{proof}
+
+\subsection{Exact control of the closing subset}
+
+We can now modify the return separately on the intervals of
+Lemma~\ref{lem:exitvalues}. Fix $N,\nu$ as in
+\eqref{eq:selectedratios} and $a_0$ as in the lemma. Let $z$
+be a periodic slow coordinate of speed $\eps$. Choose a smooth
+periodic $w=\chi(z)$ equal to $z$ on $|z|\le a_0/2$ in the
+local lift. It increases to $a_0$, stays there on
+$[z_a,z_b]\subset(0,1)$, decreases to $-a_0$ and increases
+to zero at $1$. We obtain $\chi$ by integrating smooth
+derivatives with the prescribed signs and integrals and unit
+value near zero. For $(x,y)\in\R^2$ choose smooth bounded
+functions $P,Q$ with bounded spatial derivatives. On a fixed
+local box set
+\[
+      P=y+x^2/2,\qquad Q=-(1+N+\delta)x+(N+\delta)w .
+\]
+Take this box large enough to contain the small profiles on
+$|w|\le a_0$. Smooth cutoffs outside also give complete
+equations for every fixed $\eps>0$.
+
+Let $\psi,\psi_0$ be smooth with supports in $(z_a,z_b)$,
+$\int\psi=1$, $\psi_0$ nonconstant. Put $\tau=e^{-1/\eps}$
+for $\eps>0$, and let $B_0(y)$ be a bounded smooth scalar
+function. For a smooth $R$ on $\T$ consider
+\begin{equation}\label{eq:selectsys}
+ \begin{aligned}
+ \dot z&=\eps,\qquad
+ \dot\theta=1+\chi'(z)H(\chi(z),x,y),\\
+ \dot x&=\chi'(z)P(x,y,\chi(z))
+   +\eps\tau\bigl[\psi(z)B_0(y)R(\vartheta)
+                          +\psi_0'(z)\cos(2\pi\vartheta)\bigr],\\
+ \dot y&=\eps\chi'(z)Q(x,y,\chi(z)),\qquad
+                     \vartheta=\theta-(z-z_a)/\eps .
+ \end{aligned}
+\end{equation}
+Here $\theta\in\T$ and we suppress the dependence of $Q$
+on $\delta$. We use the indicated lift of $z$ only in the
+supported term, which extends smoothly by zero for $\eps\le0$
+by flatness. The smooth function $H$ in \eqref{eq:selectsys}
+vanishes for $|w|\le a_0/2$, depends nontrivially on $x$
+elsewhere and satisfies $\|\chi'H\|_\infty<1/2$. When $\tau>0$
+the phase affects the transverse motion on one arc and receives
+feedback on another. Near the fold the system is exactly
+\eqref{eq:model} with $w=z$ and $\lambda=N+\delta$.
+The cylinder of index $i$ is the local annulus
+\[
+ \big\{(\theta,z,x_i(z),y_i(z)):\theta\in\T,\ |z|\le a_0/2\big\}
+\]
+in the coordinate order $(\theta,z,x,y)$, with the solutions
+of Lemma~\ref{lem:exitvalues}. The motion on the constant part
+of $\chi$ determines which of these cylinders close.
+
+\begin{theorem}\label{thm:select}
+Fix $N,\nu$ as in \eqref{eq:selectedratios} and $a_0$ as in
+Lemma~\ref{lem:exitvalues}. Let $\mathcal I=\{0,1\}$ for odd
+$N$ and $\mathcal I=\{0,+,-\}$ for even $N$.
+For each $S\subseteq\mathcal I$ there are fixed profiles $B_0,R$
+for which the smooth family \eqref{eq:selectsys} with
+$\tau=e^{-1/\eps}$ has the following properties for all
+sufficiently small $\eps>0$. For each $i\in S$ there is a smooth
+embedded invariant two-torus containing cylinder $i$. For each
+$i\in\mathcal I\setminus S$ no passage of cylinder $i$ belongs
+to a compact invariant set. All these families agree on the
+local arc and have identical jets of every order at $\eps=0$
+throughout the manifold.
+
+In a separate family we allow the coefficient to vanish at
+positive $\eps$. Take $B_0=R=1$ and replace $\tau$ throughout
+\eqref{eq:selectsys} by
+\[
+      \widetilde\tau(\eps)=e^{-1/\eps}\bigl(1-\cos(2\pi/\eps)\bigr)
+      \qquad(\eps>0),
+\]
+extended by zero for $\eps\le0$. This single smooth family has
+the same local dynamics and jets at zero. For every sufficiently large
+integer $j$, each indexed cylinder lies on a smooth embedded
+invariant two-torus at $\eps=1/j$, and no nonempty compact
+invariant set exists at $\eps=1/(j+1/2)$.
+\end{theorem}
+
+\begin{proof}
+We compute the return and use its translation to prescribe a
+subset or to alternate between the two extreme cases.
+
+\bhead{Step 1. The return at the exit.}
+At $z=z_a$ the exact return is
+\begin{equation}\label{eq:shelfmap}
+     (\theta,x,y)\longmapsto
+           (\theta+1/\eps,\ x+\tau B_0(y)R(\theta),\ y).
+\end{equation}
+On $[z_a,z_b]$ both $\vartheta$ and $y$ are constant. Integration
+gives the stated translation in $x$, since $\psi_0'$ integrates
+to zero. On the remaining arc the solution in $(x,y)$ is
+the value at $w=\chi(z)$ of the solution of
+\[
+            \dd x/\dd w=P/\eps,\qquad \dd y/\dd w=Q
+\]
+started at $w=a_0$ with the translated data. The chain rule
+verifies this representation even at turning points. The path
+from $a_0$ to $-a_0$ and back ends at the same data. Along
+this path the angular correction is the integral of
+$H(w,x(w),y(w))\,\dd w/\eps$, so the two directions cancel.
+
+\bhead{Step 2. A prescribed subset.}
+Let $R=1$. By Lemma~\ref{lem:exitvalues} we may choose one
+$B_0$ equal to zero on the closed intervals indexed by $S$
+and one on the others. From $z=a_0/2$ to $z_a$ the passages
+of cylinder $i$ continue as $(x_i(\chi(z)),y_i(\chi(z)))$.
+The angular correction is independent of the initial phase,
+so their trace at $z_a$ is the full phase circle at
+$(x_i(a_0),y_i(a_0))$. For $i\in S$, \eqref{eq:shelfmap} acts by rotation
+on this circle. Since $z$ has positive constant speed, this
+is a first return. Proposition~\ref{prop:matching} gives the
+torus by suspension.
+
+For $i\notin S$ successive visits have the same $y$, so $x$
+increases by $\tau$ each time and is unbounded at fixed $\eps>0$.
+The cutoffs ensure that \eqref{eq:shelfmap} holds throughout
+$\T\times\R^2$.
+
+\bhead{Step 3. Two sequences for one family.}
+For $B_0=R=1$ and the modified coefficient $\widetilde\tau$,
+Step~1 gives \eqref{eq:shelfmap} with translation
+$\widetilde\tau(\eps)$. Derivatives of the oscillatory factors
+in the supported term grow at most as powers of $1/\eps$.
+In both constructions this term is flat at zero and vanishes
+on the local arc. At $\eps=1/j$ the translation is zero, so
+each indexed circle suspends as in Step~2 for large $j$.
+At $\eps=1/(j+1/2)$ every visit increases $x$ by
+$2e^{-1/\eps}>0$. Every orbit visits $z_a$ once per circuit,
+so no nonempty compact invariant set exists.
+\end{proof}
+
+\input{selectionfigure}%
+In this construction the flow outside the local region retraces
+the normal motion, and the layer has neutral directions on an
+interval where $\chi$ is constant. Thus the conclusion concerns
+the possible closure of a specified set of canards. Persistence
+of that choice under perturbations of the return would require
+additional hypotheses.

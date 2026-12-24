@@ -1,0 +1,505 @@
+\section{An exponentially close torus and exact closure}\label{sec:forced}
+
+In Theorem~\ref{thm:bridge} the perturbed passages escape in
+backward time. Can a torus stay exponentially close to the
+cylinder's interior and miss every passage? We show that it
+can, then restore exact closure by adjusting the forcing on
+two disjoint arcs.
+
+\subsection{A cylinder through a folded saddle}
+
+On $\T^2\times\R^2$ let $\theta,z\in\T$ and $x,y\in\R$,
+with $\dot\theta=1$ and $\dot z=\eps$. The slow angle $z$
+measures progress around the circuit. Choose a smooth periodic
+function $\chi$ with $\chi(z)=z$ on $|z|\le d$, $0<d<1/4$.
+We measure displacements from a reference graph by writing
+\begin{equation}\label{eq:reference}
+     x_*=\chi(z),\quad y_*=-\chi(z)^2/2+\eps\chi'(z),\qquad
+     U=x-x_*,\quad V=y-y_* .
+\end{equation}
+For a constant $b>0$ consider the system
+\begin{equation}\label{eq:forced}
+ \dot U=\mathcal A(\theta,z,U,V)+f(\theta,z),\qquad
+ \dot V=\eps b U .
+\end{equation}
+At each fixed $\eps>0$ take smooth data with
+$\mathcal A(\theta,z,0,0)=0$ and the following global bounds
+uniform in $\eps$,
+\begin{equation}\label{eq:monotone}
+        |\mathcal A_U|\le M,\qquad 0<m\le\mathcal A_V\le M ,
+\end{equation}
+where $m,M$ are positive constants. In a fixed tube about
+$U=V=0$ on $|z|\le d$ prescribe
+\[
+            \mathcal A=z U+U^2/2+V,\qquad f=0 .
+\]
+For instance, outside the tube we may cut off the quadratic
+term in $U$ smoothly while keeping the linear term in $V$.
+On the rest of the circuit we allow arbitrary phase dependence
+subject to \eqref{eq:monotone}.
+
+In the local tube the original equations read
+\[
+  \dot x=y+x^2/2,\qquad
+  \dot y=\eps[-z+b(x-z)],\qquad \dot z=\eps,\quad\dot\theta=1 .
+\]
+On the frozen cycles $y=-x^2/2$, the log multiplier is $x$
+and $(G_c,H_c)=(bx-(1+b)z,1)$. Thus $A=b$, $B=-1-b$ and
+$(k,l)=(1,-1-b)$. In Section~\ref{sec:quadratic} this corresponds
+to $w=z$, $\lambda=-1-b$. We choose the sheets
+\eqref{eq:modelgraph}. Their common solution $x=z$,
+$y=-z^2/2+\eps$ is the segment $U=V=0$ in \eqref{eq:reference}.
+It exists for every fixed $\eps>0$. For sufficiently small
+$\eps$ the sheets reach fixed regular patches, so each phase at
+$z=0$ specifies a maximal passage in Definition~\ref{def:pass}.
+Here and in Section~\ref{sec:circuits}, $U$ denotes the
+displacement in \eqref{eq:reference}.
+
+\subsection{The invariant torus and its distance from the cylinder}
+
+Let $D=\partial_\theta+\eps\partial_z$ and $F=\|f\|_\infty$.
+We seek a graph over the entire $(\theta,z)$ torus.
+Eliminating $U$ gives a scalar equation along the base flow.
+We use a maximum principle to locate every compact invariant set.
+
+\begin{theorem}\label{thm:forced}
+For each fixed $\eps>0$ system \eqref{eq:forced} with
+\eqref{eq:monotone} has a smooth invariant graph
+$(U_f,V_f)$ containing every compact invariant set. It is the
+only embedded invariant two-torus. For $0<\eps\le1$,
+\begin{equation}\label{eq:boundsforced}
+       \|V_f\|_\infty\le F/m,\qquad
+       \|U_f\|_\infty\le C F/\eps .
+\end{equation}
+If also $F\le c\eps$ for a sufficiently small fixed $c>0$,
+the graph stays in the prescribed tube over $|z|\le d$,
+and for some $\gamma>0$ independent of $\eps$ we have
+\begin{equation}\label{eq:exp}
+ \begin{aligned}
+ |V_f(\theta,z)|&\le (F/m)
+                   \exp[-\gamma(d^2-z^2)/(2\eps)]
+                                &&(|z|\le d),\\
+ |U_f(\theta,z)|&\le C(F/\eps)
+                   \exp[-\gamma(d^2-z^2)/(2\eps)]
+                                &&(|z|\le d/2).
+ \end{aligned}
+\end{equation}
+If $f\ge0$ and is strictly positive for all phases on some open
+return arc, then $V_f<0$ everywhere. In this case the torus misses
+every point of the selected cylinder. There also exist nonzero return
+forcings of arbitrarily small size for which the whole selected
+cylinder lies on the torus.
+\end{theorem}
+
+\begin{proof}
+We first invert a scalar operator and use continuation to find
+the graph. We then estimate the difference on the local arc
+and determine when the torus misses the cylinder.
+
+\bhead{Step 1. The inverse along the torus flow.}
+Let $X$ be the space of continuous functions with continuous
+derivatives $D V,D^2 V$ along the base flow, with the sum of
+the three supremum norms. This is a Banach space by integration
+on each flow line. For continuous coefficients $|a|\le M$,
+$m\le c_1\le M$, consider
+\[
+          L V=D^2 V-a DV-\eps b c_1 V .
+\]
+At a positive maximum or negative minimum of $V$ we have
+$DV=0$ and $D^2V$ has the opposite weak sign to $V$.
+Hence $\|V\|\le\|L V\|/(\eps b m)$ in the supremum norm.
+For fixed small $t>0$, Taylor's formula along the flow gives
+\[
+       \|DV\|\le 2\|V\|/t+(t/2)\|D^2V\|.
+\]
+Substituting $D^2V=LV+aDV+\eps b c_1 V$ and choosing $tM<1$,
+we can absorb the term in $\|DV\|$. We obtain an $X$ norm
+bound of $C\|LV\|/\eps$ for $0<\eps\le1$ and a finite multiple
+of $\|LV\|$ for each fixed $\eps>0$.
+
+For $a=0$, $c_1=m$ the inverse is convolution along each orbit
+with $-e^{-\sqrt{\eps bm}|t|}/(2\sqrt{\eps bm})$.
+The kernel and its first derivative are integrable, and the
+equation gives continuity of $D^2V$. Along the line segment
+from these coefficients to the given ones the estimates are
+uniform. Invertibility is open by the Neumann series and closed
+by the same series with the uniform inverse bound. Thus $L$
+is an isomorphism from $X$ onto the continuous functions.
+
+\bhead{Step 2. The nonlinear solution and uniqueness.}
+We solve
+\begin{equation}\label{eq:pde}
+ D^2 V=\eps b\bigl[\mathcal A(\theta,z,DV/(\eps b),V)+f\bigr].
+\end{equation}
+The linearization of the left side minus the right side is
+$L$ with $a=\mathcal A_U$, $c_1=\mathcal A_V$. With forcing
+$\lambda f$, we continue the zero solution from $\lambda=0$
+by the implicit function theorem. Step~1 applied to the
+differentiated equation with right side $\eps b f$ bounds
+the $\lambda$ derivative uniformly in $X$. Thus the solution
+has a limit in $X$ at any finite endpoint, and continuation
+reaches $\lambda=1$.
+
+The difference of two solutions satisfies the homogeneous
+equation with coefficients obtained by averaging
+$\mathcal A_U,\mathcal A_V$ along the segment between the
+arguments. These coefficients satisfy the same bounds, so
+Step~1 gives uniqueness. Translating the data in both base
+variables gives a smooth family of equations from $X$ to the
+continuous functions. By uniqueness and the implicit function
+theorem the translates of the solution depend smoothly on the
+translation in $X$. Evaluation at a point gives a smooth graph
+$V_f$, with $U_f=DV_f/(\eps b)$. Step~1 with mean coefficients
+from zero gives \eqref{eq:boundsforced}.
+
+On a compact invariant set consider the maximum of
+$V-V_f(\theta,z)$. At a positive maximum, $\dot V-DV_f=0$
+implies $U=U_f$. The second derivative of the difference
+along the orbit is then at least $\eps b m(V-V_f)>0$, a
+contradiction. The argument at a minimum gives the opposite
+inequality. Thus $V=V_f$ along every such orbit, and
+differentiation gives $U=U_f$. Any embedded invariant two-torus
+is open in the graph by equality of dimensions and closed by
+compactness. Since the graph is connected, the two coincide.
+
+\bhead{Step 3. An interior barrier.}
+Choose $c$ small enough for \eqref{eq:boundsforced} to place
+the graph in the local tube. On $|z|\le d$ equation \eqref{eq:pde}
+becomes
+\[
+    \mathcal P V:=D^2 V-z DV-\eps b V-(DV)^2/(2\eps b)=0 .
+\]
+Let $W=(F/m)e^{\gamma(z^2-d^2)/(2\eps)}$ with
+$0<\gamma<\min(1,b)$. The linear part on $W$ is
+$-[(b-\gamma)\eps+\gamma(1-\gamma)z^2] W$.
+Thus $\mathcal P W\le0$. Since $W/\eps\le c/m$, taking
+$c$ small ensures $\mathcal P(-W)\ge0$ as well.
+At $z=\pm d$, \eqref{eq:boundsforced} gives the boundary values
+\[
+          -W=-F/m\le V_f(\theta,\pm d)\le F/m=W.
+\]
+At an interior positive maximum of $V_f-W$, the linear and
+quadratic terms in the first derivative cancel. The second
+derivative of the difference is nonpositive, so the zeroth-order
+term gives $\mathcal P V_f-\mathcal P W<0$, a contradiction.
+Comparison with $-W$ gives the lower bound.
+
+For $|z|\le d/2$ let $V(t)=V_f(\theta+t,z+\eps t)$ on
+$0\le t\le t_0=d/2$. Since $\eps\le1$, this arc stays in
+$|z+\eps t|\le d$. We have $\ddot V=a(t)\dot V+\eps b V$,
+where $a(t)=z+\eps t+U_f(\theta+t,z+\eps t)/2$ satisfies
+$|a(t)|\le A$ by \eqref{eq:boundsforced}. With
+$K(t)=\exp(\int_0^t a(s)\,\dd s)$ we integrate
+$(\dot V/K)'=\eps b V/K$ and then $\dot V$ to obtain
+\[
+ V(t_0)-V(0)=\dot V(0)\int_0^{t_0}K(t)\,\dd t
+      +O\bigl(\eps t_0^2\max_{[0,t_0]}|V|\bigr).
+\]
+Since $e^{-At_0}\le K\le e^{At_0}$, the integral is at least
+$t_0 e^{-At_0}$. Also $W(z+\eps t)=W(z)e^{\gamma(zt+\eps t^2/2)}$.
+Thus $\eps b|U_f(\theta,z)|=|\dot V(0)|\le C\max|V|\le C'W(z)$,
+which proves \eqref{eq:exp}.
+
+\bhead{Step 4. Containment and exclusion.}
+If $f\ge0$, a positive maximum of $V_f$ contradicts
+\eqref{eq:pde}. At a zero of $V_f$ we would also have $DV_f=0$.
+Along the forward orbit from this point, $(V_f,DV_f)$ solves
+a linear system with mean coefficients, matrix
+$\left(\begin{smallmatrix}0&1\\ \eps b c_1&a\end{smallmatrix}\right)$
+and forcing $(0,\eps b f)$. Both off-diagonal entries are
+positive. By the integral equation the nonnegative quadrant
+is invariant, and both coordinates become positive after
+the orbit crosses an arc of strictly positive forcing. This
+contradicts $V_f\le0$.
+
+To obtain containment, choose a nonzero smooth $V$ supported
+in the return arc and set
+\[
+       f=D^2V/(\eps b)-\mathcal A(\theta,z,DV/(\eps b),V).
+\]
+For example, $V=\eps^4\psi(\theta,z)$ with fixed nonzero
+smooth compactly supported $\psi$ gives $F=O(\eps^3)$.
+The solution for this forcing is the prescribed $V$.
+Uniqueness excludes zero forcing, and the graph contains the
+entire selected cylinder.
+\end{proof}
+
+\subsection{Two separated controls give exact closure}
+
+For a given forcing on the return, we now seek corrections
+that restore the zero normal state after one circuit. We lift
+the slow coordinate to $0\le z\le1$ between consecutive visits
+to the central cut. Choose disjoint compact intervals
+$J_1<J_0<J_2$ in $(d,1-d)$ in order of increasing $z$.
+Let $f_0$ be supported in $J_0$ in its slow argument. For
+$i=1,2$ let $\psi_i\ge0$ be smooth, supported in $J_i$, with
+$\int\psi_i\,\dd z>0$. The two strengths may depend on the
+starting phase $\theta_0$. We set
+\begin{equation}\label{eq:control}
+       f(\theta,z)=f_0(\theta,z)+
+             \sum_{i=1}^2 \lambda_i(\theta-z/\eps)\psi_i(z).
+\end{equation}
+On the supports we use the indicated lift of $z$, so the
+forcing vanishes smoothly across the seam. We construct the
+phase-dependent controls separately for each positive $\eps$.
+
+\begin{theorem}\label{thm:compensate}
+Under \eqref{eq:monotone}, for each $0<\eps\le1$ there is a unique
+pair of smooth periodic strengths in \eqref{eq:control} for which
+the entire selected cylinder closes on a torus. They satisfy
+\begin{equation}\label{eq:controlcost}
+          \max_i\|\lambda_i\|_\infty
+                     \le C\|f_0\|_\infty ,
+\end{equation}
+with $C$ independent of $\eps$. For fixed $\mathcal A,\psi_1,\psi_2$ the same bound
+holds for differences of strengths in terms of differences
+of $f_0$.
+Each strength is strictly negative at any starting phase for
+which $z\mapsto f_0(\theta_0+z/\eps,z)$ is nonnegative
+and not identically zero.
+The order in \eqref{eq:controlcost} is sharp.
+If $f_0$ and $\mathcal A$ are independent of the fast angle,
+two constants suffice.
+If $\|f_0\|\le c_0\eps$ for small $c_0$, the closed torus
+is in the tube of Theorem~\ref{thm:forced}.
+\end{theorem}
+
+\begin{proof}
+We solve the two endpoint conditions for each phase, with a
+bound uniform in the duration of the trip.
+
+\bhead{Step 1. Independence of the endpoint conditions.}
+Starting at $U=V=0$, $z=0$ with phase $\theta_0$, we require
+$(V,\dot V)=0$ at $T=1/\eps$. The phase in the controls stays
+constant. Bounded normal derivatives give smooth dependence of
+the endpoint on the two strengths. A variation $\mathcal X$
+of $(V,\dot V)$, or a finite difference with mean derivatives,
+satisfies
+\begin{equation}\label{eq:positive}
+     \dot{\mathcal X}=\begin{pmatrix}0&1\\ \eps b c_1(t)&a(t)\end{pmatrix}\mathcal X
+                    +\eps b e_2\,g(t)
+\end{equation}
+with $e_2=(0,1)^T$, $m\le c_1\le M$, $|a|\le M$ and $g$
+the total change in forcing. Let $E(t,s)$ be the homogeneous
+transition matrix and $K(t)=E(T,t)e_2$. For $t_1<t_2$,
+\begin{equation}\label{eq:det}
+   \det[K(t_1),K(t_2)]=\det E(T,t_2)\,E_{12}(t_2,t_1)>0 .
+\end{equation}
+Both off-diagonal entries in the system are positive, so $E_{12}(t_2,t_1)>0$.
+Liouville's formula gives $\det E(T,t_2)>0$. The derivative
+columns are $\eps b\int K(t)\psi_i(\eps t)\,\dd t$. Since
+the supports are ordered, integrating \eqref{eq:det} against
+the profiles gives a positive determinant. The same calculation
+with mean coefficients proves global injectivity in the
+strengths without any smallness assumption.
+
+\bhead{Step 2. A uniform estimate.}
+To bound the first control we use positivity over a slow
+interval. Write $I_j=\{t:\eps t\in J_j\}$ and fix $t_2\in I_2$.
+Let
+\[
+ X(s)=E_{11}(t_2,s),\qquad Y(s)=E_{12}(t_2,s).
+\]
+These are positive for $s<t_2$, with
+\[
+ X'=-\eps b c_1 Y,\qquad Y'=-X-aY,\qquad
+ X(t_2)=1,\quad Y(t_2)=0 .
+\]
+For $s_0=\min I_0$ and $\eta=\min(1,\dist(J_1,J_0))>0$,
+monotonicity of $X$ gives
+\begin{equation}\label{eq:E22}
+ \begin{aligned}
+  \int_{I_0}Y(s)\,\dd s &\le X(s_0)/(\eps b m),\\
+  Y(s)&=\int_s^{t_2}\exp\left(\int_s^t a(v)\,\dd v\right)
+                       X(t)\,\dd t
+            \ \ge\ \eta e^{-M\eta}X(s_0)\qquad (s\in I_1).
+ \end{aligned}
+\end{equation}
+For the lower bound we integrate over $[s,s+\eta]$, where
+$s+\eta\le s_0$ since $\eps\le1$. Hence the integral of $Y$
+on $I_0$ is at most $C\int_{I_1}Y(s)\psi_1(\eps s)\,\dd s$,
+with $C=e^{M\eta}/(\eta b m\int\psi_1\,\dd z)$.
+Let $W(t_2)=\det E(T,t_2)\psi_2(\eps t_2)$. Suppose $f_0$
+changes by $g_0$ along the trip and both endpoint conditions
+are preserved. Cramer's rule and \eqref{eq:det} give
+\[
+ \Delta\lambda_1=-
+ \frac{\int_{I_2} W(t_2)\int_{I_0} E_{12}(t_2,s)g_0(s)\,\dd s\,\dd t_2}
+      {\int_{I_2} W(t_2)\int_{I_1} E_{12}(t_2,s)\psi_1(\eps s)\,\dd s\,\dd t_2}.
+\]
+Consequently $|\Delta\lambda_1|\le C\|g_0\|_\infty$ and
+$\Delta\lambda_1<0$ for nonzero nonnegative $g_0$.
+
+To estimate the second strength we reverse time and change
+the sign of the derivative coordinate. The differences vanish
+at both endpoints. In the reversed system the coefficients are
+$c_1(T-t),-a(T-t)$, the forcing retains its sign and the
+controls occur in the opposite order. We thus obtain the same
+bound and sign for the second strength. Both arguments apply
+to the linearized equations and, with mean coefficients, to
+finite differences.
+
+\bhead{Step 3. Simultaneous closure.}
+Starting with zero strengths, we continue along the segment
+from zero forcing to $f_0$. The derivative bound gives a finite
+limit for the strengths at any endpoint. There the determinant
+remains positive, so continuation reaches $f_0$ and
+\eqref{eq:controlcost} holds. Uniqueness and smooth dependence
+give smooth periodic functions of $\theta_0$.
+
+For every initial phase $\theta_0$ the normal state returns
+to $U=V=0$ after one circuit. On the central circle the
+return is the degree-one rotation $\theta_0\mapsto\theta_0+1/\eps$.
+By Proposition~\ref{prop:matching} this circle suspends to a
+torus. Uniqueness for the unforced local equation gives $U=V=0$
+throughout the local segment, so the torus contains the cylinder.
+Conversely, by Theorem~\ref{thm:forced} any torus containing
+the cylinder is a graph with zero normal state at $z=0$ for
+every phase. Hence both normal endpoint conditions are necessary.
+For data independent of
+$\theta$, uniqueness gives constant strengths. By
+\eqref{eq:controlcost} the total forcing has norm at most
+$C'\|f_0\|_\infty$, so \eqref{eq:boundsforced} gives the
+tube assertion.
+
+\bhead{Step 4. Sharpness.}
+Choose $\mathcal A=-U+V$ on the convex hull of
+the three intervals, smoothly interpolated to the prescribed
+local nonlinearity. Take $f_0=\psi_0(z)$ nonnegative and nonzero.
+On this part of the route
+\[
+ Y(s)=\frac{\exp(r_+(t_2-s))-\exp(r_-(t_2-s))}{r_+-r_-},
+ \qquad r_\pm=(-1\pm\sqrt{1+4\eps b})/2.
+\]
+Since the intervals are separated,
+$Y(s)=e^{b\eps t_2}(e^{-b\eps s}+o(1))$ uniformly for
+$s\in I_0\cup I_1$. In the quotient for $\Delta\lambda_1$
+in Step~2 take $g_0(s)=\psi_0(\eps s)$ and $\Delta\lambda_1=\lambda_1$.
+The common positive factor
+$\int_{I_2}e^{b\eps t_2}W(t_2)\,\dd t_2$ cancels from the leading
+terms, and uniformity controls the relative errors even when
+this factor is small. Thus
+\[
+           \lambda_1\longrightarrow
+          -\frac{\int e^{-bz}\psi_0(z)\,\dd z}
+                 {\int e^{-bz}\psi_1(z)\,\dd z}\ne0 .
+\]
+For $f_0=\rho\psi_0$, $\rho>0$, this limit holds for
+$\lambda_1/\rho$ even when $\rho$ depends on $\eps$. The linear
+equation on the support interval and zero endpoint data give
+this scaling exactly. Reversal, with $\mathcal A=U+V$ on the
+interval, shows sharpness for the second strength.
+\end{proof}
+
+\subsection{Smooth dependence at zero for a linear return arc}
+
+We proved \eqref{eq:controlcost} at each positive $\eps$.
+The phase argument in \eqref{eq:control} can oscillate arbitrarily
+rapidly as $\eps\to0$. On the linear interval used to prove
+sharpness we can separate the oscillatory terms and construct
+two smooth families with identical jets along the entire circuit.
+
+Take a common smooth $\mathcal A$ independent of $\eps$, equal
+to $-U+V$ on the convex hull of the three intervals and to
+the prescribed nonlinear saddle on the local tube. With
+nonnegative nonzero smooth $\psi_i$ supported in $J_i$, now
+including $i=0$, put
+\begin{equation}\label{eq:threeforces}
+       f_0(\theta,z)=a_0\eps\,\psi_0(z)(1+\delta\cos(2\pi\theta)),
+              \qquad a_0>0,\quad 0<\delta<1 .
+\end{equation}
+We take $a_0$ sufficiently small. An exact local passage at
+phase $\theta_0$ returns to the same zero normal state if and
+only if both integrals
+\begin{equation}\label{eq:weightedclosure}
+ \int_0^1 e^{-r_\pm z/\eps}
+ \left[f_0(\theta_0+z/\eps,z)
+                  +\lambda_1(\theta_0)\psi_1(z)
+                  +\lambda_2(\theta_0)\psi_2(z)\right]\dd z
+\end{equation}
+vanish, where $r_\pm=(-1\pm\sqrt{1+4\eps b})/2$.
+Indeed the solution is zero before the support if it starts
+at zero, and must be zero after the support if it returns to
+zero. Diagonalization of \eqref{eq:positive} on the support
+interval gives exactly \eqref{eq:weightedclosure}.
+
+Put $p_0(z)=f_0(\theta_0+z/\eps,z)$ and $p_i(z)=\psi_i(z)$
+for $i=1,2$. Define the moments
+\[
+ L_i=\int_0^1 e^{-r_+z/\eps}p_i(z)\,\dd z,\qquad
+ R_i=\int_0^1 e^{-r_-z/\eps}p_i(z)\,\dd z .
+\]
+Write $\bar L_0=\int_0^1 L_0(\theta_0)\,\dd\theta_0$
+for the phase average. Since $0<\delta<1$, all three $L_i$
+are positive. The quotient of the weights
+$e^{-r_-z/\eps}/e^{-r_+z/\eps}=e^{(r_+-r_-)z/\eps}$
+increases strictly with $z$. Its averages with weights
+$e^{-r_+z/\eps}p_i(z)$ on $J_1<J_0<J_2$ satisfy
+$R_1/L_1<R_0/L_0<R_2/L_2$. In particular
+$R_2-R_1L_2/L_1>0$. Thus \eqref{eq:weightedclosure} gives
+\[
+ \lambda_2=-\frac{R_0/R_2-(R_1/R_2)L_0/L_1}
+                  {1-(R_1/R_2)L_2/L_1}<0,\qquad
+ \lambda_1=-L_0/L_1-\lambda_2 L_2/L_1 .
+\]
+
+We show that $\lambda_2$ and $\lambda_1+\bar L_0/L_1$ are flat
+at $\eps=0$. Since $r_+/\eps=2b/(1+\sqrt{1+4\eps b})$, both
+$L_1,L_2$ extend smoothly with positive limits. The mean
+$\bar L_0=a_0\eps\int_0^1 e^{-r_+z/\eps}\psi_0(z)\,\dd z$
+is smooth as well. In $L_0-\bar L_0$ the oscillation is the
+real part of $e^{2\pi\ii(\theta_0+z/\eps)}$. Each integration
+by parts in $z$ gains a factor of $\eps$ and there are no
+boundary terms. Any fixed number of derivatives in
+$\theta_0,\eps$ introduces at most a power of $1/\eps$.
+Repeated integration by parts therefore proves flatness.
+
+Next, fix a closed subinterval of $J_2$ of positive length
+where $\psi_2$ is bounded below by a positive constant.
+Its distance from $J_0\cup J_1$ is positive and $-r_-\ge1$.
+For every mixed derivative $\partial^\alpha$ in $(\theta_0,\eps)$
+we therefore have, with constants $C_\alpha,M_\alpha,c>0$,
+\[
+ \frac{|\partial^\alpha R_i|}{R_2}
+ \le C_\alpha\eps^{-M_\alpha}
+ \begin{cases}
+       e^{-c/\eps} & i=0,1,\\
+       1 & i=2 .
+ \end{cases}
+\]
+Indeed the subinterval gives a lower bound for $R_2$ when
+$i=0,1$. For $i=2$ use positivity inside the integral.
+Thus $R_0/R_2$ and $R_1/R_2$ are flat by differentiation of
+the quotients. The denominator $1-(R_1/R_2)L_2/L_1$ in
+$\lambda_2$ tends to one, which proves both flatness claims.
+Inserting $\theta_0=\theta-z/\eps$ preserves flatness because
+derivatives cost only additional powers of $1/\eps$. We extend
+the flat parts by zero across $\eps=0$.
+
+The exact controls in \eqref{eq:control} thus give a smooth
+vector field for which the cylinder closes for every small
+positive $\eps$. We obtain a second smooth field by retaining
+the exact first strength and removing the second. Since
+$\lambda_2$ is flat, the two fields have identical jets in
+$\eps$ along the entire circuit.
+
+Strict negativity of $\lambda_2$ implies that the change in
+forcing is nonnegative everywhere and positive for every phase
+on an arc. Subtracting \eqref{eq:pde} for the two graphs and
+applying Step~4 of Theorem~\ref{thm:forced} with the mean
+derivatives of $\mathcal A$, we obtain
+$V_{\rm new}<V_{\rm old}$ everywhere. Thus the new torus
+misses every selected passage. For small $a_0$ both tori stay
+in the prescribed tube and satisfy \eqref{eq:exp}.
+
+Constants alone cannot close the whole cylinder in
+\eqref{eq:threeforces} outside a discrete set of positive
+$\eps$. Otherwise the first Fourier coefficient of $L_0$
+would vanish, requiring
+\[
+         \int_0^1 e^{(-r_++2\pi\ii)z/\eps}\psi_0(z)\,\dd z=0 .
+\]
+This is a real analytic function of $\eps>0$ which tends to
+$\int_0^1\psi_0(z)\,\dd z>0$ as $\eps\to\infty$, hence has isolated
+zeros.
+\input{controlfigure}%

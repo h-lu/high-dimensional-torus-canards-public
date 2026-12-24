@@ -1,0 +1,60 @@
+% BEGIN ILLUSTRATION selection
+Figure~\ref{fig:selection}(a) uses \eqref{eq:shelfmap} with
+$N=2$, $\nu<0$, $R=1$ and $S=\{+,-\}$. At $z=z_a$ we measure
+$x$ from the first visit on each cylinder and suppress the
+phase. The five visits $n=0,\ldots,4$ project to a single
+point on each selected row and to five distinct points on
+the middle row. Panel~(b) uses the separate family with
+$B_0=R=1$ and coefficient $\widetilde\tau$. Here the horizontal
+variable is the fractional part of $1/\eps$.
+
+\begin{figure}[htbp]
+\centering
+\input{selectiondata}%
+\begin{tikzpicture}[cc plot]
+\node[cc head] at (0,60) {(a) Prescribed subset};
+\node[cc head] at (65,60) {(b) Modified coefficient};
+\node at (29,53) {$S=\{+,-\}$};
+\node at (94,53) {$\widetilde\tau/e^{-1/\eps}=1-\cos(2\pi/\eps)$};
+\begin{scope}[shift={(18,29)},x=9mm,y=12.5mm]
+\foreach \v/\idx in {1/-,-1/+}{
+   \fill[Passage!10] (-.33,{\v-.19}) rectangle (4.33,{\v+.19});
+   \draw[Passage!68,line width=.5pt] (-.33,{\v-.19})--(4.33,{\v-.19})
+                                      (-.33,{\v+.19})--(4.33,{\v+.19});
+   \fill[Passage] (0,\v) circle (2.5pt);
+   \node at (2.3,\v) {$B_0=0$};
+   \node[left] at (-.48,\v) {$y_{\idx}(a_0)$};
+}
+\fill[Escape!11] (-.33,-.19) rectangle (4.33,.19);
+\draw[Escape!78,densely dashed,line width=.55pt] (-.33,-.19)--(4.33,-.19)
+                                                 (-.33,.19)--(4.33,.19);
+\node[left] at (-.48,0) {$y_0(a_0)$};
+\node at (2,.43) {$B_0=1$};
+\ccDrift
+\draw[cc axes] (-.33,-1.52)--(4.33,-1.52);
+\foreach \u in {0,1,2,3,4}
+  \draw[cc axes] (\u,-1.52)--++(0,-2pt) node[below,black] {$\u$};
+\end{scope}
+\node at (36,0) {shift in $x$ divided by $e^{-1/\eps}$};
+\begin{scope}[shift={(74,10)},x=43mm,y=17mm]
+\draw[cc axes] (0,2.12)--(0,0)--(1,0);
+\foreach \v in {0,1,2}
+   \node[left=2pt] at (0,\v) {$\v$};
+\draw[cc grid] (0,1)--(1,1) (0,2)--(1,2);
+\draw[cc guide] (.5,0)--(.5,2);
+\draw[cc model] \ccReplace;
+\fill[Passage] (0,0) circle (2.65pt);
+\draw[Passage,fill=white,line width=1pt] (1,0) circle (2.55pt);
+\draw[Escape,line width=.9pt,fill=white] (.5,2)
+       ++(-2.3pt,-2.3pt) rectangle ++(4.6pt,4.6pt);
+\foreach \x/\lab in {0/0,.5/{1/2},1/1} \node[below=2pt] at (\x,0) {$\lab$};
+\end{scope}
+\node at (95.5,0) {$1/\eps\bmod 1$};
+\end{tikzpicture}
+\caption{Two families in Theorem~\ref{thm:select}.
+Panel (a) shows exact shifts at schematic exit heights.
+Panel (b) samples the modified translation, with $0$ and $1$
+identified on the horizontal axis.}
+\label{fig:selection}
+\end{figure}
+% END ILLUSTRATION selection

@@ -1,0 +1,21 @@
+Mixed transition certificate
+range margin 87/128
+base margin 31/32
+slope margin 8017/65472
+sup contraction margin 24/31
+derivative contraction margin 22168/29791
+q 7/31 error factor 7/24
+Compensation factors for three identical smooth bumps, b=1
+eps       lambda1 / amplitude       lambda2 / amplitude
+1/1 [-0.54514067109060 +/- 7.68e-17] [-0.42455598152943 +/- 5.02e-16]
+1/4 [-0.65394730591380 +/- 4.89e-15] [-0.24057376945514 +/- 2.82e-15]
+1/16 [-0.78080790485790 +/- 8.67e-16] [-0.014300995626846 +/- 4.28e-16]
+1/64 [-0.78175700657026 +/- 1.87e-15] [-8.7975161322389e-8 +/- 4.16e-22]
+1/256 [-0.77955581208561 +/- 1.79e-15] [-1.2502601012134e-28 +/- 8.38e-43]
+1/1024 [-0.77899057264595 +/- 1.77e-15] [-5.1540049893412e-112 +/- 8.54e-127]
+Neutral rational rotation finite checks
+200 rational rotations, all q <= 25
+Gain exponent        [0.10899778104422935808899658248982 +/- 1.95e-33]
+Prefactor multiplier [1.0745699318235419195533381567059 +/- 3.06e-32]
+Logarithmic exponent identity checked for n=3,...,199.
+PASS

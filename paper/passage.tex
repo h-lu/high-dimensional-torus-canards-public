@@ -1,0 +1,385 @@
+\section{Local passage through a fold of cycles}\label{sec:passage}
+
+On a section transverse to a fast periodic orbit, each nearby
+cycle is a fixed point and the phase multiplier drops out.
+With two slow variables the continued slow manifolds are
+surfaces in a three-dimensional centre slice. We show how to
+suspend a transverse intersection curve to a cylinder of
+trajectories whose return we can test.
+
+\subsection{The critical multiplier and the drift per turn}
+
+Let $P=P_{\mu,\eps}$ be the positive first return to a section
+$\Sigma$ for a smooth autonomous family in dimension $n+2$,
+$2\le n<\infty$. We allow an additional parameter $\mu$.
+At $\eps=0$ the \emph{layer} system has a nonconstant periodic
+orbit of finite least period $T_*>0$. We can extend its angular
+coordinate to a tube with strictly positive phase speed and take
+$\Sigma$ at phase zero. The return map and return time then
+depend smoothly on the initial point and parameters. Suppose
+$P_{\mu,0}$ fixes a smooth surface $\cC=\cC_\mu$ pointwise
+and $\cC_\mu$ varies smoothly with $\mu$. On $\cC$ let
+$L=DP_{\mu,0}$ and denote the induced map on $T\Sigma/T\cC$
+by $\bar L$.
+
+\begin{definition}\label{def:fold}
+At a \emph{simple fold of cycles} the kernel of $L-I$ is
+$T\cC$, the multiplier $1$ of $\bar L$ is simple, and all
+other multipliers of $\bar L$ are off the unit circle. For the
+continuation $\nu$ of this simple multiplier we also require
+\begin{equation}\label{eq:fold}
+   \dd x|_{\cL}\ne0,\qquad
+   x=\log\nu,\qquad \cL=\im(L-I)\cap T\cC .
+\end{equation}
+\end{definition}
+
+Near the fold $\nu$ stays real and positive. The two tangent
+multipliers and $\nu$ form a three-dimensional spectral cluster.
+At the fold $L-I$ has rank one and square zero on this subspace.
+Thus $\cL$ is a line transverse to $x=0$ in $\cC$ by the
+derivative condition. The critical direction contracts on
+$x<0$ and expands on $x>0$. The other fast directions may
+be stable or unstable.
+
+For example, consider a system of the form
+\begin{equation}\label{eq:standard}
+     \dot X=F(X,S,\mu,\eps),\qquad
+     \dot S=\eps g(X,S,\mu,\eps),\qquad S\in\R^2,
+\end{equation}
+with $X\in\R^n$. Let $p(u,S)$ be the fast return in section
+coordinates $u$ for frozen $S$, suppressing $\mu$. At a fixed
+point of $p$, suppose $1$ is a simple eigenvalue of $p_u$
+with hyperbolic complement. Let $v$ and $v^\flat$ be right
+and left eigenvectors with $v^\flat v=1$. The remaining
+conditions for a simple fold are
+\begin{equation}\label{eq:fasttest}
+        v^\flat p_S\ne0,\qquad
+        v^\flat p_{uu}[v,v]\ne0 .
+\end{equation}
+By the first condition, $D(p-u)$ has full row rank. Thus the
+fixed points form a surface, $\ker(L-I)$ has dimension two
+and $\im(L-I)$ is the fast section space. In particular,
+$(v,0)$ spans $\cL$. On the quotient by $T\cC$ the isomorphism
+induced by $L-I$ intertwines $\bar L$ and $p_u$. Differentiating
+the simple eigenvalue along $(v,0)$ gives the second expression
+in \eqref{eq:fasttest}. This tests the critical multiplier alone.
+The integral of the fast divergence gives the logarithm of the
+product of all fast multipliers.
+
+Let $E$ project onto the three-dimensional spectral subspace
+along the remaining generalized eigenspaces. The resolvent
+formula on a fixed contour gives smooth dependence of $E$.
+Taking one positive turn as the unit of discrete time, we
+define a field on the cycle surface by
+\begin{equation}\label{eq:data}
+  R=\partial_\eps P_{\mu,\eps}|_{\eps=0},\qquad
+  \cD=(L-\nu I)ER .
+\end{equation}
+Since $(L-I)(L-\nu I)E=0$ on and off the fold, $\cD$ is
+tangent to $\cC$. Off the fold $\cD/(1-\nu)$ is the projection
+of $R$ onto $T\cC$ along $\im(L-I)$. Indeed, displacing the
+sheet by $\eps b$ gives the tangential invariance equation
+$V=R+(L-I)b$ at order $\eps$. Thus the projection is the drift
+$V$ per unit of slow turn count, with time $\eps$ per step.
+In \eqref{eq:standard} its $S$ component is the integral of $g$
+over the cycle. For drift per unit of physical slow time we
+divide $V$ by the layer period.
+
+The field also transforms naturally under a smooth change of
+section coordinates $K_\eps$. Differentiating
+$\widetilde P_\eps K_\eps=K_\eps P_\eps$ at a point of $\cC$
+gives $\widetilde R=DK_0R+(I-\widetilde L)\partial_\eps K_\eps|_0$.
+The second term contributes zero by the product identity for
+$E$, so $\widetilde{\cD}=DK_0\cD$. In particular we may
+transport \eqref{eq:data} between fast sections by the flow.
+At a \emph{folded zero}, a zero of $\cD$ on $x=0$, we write
+\begin{equation}\label{eq:roots}
+ J=D_{\cC}\cD,\qquad A=\tr J,\qquad B=\det J,\qquad
+              k+l=-A,\quad kl=B .
+\end{equation}
+Thus the eigenvalues of $J$ are $-k,-l$.
+
+\subsection{A common centre manifold}
+
+We compare the continued sheets in one centre manifold.
+The choice of extension will also allow us to retain a
+prescribed orbit in Section~\ref{sec:bridge}.
+
+\begin{lemma}\label{lem:chart}
+For any prescribed finite $r$ there is a local $C^r$ centre
+manifold of the return with the parameters adjoined as constants.
+It contains every full orbit confined to a sufficiently small
+neighbourhood. Its slices at fixed parameters are three-dimensional.
+In coordinates $(x,y,z)$ extending $x$ from $\cC$, write
+$\zeta=y+x^2/2$. On the layer slice $\cC=\{\zeta=0\}$, and
+\begin{equation}\label{eq:adapted}
+ \begin{aligned}
+ \Delta x&=b(x)\zeta+\zeta^2 b_1+\eps f,\qquad
+       b(x)=(e^x-1)/x,\quad b(0)=1,\\
+ \Delta y&=\zeta^2 b_2+\eps G,\qquad
+ \Delta z=\zeta^2 b_3+\eps H .
+ \end{aligned}
+\end{equation}
+The coefficients $b_i$ are independent of $\eps$. A subscript
+$c$ means restriction to $\zeta=\eps=0$. On $\cC$, and at its
+folded zeros for the last two identities, we have
+\begin{equation}\label{eq:drift}
+  \cD=b(x)(G_c,-xH_c),\qquad A=G_{c,x},\qquad B=G_{c,z}H_c .
+\end{equation}
+\end{lemma}
+
+\input{foldfigure}%
+\begin{proof}
+We construct the manifold by a graph transform and then
+normalize the rank-one part of the layer displacement.
+
+\bhead{Step 1. The graph and the choice of extension.}
+Write the extended map in linear spectral coordinates as
+\[
+       (\xi,d)\longmapsto(C\xi+F_1,Dd+F_2),
+       \qquad D=\diag(D_s,D_u).
+\]
+The pair $(F_1,F_2)$ vanishes to second order. The parameter
+coordinates can be retained among the centre variables $\xi$,
+since every generalized hyperbolic vector has zero parameter
+component. In adapted norms we can arrange
+\[
+  \|D_s\|,\|D_u^{-1}\|\le\lambda<1,\qquad
+  \|C^{\pm1}\|\le1+\delta,\qquad \lambda(1+2\delta)^{r+1}<1
+\]
+by rescaling the Jordan chains. We cut off the nonlinear terms
+so that their values and first derivatives are bounded by an
+arbitrarily small $\alpha$. For a graph $d=v(\xi)$ of supremum
+norm and Lipschitz constant at most one, let $C_v=C+F_{1,v}$,
+where the subscript $v$ denotes restriction to the graph.
+Solving for the inverse by contraction gives a common Lipschitz
+bound $1+2\delta$ for $C_v^{\pm1}$. We use the graph transform
+\begin{equation}\label{eq:ctr}
+ \left((D_s v_s+F_{2,s,v})\circ C_v^{-1},\
+            D_u^{-1}(v_u\circ C_v-F_{2,u,v})\right).
+\end{equation}
+The base maps of two graphs and their inverses differ by at
+most $O(\alpha)$ times the uniform distance between the graphs.
+The transform preserves the bounds and contracts in uniform
+norm by $\lambda+O(\alpha)$. At order $i\le r+1$ the coefficient
+of the highest derivative of $v$ is bounded by
+$\lambda(1+2\delta)^i+O_i(\alpha)$. For $i\ge2$ each further
+occurrence of this derivative through $C_v$, $C_v^{-1}$ or
+$F_{2,v}$ carries a factor $DF_j$, by implicit differentiation
+in the inverse case. Induction bounds the derivatives of the
+iterates from zero through order $r+1$. The Arzel\`a--Ascoli theorem
+on compact subsets gives a $C^r$ fixed graph.
+
+Along an orbit the vertical deviation $e=d-v(\xi)$ satisfies
+$e^+=De+O(\alpha)|e|$. For bounded two-sided deviations we
+estimate the stable component forward and the unstable component
+backward. Thus $\sup|e|\le(\lambda+O(\alpha))\sup|e|$, so $e$
+vanishes even if the base orbit in the extended equations is
+unbounded.
+
+The graph contains all nearby layer fixed points. At the
+reference point the nonlinear terms have zero derivative,
+so the invariant slope equation has only the zero solution.
+The graph is therefore tangent to the linear centre space.
+At nearby layer fixed points the tangent space of the
+fixed-parameter slice is $\im E$ by invariance, continuity
+and spectral separation.
+
+\bhead{Step 2. Coordinates on the layer slice.}
+Let $t$ be a defining function for the fixed surface in the
+slice and extend $x=\log\nu$ smoothly off the surface.
+On the slice along $\cC$ we have $L-I=v\otimes\dd t$,
+$\dd t(v)=\nu-1$ and $\dd x(v)\ne0$ near the fold.
+We first extend a coordinate $z$ on the fold to $\cC$ so
+that $\dd z(v)=0$ on the fold. For this we extend the
+transverse line field and keep $z$ constant along its integral
+curves. We then extend $z$ off $\cC$ and replace it by
+\[
+              z-t\,\frac{\dd z(v)}{\nu-1},
+\]
+where we first form the quotient on $\cC$ by smooth division
+by $x$ and then extend it. Now $\dd z(v)=0$ throughout $\cC$.
+With the same convention we set $\zeta=t\,\dd x(v)/b(x)$ and
+$y=\zeta-x^2/2$. Since $\nu-1=xb(x)$, we have $\dd y(v)=0$
+on $\cC$. There the layer displacement has derivative
+$b(x)\partial_x\otimes(\dd y+x\,\dd x)$, so Taylor division
+gives \eqref{eq:adapted}. We choose the initial regularity
+in Step~1 high enough to allow for these finite losses.
+
+Differentiation of the slice embedding in $\eps$ contributes
+an element of $\im(L-I)$ to the displacement, which cancels
+in \eqref{eq:data}. On the slice $L-\nu I$ now gives the first
+identity in \eqref{eq:drift}. At $x=G_c=0$ the rows of $J$
+are $(G_{c,x},G_{c,z})$ and $(-H_c,0)$.
+\end{proof}
+
+\subsection{From an intersection to a cylinder}\label{sec:cylinder}
+
+The local slow manifolds along a regular patch need not be
+unique. We fix the sheets before asking which of their common
+orbits belong to compact invariant sets.
+
+\begin{definition}\label{def:pass}
+On a regular patch, a \emph{slow sheet} is a locally invariant
+graph in a chosen centre slice, $O_{C^1}(\eps)$ from the
+layer surface. We continue the sheet on $x<0$ forward and
+the one on $x>0$ backward by the exact return in the same
+slice. A \emph{local maximal torus canard}, or \emph{passage},
+is an orbit in both continuations which reaches fixed regular
+patches on both sides within the local tube and follows each
+sheet for a slow time bounded away from zero independently of
+$\eps$. The corresponding flow segments are obtained by
+following the trajectories between successive section hits.
+A \emph{passage cylinder} is an embedded annulus swept out by
+such orbit segments between two circles transverse to the flow.
+\end{definition}
+
+We now give a criterion for the intersection to reach fixed
+patches on both sides. Appendix~\ref{sec:strong} constructs the
+sheets. At a folded zero put
+\[
+ a=-A,\qquad e=G_{c,z},\qquad v=H_c .
+\]
+For $e\ne0$ we may translate $z$ with the parameters to keep
+the zero at $x=z=0$. This condition means that the derivative
+of $\cD$ along the fold is nonzero. On the regular surface
+the $x$ velocity per unit of slow turn count is $-G_c/x$.
+A crossing at speed $k>0$ would have $z/x\to v/k$ and hence
+$k=a-ev/k$, in agreement with \eqref{eq:roots}.
+When $k>l$ we call the direction with speed $k$ strong.
+To resolve the normal displacement put
+\begin{equation}\label{eq:height}
+        c=f_c(0,0),\qquad M=\frac{y+x^2/2}{\eps}+c ,
+        \qquad r=x/h ,
+\end{equation}
+where $c$ is constant on each parameter slice.
+
+\begin{theorem}\label{thm:strong}
+Suppose Definition~\ref{def:fold} holds, $G_c(0,0)=0$,
+$e\ne0$, and the roots in \eqref{eq:roots} are real with
+$k>0$ and $k>l$. Fix any $R_0>0$. For all sufficiently small
+$\eps>0$, depending on $R_0$, there are slow sheets as in
+Definition~\ref{def:pass} meeting transversely in the centre
+slice. For $|r|\le R_0$ their intersection in a neighbourhood
+of $(z/h,M)=((v/k)r,k)$ is a single local curve over $r$,
+with
+\begin{equation}\label{eq:centre}
+        z=(v/k)x+O(\eps),\qquad M=k+O(h),\qquad
+        M|_{x=0}=k+O(\eps).
+\end{equation}
+The curve extends by the return to fixed regular patches on
+both sides and suspends to a passage cylinder. The estimates
+are uniform on smaller parameter patches satisfying the strict
+conditions, including at $B=0$ with $v=0$.
+\end{theorem}
+
+At a folded zero $G_c(0,0)=0$ and the other component
+$v=H_c(0,0)$ of the drift per turn may vanish as well.
+In this case $l=0$ by \eqref{eq:roots} and \eqref{eq:drift}.
+Since the strong crossing speed $k$ remains positive, we can
+still use $r$ as the independent variable near the strong
+solution. A common tangent of the limiting traces would give
+a polynomially bounded variation $\psi_1$ of the height $M$
+at fixed $r$, satisfying
+\[
+       k\psi_1''-r\psi_1'+(l/k-1)\psi_1=0 .
+\]
+In the weighted integral \eqref{eq:gaussian} the coefficient
+of $\psi_1^2$ is $1-l/k>0$, including when $l=0$.
+Appendix~\ref{sec:tangents} gives the transversality argument
+for the chosen sheets. Appendix~\ref{sec:continuation} proves
+the improved central estimate in \eqref{eq:centre} and extends
+the intersection to both regular patches. Here we construct
+the transverse circles used in the return problem.
+
+\bhead{Suspension in Theorem~\ref{thm:strong}.}
+The return induces an increasing map
+$r\mapsto p(r)=r+h(k+O(h))$ on the central curve, preserving
+it on overlaps by local invariance and transverse uniqueness.
+We seek a strictly increasing $A_0$ with $A_0(p(r))=A_0(r)+1$ near a
+fundamental interval $[r_0,p(r_0)]$. We prescribe a positive
+density $D$ near $r_0$, transport it by $D(p(r))p'(r)=D(r)$
+to the other end and interpolate positively in between.
+Normalizing the integral to one, we take a primitive and
+extend by the functional equation. We choose the curve of
+class at least $C^2$ and $A_0$ of the same finite regularity.
+
+With $\theta\in[0,1]$ the increasing phase of a fast turn
+starting at $r$, the function $A_0(r)+\theta$ agrees across
+the seam with its derivatives. Its levels are transverse
+circles. We move one level forward and backward by integer
+numbers of turns under the flow divided by the phase speed.
+This time change preserves transversality.
+
+Between regular patches $x$ increases strictly at successive
+hits (Appendix~\ref{sec:continuation}, Step~4). Each segment
+thus meets the half-open fundamental interval exactly once.
+Flow uniqueness gives an embedded strip between the cuts,
+although later returns may revisit it.
+
+At successive hits we have $c_1\eps\le\Delta x\le c_2\eps$
+for fixed $0<c_1<c_2$. On each side we can choose a common
+number of turns of order $1/\eps$ for all phases by fixing a
+small interval of slow turn count, then a regular patch
+containing the endpoints with a fixed margin. Physical turn
+times are bounded above and away from zero. This proves the
+cylinder assertion. Extending the transverse cuts into the tube
+gives local sections through the end circles.
+
+\subsection{A quadratic model with a specified passage}\label{sec:quadratic}
+
+To prescribe a common orbit of the two sheets for later
+return constructions, we use a quadratic model. Let
+$\theta\in\T$ and let $\lambda$ range over a fixed compact
+interval. Consider
+\begin{equation}\label{eq:model}
+ \dot\theta=1,\quad \dot x=y+x^2/2,\quad \dot w=\eps,\quad
+ \dot y=\eps[-(1+\lambda)x+\lambda w] .
+\end{equation}
+The fold is at $x=y=0$. On the surface $y=-x^2/2$ the fast
+return has multiplier $e^x$ and the slow drifts are
+$(-(1+\lambda)x+\lambda w,1)$. The two speeds are $1,\lambda$.
+For $\lambda<0$ the solution $x=w$, $y=-w^2/2+\eps$ has the
+strong direction. For $\lambda>1$ the same solution has the
+weak direction.
+
+To choose flow-invariant sheets in both cases, we set
+$M=(y+x^2/2)/\eps$ and, for $w\ne0$, write $U=x/w$,
+$\xi=\eps/w^2$. Multiplying the vector field in $(U,M,\xi)$
+by $-1/w$ orients the motion towards the fold on either side.
+The resulting equations are
+\begin{equation}\label{eq:homogeneous}
+ U'=\xi(U-M),\qquad M'=-(M-1-\lambda)U-\lambda,\qquad
+ \xi'=2\xi^2 .
+\end{equation}
+These equations are the same on both sides. There is a
+locally invariant graph $M=m_+(U,\xi,\lambda)$ near $U=1$,
+$\xi=0$, of any required finite regularity, with
+\begin{equation}\label{eq:modelgraph}
+ m_+(U,0,\lambda)=1+\lambda-\lambda/U,\qquad
+ m_+(1,\xi,\lambda)=1 .
+\end{equation}
+Consider the time-one map of \eqref{eq:homogeneous} with
+$\lambda'=0$. The first graph in \eqref{eq:modelgraph}
+consists of equilibria at $\xi=0$. At $U=1$ the derivative
+has one stable multiplier $e^{-1}$ and three centre multipliers
+equal to one. We apply Step~1 of Lemma~\ref{lem:chart} with
+only a stable block, cutting off the nonlinear terms before
+taking the time-one map. We can impose slope and height bounds
+strictly below one. Small time images of the fixed graph then
+remain small graphs invariant under the time-one map by
+commutation. Uniqueness gives flow invariance.
+
+The orbit $U=M=1$ with $\xi\ge0$ small stays nearby in negative
+time and tends to $\xi=0$. With only a stable normal block,
+bounded negative iterates suffice for zero deviation. This
+proves the second identity. Local choices suffice near each
+fixed $\lambda$.
+
+We use the same graph on both sides and continue it inward
+by the flow. On fixed bands of $|w|$ we obtain the regular slow
+sheet $y=-x^2/2+\eps m_+(x/w,\eps/w^2,\lambda)$. Both sheets
+contain the specified solution for all fast phases, giving a
+passage cylinder. We use these same sheets to find additional
+orbits near an integer $\lambda$ in Section~\ref{sec:select}.
+\input{crossingfigure}%

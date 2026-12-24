@@ -1,0 +1,5 @@
+Fold projection, tangency, eigenvector and speed identities verified.
+Trial polynomial operator symbolically and homogeneous stages 2 to 24.
+Central determinant, first integral and four averaged moment identities.
+Averaged determinant, trace and comparison identities for Q'/m'.
+PASS
