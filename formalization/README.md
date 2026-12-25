@@ -12,7 +12,7 @@ This Lean 4 development formalizes the three principal theorems in the signed 49
 | 2.4 | Strong local torus-canard passage at a simple fold in arbitrary finite fast dimension, including transverse crossing, estimates and an embedded suspension. | [Challenge](Passage24/Challenge.lean) | [Solution](Passage24/Solution.lean) |
 | 3.2 | Sufficient conditions for a global return graph and its compact invariant torus; quantitative certificate for a prescribed entrance point. | [Challenge](Circuit32/Challenge.lean) | [Solution](Circuit32/Solution.lean) |
 
-All three solutions compile locally without `sorry`, `admit` or extra axioms; each target depends on only `propext`, `Classical.choice`, and `Quot.sound`. There are 32 proof modules and 56,245 proof-module lines (excluding frozen definitions, proof entry files and the reused libraries). The complete development contains 93 Lean files and 100,733 lines, including the reusable library and specifications. See [verification evidence](records/VERIFICATION.md) for separate kernel checks and the important distinction between completed local verification and pending official Palomar verification.
+All three solutions compile locally without `sorry`, `admit` or extra axioms; each target depends on only `propext`, `Classical.choice`, and `Quot.sound`. There are 32 proof modules and 56,245 proof-module lines (excluding frozen definitions, proof entry files and the reused libraries). The complete development contains 93 Lean files and 100,733 lines, including the reusable library and specifications. See [verification evidence](records/VERIFICATION.md) for separate kernel checks and the important distinction between completed local verification and completed official Palomar verification.
 
 ## Reproduce
 
@@ -30,6 +30,6 @@ Or check one theorem: `python3 check.py Passage24` (other keys are `Canard11` an
 - [Frozen statement hashes](FROZEN-STATEMENTS.sha256)
 - [Complete release source hashes](LEAN-SOURCES.sha256)
 
-The comparator configuration for each theorem is `<target>/comparator.json`; challenge and solution are separate compilation units. Official protected-sandbox Palomar verification and registration **are pending**. Local comparator checks used pre-exported declarations without its sandbox, and are not a substitute for official verification.
+The comparator configuration for each theorem is `<target>/comparator.json`; challenge and solution are separate compilation units. The three targets have passed official [protected-sandbox verification](https://github.com/h-lu/high-dimensional-torus-canards-public/actions/runs/51706178031) and are registered together as [PALOMAR-2026-12-25-000117](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000117&version=1). The audit used the unified challenge at [the registered source commit](https://github.com/h-lu/high-dimensional-torus-canards-public/tree/4a1844e11d1ed2ac11efb76cd4ba9b5264a6dd2e); the individual frozen statements and proofs are unchanged.
 
 The Lean code is distributed under the [Apache License 2.0](LICENSE). The manuscript remains CC BY 4.0. Reused source and third-party code retain their existing notices and licenses.

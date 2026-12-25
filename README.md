@@ -1,6 +1,6 @@
 # When does a torus canard lie on an invariant torus?
 
-[![Lean CI](https://github.com/h-lu/high-dimensional-torus-canards-public/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/high-dimensional-torus-canards-public/actions/workflows/lean.yml) [![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-3b6ea5)](formalization/lean-toolchain) [![Lean code license](https://img.shields.io/badge/Lean%20code-Apache--2.0-blue)](formalization/LICENSE)
+[![Lean CI](https://github.com/h-lu/high-dimensional-torus-canards-public/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/high-dimensional-torus-canards-public/actions/workflows/lean.yml) [![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-3b6ea5)](formalization/lean-toolchain) [![Palomar verified](https://img.shields.io/badge/Palomar-verified-brightgreen)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000117&version=1) [![Lean code license](https://img.shields.io/badge/Lean%20code-Apache--2.0-blue)](formalization/LICENSE)
 
 **Haibo Lu** · Shanghai Institute of Technology · 24 December 2026
 
@@ -41,7 +41,7 @@ lake exe cache get
 python3 check.py
 ```
 
-The CI badge reflects the GitHub Actions build and axiom audit. The official Palomar protected-sandbox verification and registration are pending. The Lean code is Apache-2.0; the original signed manuscript is CC BY 4.0.
+The CI badge reflects the GitHub Actions build and axiom audit. All three principal theorems have passed the official [protected-sandbox verification](https://github.com/h-lu/high-dimensional-torus-canards-public/actions/runs/51706178031) and are registered together as [PALOMAR-2026-12-25-000117](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000117&version=1) (high trust). The Lean code is Apache-2.0; the original signed manuscript is CC BY 4.0.
 
 ## Reproducibility
 
