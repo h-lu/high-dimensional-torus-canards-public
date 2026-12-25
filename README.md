@@ -1,5 +1,7 @@
 # When does a torus canard lie on an invariant torus?
 
+[![Lean CI](https://github.com/h-lu/high-dimensional-torus-canards-public/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/high-dimensional-torus-canards-public/actions/workflows/lean.yml) [![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-3b6ea5)](formalization/lean-toolchain) [![Lean code license](https://img.shields.io/badge/Lean%20code-Apache--2.0-blue)](formalization/LICENSE)
+
 **Haibo Lu** · Shanghai Institute of Technology · 24 December 2026
 
 [Read the 49-page paper (PDF)](paper.pdf) · [Self-contained LaTeX source](paper.tex) · [Ten vector figures](figures/) · [Reproduction instructions](#reproducibility)
@@ -24,6 +26,22 @@ The distinction is that a local crossing and a complete return are mathematicall
 ![Common local passage, distinct global returns (Figure 5)](figures/return-comparison.png)
 
 For a quick reading, start with Theorem 1.1 and Figures 4–6 (pages 16–20). The ten vector illustrations connect the local fold, return graph, exponential scales and selective closure mechanisms to the proofs.
+
+## Lean 4 formalization
+
+The three principal theorems have complete Lean proofs with frozen statements: **Theorem 1.1** (local information cannot determine global containment), **Theorem 2.4** (the high-dimensional local passage theorem), and **Theorem 3.2** (global return and closure). The solutions pass local compilation, leanchecker, Con-Ron and Nanoda checks, and each theorem uses only the three standard Lean axioms. See the [formalization and verification overview](formalization/README.md), [source/statement correspondence](formalization/CORRESPONDENCE.md), and [verification evidence](formalization/records/VERIFICATION.md).
+
+[Theorem 1.1 proof](formalization/Canard11/Solution.lean) · [Theorem 2.4 proof](formalization/Passage24/Solution.lean) · [Theorem 3.2 proof](formalization/Circuit32/Solution.lean)
+
+Build all three targets from the repository:
+
+```sh
+cd formalization
+lake exe cache get
+python3 check.py
+```
+
+The CI badge reflects the GitHub Actions build and axiom audit. The official Palomar protected-sandbox verification and registration are pending. The Lean code is Apache-2.0; the original signed manuscript is CC BY 4.0.
 
 ## Reproducibility
 
